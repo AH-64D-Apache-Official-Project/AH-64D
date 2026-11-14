@@ -65,7 +65,7 @@ if (_code isEqualType 0 && {CBA_missionTime - _searchedAt >= ([LST_SEARCH_EVERY,
     _searchedAt = CBA_missionTime;
     ([_heli] call fza_ihadss_fnc_tadsLos) params ["_losPos", "_losDir"];
     private _found = ([
-        _heli modelToWorldVisualWorld _losPos, _heli vectorModelToWorldVisual _losDir,
+        _losPos, _losDir,
         [LST_SEARCH_FOV, LST_TRACK_FOV] select _tracking, LST_RANGE,
         [ACE_DEFAULT_LASER_WAVELENGTH, ACE_DEFAULT_LASER_WAVELENGTH], _code, _heli, objNull, [_heli]
     ] call ace_laser_fnc_seekerFindLaserSpot) # 0;

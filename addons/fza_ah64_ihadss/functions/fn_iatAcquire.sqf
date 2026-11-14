@@ -27,9 +27,7 @@ Author:
 #include "\fza_ah64_controls\headers\systemConstants.h"
 params ["_heli", "_vision", ["_size", 0]];
 
-([_heli] call fza_ihadss_fnc_tadsLos) params ["_losPos", "_losDir"];
-private _tadsPos = _heli modelToWorldVisualWorld _losPos;
-private _dir     = _heli vectorModelToWorldVisual _losDir;
+([_heli] call fza_ihadss_fnc_tadsLos) params ["_tadsPos", "_dir"];
 private _fov     = fza_ah64_tadsFOVs select (_heli getVariable ["fza_ihadss_tadsOpticsMode", _heli getTurretOpticsMode [0]]);
 
 private _halfOf = {

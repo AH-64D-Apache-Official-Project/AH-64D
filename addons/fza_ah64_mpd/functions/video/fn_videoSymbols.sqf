@@ -51,14 +51,15 @@ switch (true) do {
         _fwd    = vectorNormalized ((_heli selectionPosition "driverview_dir") vectorDiff _camPos);
     };
     case (_target != "" || {_symbology == "TADS"}): {
-        ([_heli] call fza_ihadss_fnc_tadsLos) params ["_tadsPos", "_tadsDir"];
-        _camASL = _heli modelToWorldVisualWorld _tadsPos;
-        _fwd    = _tadsDir;
+        ([_heli] call fza_ihadss_fnc_tadsLos) params ["_tadsPos", "_tadsDir", "", "_turretDir"];
+        _camASL = _tadsPos;
+        // The NVS picture is the game's render target, on the turret
+        _fwd    = _heli vectorWorldToModelVisual ([_tadsDir, _turretDir] select (_target == "fza_ah64_tadscam_nvs"));
         _fov    = if (_target == "fza_ah64_tadscam_nvs") then {
             getNumber (configOf _heli >> "RenderTargets" >> "gunnertads_nvs" >> "View01" >> "fov")
         } else {
             (fza_ah64_tadsFOVs select (_heli getVariable ["fza_ihadss_tadsOpticsMode", _heli getTurretOpticsMode [0]]))
-                max ([0, DTV_CAMERA_MIN_FOV] select (_target == "fza_ah64_tadscam_dtv"))
+                max ([0, TADS_CAMERA_MIN_FOV] select (_target in ["fza_ah64_tadscam_dtv", "fza_ah64_tadscam_flir"]))
         };
     };
     default {

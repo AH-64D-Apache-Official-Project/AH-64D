@@ -34,9 +34,31 @@
 #define LST_MODE_OFF  0
 #define LST_MODE_AUTO 1
 #define LST_MODE_MAN  2
-// A script camera's FOV goes no narrower (camSetFov): the DTV, a script camera (fza_ihadss_fnc_dtvCamera), shows its zoom
-// FOV at this, and is placed into at this
-#define DTV_CAMERA_MIN_FOV 0.01
+// A script camera's FOV goes no narrower (camSetFov): the TADS pictures, script cameras (fza_ihadss_fnc_tadsCamera), show
+// a narrower FOV at this, and are placed into at this
+#define TADS_CAMERA_MIN_FOV 0.01
+// The TADS aim point sent by the machine turning it (fza_ihadss_fnc_tadsLosSend): at most 30 times a second, once the line
+// of sight to it has moved this far (about radians), sent again this often (s), and not used once this old (s)
+#define TADS_LOS_SEND_PERIOD (1 / 30)
+#define TADS_LOS_SEND_MIN 2e-5
+#define TADS_LOS_KEEPALIVE 1
+#define TADS_LOS_STALE 3
+// The aim point's range: at least, as far as objects are checked for, and at most (m)
+#define TADS_AIM_MIN 100
+#define TADS_AIM_OBJECTS 5000
+#define TADS_AIM_MAX 15000
+// How much of its way to its command the game turns the TADS turret, per second (measured at 14 to 60 fps)
+#define TADS_TURRET_GAIN 4
+// The TADS kept steady (fza_ihadss_fnc_tadsLosSteady): the window its turret's extra rate is taken over (s), how far the
+// turret may be from where it would be and from its command (about radians), how near a gimbal stop counts as at it (deg),
+// how long it then takes to settle (s), and how quickly the line of sight is eased onto the turret meanwhile (per second)
+#define TADS_STEADY_WINDOW 0.5
+#define TADS_STEADY_OFF 0.05
+#define TADS_STEADY_STOP 0.5
+#define TADS_STEADY_SETTLE 0.3
+#define TADS_STEADY_EASE 10
+// Heads down, how far the sight may be from the turret to be taken as the TADS (deg)
+#define TADS_SIGHT_OFF 3
 // The CPG's image auto tracker, fza_ah64_iat (fza_ihadss_fnc_iatUpdate), and its polarity switch
 #define IAT_OFF   0
 #define IAT_TRACK 1
@@ -67,8 +89,10 @@
 #define IAT_SIZE_TIME   4.5
 // On capture the gates take this long to fit the target (s)
 #define IAT_GATE_TIME   1
-// How far ahead of a moving target the TADS is commanded, in its motion relative to the aircraft (s)
-#define IAT_LEAD        0.15
+// How far ahead of a target the TADS is commanded (s): against the aircraft's own motion, as long as the turret trails its
+// command, and with the target's, as it trails a point that moves in the world by a little more
+#define IAT_LEAD        (1 / TADS_TURRET_GAIN)
+#define IAT_LEAD_TARGET 0.3
 // NVS MODE FIXED: fixed forward, the aircraft centerline 4.9 deg below the airframe datum
 #define NVS_FIXED_EL -4.9
 // The TADS as an NVS sensor slews noticeably slower in azimuth than the PNVS, deg/s
