@@ -37,10 +37,12 @@ if (_idx >= 0) then {
     _entries pushBack _newEntry;
 };
 
-_namespace setVariable [_key, _entries, _isMissionScope];
+// Only mission saves are broadcast
 private _notice = if (_isMissionScope) then {
+    missionNamespace setVariable [_key, _entries, true];
     format ["Saved '%1' to the mission.", _trimmedName]
 } else {
+    profileNamespace setVariable [_key, _entries];
     saveProfileNamespace;
     format ["Saved '%1' to your profile (%2 saves).", _trimmedName, count _entries]
 };

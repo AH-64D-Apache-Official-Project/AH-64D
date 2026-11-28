@@ -44,8 +44,11 @@ private _deleted = false;
 
 if (!_deleted) exitWith {false};
 
-_namespace setVariable [_key, _nextEntries, _isMissionScope];
-if (!_isMissionScope) then {
+// Only mission saves are broadcast
+if (_isMissionScope) then {
+    missionNamespace setVariable [_key, _nextEntries, true];
+} else {
+    profileNamespace setVariable [_key, _nextEntries];
     saveProfileNamespace;
 };
 
