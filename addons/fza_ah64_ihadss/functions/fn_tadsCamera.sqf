@@ -88,7 +88,7 @@ private _update = {
     };
 
     private _mode = _heli getVariable ["fza_ihadss_tadsOpticsMode", _heli getTurretOpticsMode [0]];
-    private _fov  = ((missionNamespace getVariable ["fza_ah64_tadsFOVs", []]) param [_mode, 0.4]) max TADS_CAMERA_MIN_FOV;
+    private _fov  = (((missionNamespace getVariable ["fza_ah64_tadsFOVs", []]) param [_mode, 0.4]) * TADS_FLIR_SCALE(_mode)) max TADS_CAMERA_MIN_FOV;
     if (_fov != _lastFov) then {
         _state set [1, _fov];
         _camera camSetFov _fov;

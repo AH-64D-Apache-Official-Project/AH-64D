@@ -4,8 +4,11 @@ Function: fza_ihadss_fnc_r2tTexture
 Description:
     The texture of a sensor render target, the same wherever it is shown (HDU,
     MPD) so the sensor is rendered once. It keeps the screen's aspect. A render
-    target ignores a non-square size, so the TADS texture is larger by the power
-    of two nearest the screen's aspect, which shrinks its stretched texels.
+    target ignores a non-square size, so the DTV texture is larger by the power
+    of two nearest the screen's aspect, which shrinks its stretched texels. The
+    FLIR's is not, which is close to its resolution heads down: 1024 square has
+    as many texels as about 768 lines in 16:9, against FLIR_WFOV_RES, and its
+    zoom half those lines (TADS_FLIR_SCALE), against FLIR_ZFOV_RES.
     The screen's aspect is the one measured outside any ui() display
     (fza_ihadss_screenAspect): inside one, as an MPD's draw is, the screen
     commands describe that display's texture instead.
@@ -29,7 +32,7 @@ params ["_target"];
 private _aspect = missionNamespace getVariable ["fza_ihadss_screenAspect", (safeZoneW / pixelW) / (safeZoneH / pixelH)];
 private _size   = 1024;
 if (_target in ["fza_ah64_tadscam_flir", "fza_ah64_tadscam_dtv"]) then {
-    _size = 1024 * 2 ^ (round (ln _aspect / ln 2) max 0);
+    if (_target == "fza_ah64_tadscam_dtv") then {_size = 1024 * 2 ^ (round (ln _aspect / ln 2) max 0)};
     // Rendered by a script camera while it is shown (fza_ihadss_fnc_tadsCamera), on mission time
     if (isNil "fza_ihadss_tadsShownAt") then {fza_ihadss_tadsShownAt = createHashMap};
     fza_ihadss_tadsShownAt set [_target, time];
