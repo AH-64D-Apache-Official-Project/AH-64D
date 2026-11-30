@@ -107,7 +107,8 @@ if (!(_heli getVariable ["fza_ah64_ihadssInitialised", false]) && local _heli) t
         fza_ah64_chromAberrationEffect ppEffectCommit 0;
     };
 
-    ["colorCorrections", 405, [0, 0, 0, [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]] call
+    // Above A3TI's effects (up to 2501), or its image shows in place of the failed picture
+    ["colorCorrections", 3000, [0, 0, 0, [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]] call
     {
         params ["_name", "_priority", "_effect", "_handle"];
         while {

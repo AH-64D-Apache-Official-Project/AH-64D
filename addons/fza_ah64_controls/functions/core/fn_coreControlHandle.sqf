@@ -309,22 +309,16 @@ if (_value) then {
         };
         case "fza_ah64_SensorSelect_FLIR": {
             if (player != gunner _heli || {(_heli getVariable "fza_ah64_tadsSelectedSensor") == "FLIR"}) exitWith {};
-            private _Visionmode = [_heli] call fza_ihadss_fnc_getVisionMode;
-            if (_Visionmode == 1) exitWith {};
             _heli setVariable ["fza_ah64_tadsSelectedSensor", "FLIR", true];
         };
         case "fza_ah64_SensorSelect_DTV": {
             if (player != gunner _heli || {(_heli getVariable "fza_ah64_tadsSelectedSensor") == "DTV"}) exitWith {};
-            private _Visionmode = [_heli] call fza_ihadss_fnc_getVisionMode;
-            if (_Visionmode == 1) exitWith {};
             private _inputindex = _heli getVariable "fza_ah64_tadsSelectedFov";
             if (_inputindex == 1) then {_heli setVariable ["fza_ah64_tadsSelectedFov", 0, true];};
             _heli setVariable ["fza_ah64_tadsSelectedSensor", "DTV", true];
         };
         case "fza_ah64_SensorSelect_DVO": {
             if (player != gunner _heli || {(_heli getVariable "fza_ah64_tadsSelectedSensor") == "DVO"}) exitWith {};
-            private _Visionmode = [_heli] call fza_ihadss_fnc_getVisionMode;
-            if (_Visionmode == 1) exitWith {};
             private _inputindex = _heli getVariable "fza_ah64_tadsSelectedFov";
             if (_inputindex > 1) then {_heli setVariable ["fza_ah64_tadsSelectedFov", 1, true];};
             _heli setVariable ["fza_ah64_tadsSelectedSensor", "DVO", true];
