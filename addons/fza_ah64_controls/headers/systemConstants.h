@@ -37,8 +37,9 @@
 // A script camera's FOV goes no narrower (camSetFov): the TADS pictures, script cameras (fza_ihadss_fnc_tadsCamera), show
 // a narrower FOV at this, and are placed into at this
 #define TADS_CAMERA_MIN_FOV 0.01
-// The FLIR's zoom (optics modes 3 and 7) is digital: its picture is the narrow field of view's, drawn this much larger
-#define TADS_FLIR_SCALE(mode) ([1, 2] select (mode in [3, 7]))
+// How much wider the FLIR's picture is rendered and larger it is drawn, which lowers its resolution: 1, and 2 in zoom
+// (optics modes 3 and 7), the narrow field of view's picture enlarged. Always 1 for the DTV and DVO (8 on)
+#define TADS_FLIR_SCALE(mode) ([[1, 2] select (mode in [3, 7]), 1] select (mode > 7))
 // The TADS aim point sent by the machine turning it (fza_ihadss_fnc_tadsLosSend): at most 30 times a second, once the line
 // of sight to it has moved this far (about radians), sent again this often (s), and not used once this old (s)
 #define TADS_LOS_SEND_PERIOD (1 / 30)

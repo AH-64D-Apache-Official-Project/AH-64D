@@ -6,9 +6,10 @@ Description:
     MPD) so the sensor is rendered once. It keeps the screen's aspect. A render
     target ignores a non-square size, so the DTV texture is larger by the power
     of two nearest the screen's aspect, which shrinks its stretched texels. The
-    FLIR's is not, which is close to its resolution heads down: 1024 square has
-    as many texels as about 768 lines in 16:9, against FLIR_WFOV_RES, and its
-    zoom half those lines (TADS_FLIR_SCALE), against FLIR_ZFOV_RES.
+    FLIR's is not, for a resolution nearer heads down's: in 16:9 it shows as
+    many texels as about 768 lines, against FLIR_WFOV_RES, and in zoom, cropped
+    (TADS_FLIR_SCALE), 384, against FLIR_ZFOV_RES. Wider screens show fewer,
+    about 543 and 272 in 32:9.
     The screen's aspect is the one measured outside any ui() display
     (fza_ihadss_screenAspect): inside one, as an MPD's draw is, the screen
     commands describe that display's texture instead.
