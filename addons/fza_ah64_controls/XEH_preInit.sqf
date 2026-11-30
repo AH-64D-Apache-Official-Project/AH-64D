@@ -119,8 +119,16 @@ fza_ah64_draw3Dhandler = addMissionEventHandler["Draw3D", {
 
 //EachFrame handler
 fza_ah64_eachFrameHandler = addMissionEventHandler["EachFrame", {
-    [0] call fza_fnc_coreEachFrameScheduler;
+    [fza_ah64_eachFrameArray] call fza_fnc_coreEachFrameScheduler;
 }];
+
+//Late EachFrame handler, added from CBA's frame handler so that it runs after it and anything it ran that frame
+fza_ah64_eachFrameLateArray = [fza_mpd_fnc_restoreValues];
+[{
+    fza_ah64_eachFrameLateHandler = addMissionEventHandler ["EachFrame", {
+        [fza_ah64_eachFrameLateArray] call fza_fnc_coreEachFrameScheduler;
+    }];
+}] call CBA_fnc_execNextFrame;
 
 #define OVERRIDE_ACTION(actn) \
     addUserActionEventHandler [actn, "Activate", {[actn, true] call fza_fnc_coreControlHandle}]; \
