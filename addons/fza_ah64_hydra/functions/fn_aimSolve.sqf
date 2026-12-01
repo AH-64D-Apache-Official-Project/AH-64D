@@ -24,9 +24,11 @@ Parameters:
     _targetVel - Its velocity (m/s), default still
     _offset    - The last solution's correction (aim point minus target), to start from
     _magazine  - Rocket pod CfgMagazines class, for its rocket
+    _burstAt   - Distance along the line of fire to time as well (m), default none
 
 Returns:
-    [world direction to fire along, time of flight (s), correction for the next solution]
+    [world direction to fire along, time of flight (s), correction for the next solution,
+    time to _burstAt (s), -1 with none or out of reach]
 
 Examples:
     [_heli, _targetASL] call fza_hydra_fnc_aimSolve
@@ -35,7 +37,7 @@ Author:
     Snow(Dryden)
 ---------------------------------------------------------------------------- */
 #include "\fza_ah64_controls\headers\systemConstants.h"
-params ["_heli", "_target", ["_targetVel", [0, 0, 0]], ["_offset", [0, 0, 0]], ["_magazine", ""]];
+params ["_heli", "_target", ["_targetVel", [0, 0, 0]], ["_offset", [0, 0, 0]], ["_magazine", ""], ["_burstAt", -1]];
 
 if (isNil "fza_hydra_ballistics") then {fza_hydra_ballistics = createHashMap};
 private _ballistics = fza_hydra_ballistics get _magazine;
@@ -68,6 +70,9 @@ private _launch  = _heli modelToWorldVisualWorld HYDRA_LAUNCH_POS(_heli);
 private _heliVel = velocity _heli;
 private _aim     = _target vectorAdd _offset;
 private _tof     = 0;
+private _burst   = -1;
+private _speed   = 0;
+private _end     = 0;
 
 private _miss    = 1e9;
 for "_i" from 1 to 6 do {
@@ -80,7 +85,10 @@ for "_i" from 1 to 6 do {
     private _prev  = _launch;
     private _vel   = (_dir vectorMultiply _initSpeed) vectorAdd _heliVel;
     private _t     = 0;
-    while {((_pos vectorDiff _launch) vectorDotProduct _dir) < _reach && {_t < _timeToLive}} do {
+    private _gone  = 0;
+    _burst = -1;
+    _speed = 0;
+    while {_gone < _reach && {_t < _timeToLive}} do {
         _prev = _pos;
         // The body is the pod line: drag along it, side friction across it
         private _along  = _vel vectorDotProduct _dir;
@@ -101,6 +109,11 @@ for "_i" from 1 to 6 do {
         _pos = _pos vectorAdd ((_vel vectorAdd _newVel) vectorMultiply (_dt / 2));
         _vel = _newVel;
         _t   = _t + _dt;
+        private _before = _gone;
+        _gone = (_pos vectorDiff _launch) vectorDotProduct _dir;
+        if (_burst < 0 && {_burstAt >= 0} && {_gone >= _burstAt}) then {
+            _burst = _t - _dt * (_gone - _burstAt) / ((_gone - _before) max 0.01);
+        };
     };
     // Out of reach: further passes cannot help
     if (_t >= _timeToLive) exitWith {_tof = _t};
@@ -112,9 +125,13 @@ for "_i" from 1 to 6 do {
         _pos = _prev vectorAdd ((_pos vectorDiff _prev) vectorMultiply _frac);
         _t   = _t - _dt * (1 - _frac);
     };
-    _tof  = _t;
-    _miss = _lead vectorDistance _pos;
-    _aim  = _aim vectorAdd (_lead vectorDiff _pos);
+    _tof   = _t;
+    _speed = vectorMagnitude _vel;
+    _end   = _reach;
+    _miss  = _lead vectorDistance _pos;
+    _aim   = _aim vectorAdd (_lead vectorDiff _pos);
 };
+// Beyond the target, on at the speed it arrives with
+if (_burstAt >= 0 && {_burst < 0} && {_speed > 0}) then {_burst = _tof + (_burstAt - _end) / _speed};
 
-[_launch vectorFromTo _aim, _tof, _aim vectorDiff _target]
+[_launch vectorFromTo _aim, _tof, _aim vectorDiff _target, _burst]

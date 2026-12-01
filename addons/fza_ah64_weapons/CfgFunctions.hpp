@@ -17,6 +17,10 @@ class CfgFunctions
             file = "\fza_ah64_weapons\functions";
             class init {R;};
             class jettisonAll {R;};
+            class damageTargets {R;};
+            class damageSend {R;};
+            class damageApply {R;};
+            class damageVehicle {R;};
         };
     };
 };

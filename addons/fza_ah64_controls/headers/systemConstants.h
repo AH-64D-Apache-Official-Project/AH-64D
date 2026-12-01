@@ -109,6 +109,35 @@
 #define HYDRA_PYLON_MAX        4
 // ACCEL LIMIT: below this vertical load factor the rotor may obstruct the rockets
 #define HYDRA_ACCEL_LIMIT_G 0.5
+// Rocket payloads: how old a solution a fuze can be set from, and how far ahead of the solution the rocket flies (s)
+#define HYDRA_FUZE_AGE  0.5
+#define HYDRA_FUZE_LEAD 0.03
+// How far back and forward along its path a rocket is moved to burst at its distance (m)
+#define HYDRA_FUZE_BACK    150
+#define HYDRA_FUZE_FORWARD 40
+// Bursts sent together (s, m), people worked out a frame, bursts traced to each, hits at most
+#define HYDRA_FRAG_BATCH_TIME 0.25
+#define HYDRA_FRAG_BATCH_DIST 250
+#define HYDRA_FRAG_PER_FRAME  8
+#define HYDRA_FRAG_EMITTERS   3
+#define HYDRA_FRAG_MAX_HITS   10
+// The share of fragments cover lets through, by the first of these in its penetration material; nothing else lets any
+#define HYDRA_FRAG_COVER [["foliage", 0.8], ["cloth", 0.8], ["void", 1], ["\metal.", 0.5], ["glass.", 0.25], ["glass_plate", 0.25], \
+    ["plastic", 0.25], ["wood_plate", 0.25], ["metal_plate_thin", 0.25], ["hay", 0.25], ["leather", 0.25]]
+// The share of their reach before fragments thin out with it, and the outline they can hit (m2)
+#define HYDRA_FRAG_FULL       0.7
+#define HYDRA_AREA_STANDING   0.7
+#define HYDRA_AREA_CROUCHED   0.45
+#define HYDRA_AREA_PRONE      0.25
+// The same for a tyre and a window, half hidden by the vehicle, and the armor config value from which its glass holds
+#define HYDRA_AREA_TYRE        0.15
+#define HYDRA_AREA_GLASS       0.25
+#define HYDRA_VEHICLE_ARMOURED 100
+// Duds: their share of the submunitions, scatter (m), the wait after the last one goes off (s)
+#define HYDRA_DUD_CHANCE      0.1
+#define HYDRA_DUD_MINE        "BombCluster_01_UXO1_F"
+#define HYDRA_DUD_SCATTER     5
+#define HYDRA_DUD_DELAY       5
 
 // A coordinate point as the acquisition source is its name, W01, C51 or T01; ?01 when no point is stored
 #define ACQ_POINT_NONE "?01"

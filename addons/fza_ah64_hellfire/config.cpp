@@ -6,7 +6,7 @@ class CfgPatches
         author = "$STR_FZA_AH64_DEVELOPMENT_TEAM";
         weapons[] = {};
         requiredVersion = 2.10;
-        requiredAddons[] = {"fza_ah64_controls", "ace_hellfire", "ace_missileguidance"};
+        requiredAddons[] = {"fza_ah64_controls", "fza_ah64_weapons", "ace_hellfire", "ace_missileguidance"};
         #include "version.hpp"
     };
 };
