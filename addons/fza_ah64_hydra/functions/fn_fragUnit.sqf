@@ -8,13 +8,14 @@ Parameters: _unit     - the person
             _exposure - how exposed they are, see fza_weapons_fnc_damageTargets
             _emitters - bursts, see fza_hydra_fnc_fragField
             _frag     - fragments, see fza_hydra_fnc_payloadConfig
+            _scale    - share of their damage, default 1
 Returns: A victim for fza_weapons_fnc_damageApply, [] with neither hits nor
     suppression
 Author: Snow(Dryden)
 ---------------------------------------------------------------------------- */
 #include "\fza_ah64_controls\headers\systemConstants.h"
-params ["_unit", "_exposure", "_emitters", "_frag"];
-_frag params ["", "_cone", "_damage"];
+params ["_unit", "_exposure", "_emitters", "_frag", ["_scale", 1]];
+_frag params ["", "_cone", "_damage", "", "", "_armoured"];
 
 if (!alive _unit) exitWith {[]};
 
@@ -63,7 +64,8 @@ private _wounds  = createHashMap;
 private _vanilla = 0;
 for "_i" from 1 to _hits do {
     private _part = selectRandomWeighted ((_zones selectRandomWeighted _through) # 2);
-    _wounds set [_part, (_wounds getOrDefault [_part, 0]) + _damage];
+    private _armour = if (_armoured) then {[_unit, _part] call fza_hydra_fnc_fragArmour} else {1};
+    _wounds set [_part, (_wounds getOrDefault [_part, 0]) + _damage * _scale / _armour];
     _vanilla = _vanilla + (switch (_part) do {
         case "Head": {1};
         case "Body": {0.4};
@@ -71,4 +73,4 @@ for "_i" from 1 to _hits do {
     });
 };
 
-[_unit, (keys _wounds) apply {[_x, _wounds get _x]}, _vanilla min 1, _suppression]
+[_unit, (keys _wounds) apply {[_x, _wounds get _x]}, (_vanilla * _scale) min 1, _suppression]

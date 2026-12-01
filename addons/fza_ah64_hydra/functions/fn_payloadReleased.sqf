@@ -16,7 +16,9 @@ private _frag = ([typeOf _rocket] call fza_hydra_fnc_payloadConfig) # 1;
 if ((_frag # 0) isNotEqualTo []) exitWith {
     if (_rocket getVariable ["fza_hydra_released", false]) exitWith {};
     _rocket setVariable ["fza_hydra_released", true];
-    [typeOf _rocket, _pos, vectorNormalized velocity _rocket, _parents] call fza_hydra_fnc_fragQueue;
+    (_frag # 4) params ["_from", "_to", "_least"];
+    private _scale = linearConversion [_from, _to, _rocket getVariable ["fza_hydra_range", 0], 1, _least, true];
+    [typeOf _rocket, _pos, vectorNormalized velocity _rocket, _parents, 0, _scale] call fza_hydra_fnc_fragQueue;
 };
 
 [_rocket] call fza_hydra_fnc_patternNext;

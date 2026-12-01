@@ -91,6 +91,8 @@
 // Hellfire TOF (fza_hellfire_fnc_tofEstimate): approximate climb above the launch for the LO and HI trajectories, m
 #define HELLFIRE_CLIMB_LO 100
 #define HELLFIRE_CLIMB_HI 300
+// Scripted warhead wounds each machine applies in a frame
+#define DAMAGE_WOUNDS_PER_FRAME 6
 // Rockets (fza_hydra_fnc_aimSolve): where they leave the pods, in model space, which the pylon solution is measured from:
 // the tubes' centre is 0.33 m below the pylon pivot axis (osa_pylon) and 0.02 m ahead of it
 #define HYDRA_LAUNCH_POS(heli) (((heli) selectionPosition ["osa_pylon", "Memory"]) vectorAdd [0, 0.02, -0.33])
@@ -133,6 +135,8 @@
 #define HYDRA_AREA_TYRE        0.15
 #define HYDRA_AREA_GLASS       0.25
 #define HYDRA_VEHICLE_ARMOURED 100
+// ACE medical's armour for a bare head or body
+#define HYDRA_ARMOUR_SKIN     2
 // Duds: their share of the submunitions, scatter (m), the wait after the last one goes off (s)
 #define HYDRA_DUD_CHANCE      0.1
 #define HYDRA_DUD_MINE        "BombCluster_01_UXO1_F"

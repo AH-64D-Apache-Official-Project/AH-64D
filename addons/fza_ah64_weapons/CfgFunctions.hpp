@@ -20,6 +20,7 @@ class CfgFunctions
             class damageTargets {R;};
             class damageSend {R;};
             class damageApply {R;};
+            class damageUnit {R;};
             class damageVehicle {R;};
         };
     };

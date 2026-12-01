@@ -9,7 +9,9 @@ Returns: [fuze, fragments, pattern]
                 least and most range the fuze can be set to (m)]
     fragments - [[fragments per steradian, reach (m)] and its chance in turn,
                 for selectRandomWeighted, [] with none, cone half-angle (deg),
-                0 for all round, damage per hit, ACE damage type]
+                0 for all round, damage per hit, ACE damage type,
+                [range it starts to fall at, range it stops at (m), share of
+                it left there], whether body armour reduces it]
     pattern   - rows of [range, length, width] (m), [] for the engine's own
 Author: Snow(Dryden)
 ---------------------------------------------------------------------------- */
@@ -21,6 +23,7 @@ fza_hydra_payloadConfigs getOrDefaultCall [_ammo, {
     private _cone    = getNumber (_cfg >> "fza_fragCone");
     private _count   = getNumber (_cfg >> "fza_fragCount");
     private _radii   = getArray (_cfg >> "fza_fragRadii");
+    private _falloff = getArray (_cfg >> "fza_fragFalloff");
     private _max     = getNumber (_cfg >> "fza_fuzeMaxRange");
     private _sources = [];
     if (_count > 0) then {
@@ -40,7 +43,14 @@ fza_hydra_payloadConfigs getOrDefaultCall [_ammo, {
             getNumber (_cfg >> "fza_fuzeMinRange"),
             [1e6, _max] select (_max > 0)
         ],
-        [_sources, _cone, getNumber (_cfg >> "fza_fragDamage"), getText (_cfg >> "fza_fragType")],
+        [
+            _sources,
+            _cone,
+            getNumber (_cfg >> "fza_fragDamage"),
+            getText (_cfg >> "fza_fragType"),
+            [[0, 1, 1], _falloff] select (_falloff isNotEqualTo []),
+            getNumber (_cfg >> "fza_fragArmour") > 0
+        ],
         getArray (_cfg >> "fza_pattern")
     ]
 }, true]

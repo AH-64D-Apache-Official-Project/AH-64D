@@ -1,7 +1,7 @@
 /* ----------------------------------------------------------------------------
 Function: fza_weapons_fnc_damageApply
-Description: Applies scripted warhead damage to the units this machine owns,
-    through ACE medical when it is loaded, and suppresses AI.
+Description: Applies scripted warhead damage to the units this machine owns, a
+    few wounds a frame: ACE medical takes about a millisecond for each.
 Parameters: _victims    - array of [unit, wounds, damage, suppression]:
                           wounds is ACE's, an array of [body part, damage];
                           damage is used without ACE medical, 1 being lethal,
@@ -12,25 +12,19 @@ Parameters: _victims    - array of [unit, wounds, damage, suppression]:
 Returns: Nothing
 Author: Snow(Dryden)
 ---------------------------------------------------------------------------- */
+#include "\fza_ah64_controls\headers\systemConstants.h"
 params ["_victims", "_source", "_instigator", "_type"];
 
-private _killer = [_instigator, _source] select (isNull _instigator);
-private _ace    = !isNil "ace_medical_fnc_addDamageToUnit";
-{
-    _x params ["_unit", "_wounds", "_damage", ["_suppression", 0]];
-    if (!local _unit || {!alive _unit}) then {continue};
+fza_weapons_damageJobs append (_victims apply {[_x, _source, _instigator, _type]});
 
-    if (_suppression > 0 && {!isPlayer _unit}) then {
-        _unit setSuppression ((getSuppression _unit + _suppression) min 1);
+if (fza_weapons_damagePfh != -1 || {fza_weapons_damageJobs isEqualTo []}) exitWith {};
+fza_weapons_damagePfh = [{
+    private _left = DAMAGE_WOUNDS_PER_FRAME;
+    while {_left > 0 && {fza_weapons_damageJobs isNotEqualTo []}} do {
+        _left = _left - ((fza_weapons_damageJobs deleteAt 0) call fza_weapons_fnc_damageUnit);
     };
-    if (_damage <= 0 || {!isDamageAllowed _unit}) then {continue};
-
-    if (_ace) then {
-        if !(_unit getVariable ["ace_medical_allowDamage", true]) then {continue};
-        {
-            [_unit, _x # 1, _x # 0, _type, _killer] call ace_medical_fnc_addDamageToUnit;
-        } forEach _wounds;
-    } else {
-        _unit setDamage [(damage _unit + _damage) min 1, true, _source, _instigator];
+    if (fza_weapons_damageJobs isEqualTo []) then {
+        [fza_weapons_damagePfh] call CBA_fnc_removePerFrameHandler;
+        fza_weapons_damagePfh = -1;
     };
-} forEach _victims;
+}] call CBA_fnc_addPerFrameHandler;

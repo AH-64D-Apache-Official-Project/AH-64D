@@ -26,6 +26,7 @@ class CfgFunctions
             class fragDensity {RECOMPILE_FLAG;};
             class fragCover {RECOMPILE_FLAG;};
             class fragHits {RECOMPILE_FLAG;};
+            class fragArmour {RECOMPILE_FLAG;};
             class fragUnit {RECOMPILE_FLAG;};
             class fragVehicle {RECOMPILE_FLAG;};
             class dudPlace {RECOMPILE_FLAG;};

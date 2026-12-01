@@ -7,11 +7,13 @@ Parameters: _ammo    - CfgAmmo class of what burst
             _axis    - direction of its cone, unused all round
             _parents - getShotParents of the rocket
             _duds    - duds to leave, default none
+            _scale   - share of its damage to people, default 1; a batch uses
+                       that of its first burst
 Returns: Nothing
 Author: Snow(Dryden)
 ---------------------------------------------------------------------------- */
 #include "\fza_ah64_controls\headers\systemConstants.h"
-params ["_ammo", "_pos", "_axis", "_parents", ["_duds", 0]];
+params ["_ammo", "_pos", "_axis", "_parents", ["_duds", 0], ["_scale", 1]];
 
 private _sources = ([_ammo] call fza_hydra_fnc_payloadConfig) # 1 # 0;
 if (_sources isEqualTo []) exitWith {};
@@ -27,7 +29,7 @@ if (_index != -1) exitWith {
     _batch set [3, (_batch # 3) + _duds];
 };
 
-private _batch = [_ammo, [_emitter], _parents, _duds];
+private _batch = [_ammo, [_emitter], _parents, _duds, _scale];
 fza_hydra_fragBatches pushBack _batch;
 [{
     fza_hydra_fragBatches deleteAt (fza_hydra_fragBatches find _this);

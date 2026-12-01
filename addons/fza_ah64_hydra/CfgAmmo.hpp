@@ -137,7 +137,11 @@ class CfgAmmo {
         fza_fragCount               = 1149;
         fza_fragCone                = 3;
         fza_fragReach               = 600;
-        fza_fragDamage              = 1.2;
+        // Before body armour, as the hit of those seen. Bare skin on the head and body counts as 2
+        fza_fragDamage              = 6;
+        fza_fragArmour              = 1;
+        // Full damage up to the first range, falling to this share of it at the second (m)
+        fza_fragFalloff[]           = {3000, 7000, 0.6};
         fza_fragType                = "bullet";
 
         //AI uasge
@@ -235,7 +239,9 @@ class CfgAmmo {
         ace_frag_skip               = 1;
         // Each radius where 90% of prone people in the open are hit (m), and its chance: landing upright or tilted
         fza_fragRadii[]             = {20, 0.66, 5, 0.33};
-        fza_fragDamage              = 0.5;
+        // Before body armour, as fza_275_m255a1
+        fza_fragDamage              = 2;
+        fza_fragArmour              = 1;
         fza_fragType                = "grenade";
 
         // Shaped charge

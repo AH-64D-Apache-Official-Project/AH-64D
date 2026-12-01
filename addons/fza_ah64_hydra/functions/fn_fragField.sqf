@@ -8,11 +8,12 @@ Parameters: _ammo     - CfgAmmo class of what burst
                         fragments per steradian, reach]
             _parents  - getShotParents of the rocket
             _duds     - duds to leave
+            _scale    - share of the damage to people, default 1
 Returns: Nothing
 Author: Snow(Dryden)
 ---------------------------------------------------------------------------- */
 #include "\fza_ah64_controls\headers\systemConstants.h"
-params ["_ammo", "_emitters", "_parents", ["_duds", 0]];
+params ["_ammo", "_emitters", "_parents", ["_duds", 0], ["_scale", 1]];
 _parents params [["_source", objNull], ["_instigator", objNull]];
 
 private _frag  = ([_ammo] call fza_hydra_fnc_payloadConfig) # 1;
@@ -37,20 +38,20 @@ if (_cone > 0) then {
     } forEach ((ASLToAGL _middle) nearEntities ["Car", _spread + _radius]);
 };
 if (_targets isEqualTo []) exitWith {};
-fza_hydra_fragJobs pushBack [_targets, _emitters, _frag, _source, _instigator, []];
+fza_hydra_fragJobs pushBack [_targets, _emitters, _frag, _source, _instigator, [], _scale];
 
 if (fza_hydra_fragPfh != -1) exitWith {};
 fza_hydra_fragPfh = [{
     private _left = HYDRA_FRAG_PER_FRAME;
     while {_left > 0 && {fza_hydra_fragJobs isNotEqualTo []}} do {
-        (fza_hydra_fragJobs # 0) params ["_targets", "_emitters", "_frag", "_source", "_instigator", "_victims"];
+        (fza_hydra_fragJobs # 0) params ["_targets", "_emitters", "_frag", "_source", "_instigator", "_victims", "_scale"];
         if (_targets isEqualTo []) then {
             fza_hydra_fragJobs deleteAt 0;
             [_victims, _source, _instigator, _frag # 3] call fza_weapons_fnc_damageSend;
         } else {
             (_targets deleteAt (count _targets - 1)) params ["_target", "_exposure"];
             if (_target isKindOf "CAManBase") then {
-                private _victim = [_target, _exposure, _emitters, _frag] call fza_hydra_fnc_fragUnit;
+                private _victim = [_target, _exposure, _emitters, _frag, _scale] call fza_hydra_fnc_fragUnit;
                 if (_victim isNotEqualTo []) then {_victims pushBack _victim};
             } else {
                 private _parts = [_target, _emitters, _frag] call fza_hydra_fnc_fragVehicle;
