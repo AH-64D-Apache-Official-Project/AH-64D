@@ -138,8 +138,8 @@ class CfgAmmo {
         fza_fragCount               = 1149;
         fza_fragCone                = 3;
         fza_fragReach               = 600;
-        // Before body armour, as the hit of those seen. Bare skin on the head and body counts as 2
-        fza_fragDamage              = 6;
+        // Before body armour, twice the hit of a .50 round. Bare skin on the head and body counts as 2
+        fza_fragDamage              = 60;
         fza_fragArmour              = 1;
         // Full damage up to the first range, falling to this share of it at the second (m)
         fza_fragFalloff[]           = {3000, 7000, 0.6};
