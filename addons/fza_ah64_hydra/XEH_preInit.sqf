@@ -12,6 +12,10 @@ fza_hydra_dudGroup       = grpNull;
     _this call fza_hydra_fnc_fragField;
 }] call CBA_fnc_addEventHandler;
 
+["fza_hydra_impact", {
+    _this call fza_hydra_fnc_impactDust;
+}] call CBA_fnc_addEventHandler;
+
 // A Zeus module made later is given the duds there are
 ["ModuleCurator_F", "InitPost", {
     if (isServer) then {[fza_hydra_duds, _this] call fza_hydra_fnc_dudsToZeus};

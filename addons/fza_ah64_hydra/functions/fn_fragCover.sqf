@@ -27,6 +27,6 @@ private _pass = 1;
     };
     _pass = _pass * _lets;
     if (_pass == 0) then {break};
-} forEach lineIntersectsSurfaces [_from, _to, _ignore1, _ignore2, true, 5, "FIRE", "GEOM"];
+} forEach lineIntersectsSurfaces [_from, _to, _ignore1, _ignore2, true, -1, "FIRE", "GEOM"];
 
 _pass

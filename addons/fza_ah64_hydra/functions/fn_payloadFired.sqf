@@ -19,18 +19,25 @@ private _parents = getShotParents _rocket;
 private _launch  = getPosASL _rocket;
 _rocket setVariable ["fza_hydra_payload", [_parents, [0]]];
 _rocket addEventHandler ["SubmunitionCreated", {_this call fza_hydra_fnc_payloadReleased}];
+// Only when it hits something, not when it bursts or runs out of time
+_rocket addEventHandler ["HitPart", {
+    params ["_rocket", "", "", "_pos"];
+    _rocket removeEventHandler [_thisEvent, _thisEventHandler];
+    if (surfaceIsWater _pos && {_pos # 2 < 1}) exitWith {};
+    ["fza_hydra_impact", [_pos]] call CBA_fnc_globalEvent;
+}];
 
 private _shooter  = _parents param [1, objNull];
 private _isPlayer = isPlayer _shooter;
 private _fuze     = 0;
 private _distance = 0;
 if _isPlayer then {
-    // Exact when this machine solved it, otherwise as sent by the crew station aiming
+    // Exact when this machine solved it, otherwise as sent by the player aiming, while they are still aboard
     (_heli getVariable ["fza_hydra_solution", [-1, [0, 0, 0], 0, "", 0]]) params ["_solvedAt", "", "_exact", "_exactAmmo", "_exactDistance"];
-    (_heli getVariable ["fza_ah64_rocketFuze", ["", 0, 0]]) params ["_sentAmmo", "_sent", "_sentDistance"];
+    (_heli getVariable ["fza_ah64_rocketFuze", []]) params [["_sentAmmo", ""], ["_sent", 0], ["_sentDistance", 0], ["_aimer", objNull]];
     switch (true) do {
         case (_exactAmmo == _ammo && {time - _solvedAt < HYDRA_FUZE_AGE}): {_fuze = _exact; _distance = _exactDistance};
-        case (_sentAmmo == _ammo): {_fuze = _sent; _distance = _sentDistance};
+        case (_sentAmmo == _ammo && {alive _aimer} && {isPlayer _aimer} && {vehicle _aimer == _heli}): {_fuze = _sent; _distance = _sentDistance};
     };
 };
 

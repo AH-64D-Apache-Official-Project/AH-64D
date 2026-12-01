@@ -3,7 +3,8 @@ Function: fza_hydra_fnc_fragUnit
 Description: The fragments that hit one person. Every fragment counts, as how
     many are expected to cross the person's outline; only the bursts most likely
     to hit are traced, to the head, body and legs, so cover protects what is
-    behind it. The number that hit is random around what gets through.
+    behind it, and the rest are taken to get through as much. The number that
+    hit is random around what gets through.
 Parameters: _unit     - the person
             _exposure - how exposed they are, see fza_weapons_fnc_damageTargets
             _emitters - bursts, see fza_hydra_fnc_fragField
@@ -45,15 +46,19 @@ if (_total < 0.02) exitWith {[]};
 private _suppression = [(0.3 + _total) min 1, 0] select (isPlayer _unit);
 
 private _through = _zones apply {0};
+private _traced  = 0;
 {
     _x params ["_density", "_burst"];
     private _pos = _emitters # _burst # 0;
+    _traced = _traced + _density * _outline;
     {
         _x params ["_point", "_share"];
         private _pass = [_pos, _point, _unit, _veh] call fza_hydra_fnc_fragCover;
         _through set [_forEachIndex, (_through # _forEachIndex) + _density * _outline * _share * _pass];
     } forEach _zones;
 } forEach (_bursts select [0, HYDRA_FRAG_EMITTERS]);
+
+_through = _through apply {_x * _total / _traced};
 
 private _mean = 0;
 {_mean = _mean + _x} forEach _through;

@@ -162,7 +162,7 @@ if (_was == WAS_WEAPON_RKT) then {
     };
     // To the tenth of a second and 10 m, so a moving aircraft does not send them every time
     if ((_solution # 2) > 0) then {
-        _rktFuze = [_solution # 3, (round ((_solution # 2) * 10)) / 10, 10 * round ((_solution # 4) / 10)];
+        _rktFuze = [_solution # 3, (round ((_solution # 2) * 10)) / 10, 10 * round ((_solution # 4) / 10), player];
     };
     if _sightFixed exitWith {};
 
@@ -185,7 +185,7 @@ if (_was == WAS_WEAPON_RKT) then {
     };
 };
 
-// For rockets launched by another machine (fza_hydra_fnc_payloadFired)
+// For rockets launched by another machine, with who aimed it (fza_hydra_fnc_payloadFired)
 [_heli, "fza_ah64_rocketFuze", _rktFuze] call fza_fnc_updateNetworkGlobal;
 
 if (_was == WAS_WEAPON_MSL && !_sightFixed) then {

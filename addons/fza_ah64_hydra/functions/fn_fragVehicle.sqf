@@ -14,15 +14,24 @@ params ["_veh", "_emitters", "_frag"];
 if (!alive _veh) exitWith {[]};
 
 private _centre  = aimPos _veh;
+private _bursts  = [_centre, _emitters, _frag # 1] call fza_hydra_fnc_fragDensity;
+if (_bursts isEqualTo []) exitWith {[]};
+private _total   = 0;
+private _traced  = 0;
 private _density = 0;
 {
     _x params ["_perMetre", "_burst"];
-    _density = _density + _perMetre * ([_emitters # _burst # 0, _centre, _veh] call fza_hydra_fnc_fragCover);
-} forEach (([_centre, _emitters, _frag # 1] call fza_hydra_fnc_fragDensity) select [0, HYDRA_FRAG_EMITTERS]);
+    _total = _total + _perMetre;
+    if (_forEachIndex < HYDRA_FRAG_EMITTERS) then {
+        _traced  = _traced + _perMetre;
+        _density = _density + _perMetre * ([_emitters # _burst # 0, _centre, _veh] call fza_hydra_fnc_fragCover);
+    };
+} forEach _bursts;
+// The rest are taken to get through as much
+_density = _density * _total / _traced;
 if (_density < 0.02) exitWith {[]};
 
-// Trucks have as much armor in their config as armoured cars
-private _armoured = !(_veh isKindOf "Truck_F") && {getNumber (configOf _veh >> "armor") >= HYDRA_VEHICLE_ARMOURED};
+private _armoured = [_veh] call fza_hydra_fnc_carArmoured;
 (getAllHitPointsDamage _veh) params [["_names", []], ["_selections", []], ["_damages", []]];
 private _parts = [];
 {

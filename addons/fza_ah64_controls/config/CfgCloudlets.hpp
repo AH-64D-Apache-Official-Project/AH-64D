@@ -59,6 +59,17 @@ class CfgCloudlets
         weight = 1.2777;
     };
     // About 38 puffs, each within 4 m of the impact along the surface
+    class fza_ah64_impactDust: fza_ah64_redSmoke
+    {
+        color[] = {{0.3,0.25,0.19,0.6},{0.32,0.27,0.21,0.4},{0.34,0.29,0.23,0.18},{0.34,0.29,0.23,0}};
+        interval = 0.01;
+        lifeTime = 5;
+        lifeTimeVar = 0.5;
+        moveVelocity[] = {0,2,0};
+        moveVelocityVar[] = {1,1,1};
+        positionVar[] = {1,0.4,1};
+        size[] = {2,5,7,8};
+    };
     class fza_ah64_flechetteDust: ImpactDust2
     {
         interval = 0.0025;

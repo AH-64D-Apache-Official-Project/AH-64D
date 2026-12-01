@@ -31,7 +31,12 @@ private _middle  = [0, 0, 0];
 _middle = _middle vectorMultiply (1 / count _centres);
 private _spread = selectMax (_centres apply {_x vectorDistance _middle});
 
-private _targets = [_middle, _spread + _radius] call fza_weapons_fnc_damageTargets;
+// An armoured car keeps them off its crew, though not a blast, unless they are turned out
+private _targets = ([_middle, _spread + _radius] call fza_weapons_fnc_damageTargets) select {
+    private _unit = _x # 0;
+    private _veh  = vehicle _unit;
+    !(_veh isKindOf "Car") || {isTurnedOut _unit} || {!([_veh] call fza_hydra_fnc_carArmoured)}
+};
 if (_cone > 0) then {
     {
         if !(_x isKindOf "Wheeled_APC_F") then {_targets pushBack [_x, 0]};

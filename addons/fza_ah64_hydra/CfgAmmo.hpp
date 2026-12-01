@@ -133,6 +133,7 @@ class CfgAmmo {
         // Fuze set from the range source (fza_hydra_fnc_payloadConfig), metres
         fza_fuzeShort               = 400;
         fza_fuzeMinRange            = 800;
+        fza_fuzeMaxRange            = 7500;
         // The flechettes not seen, with the 30 above 1179
         fza_fragCount               = 1149;
         fza_fragCone                = 3;

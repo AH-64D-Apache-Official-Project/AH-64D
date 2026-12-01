@@ -29,6 +29,8 @@ class CfgFunctions
             class fragArmour {RECOMPILE_FLAG;};
             class fragUnit {RECOMPILE_FLAG;};
             class fragVehicle {RECOMPILE_FLAG;};
+            class carArmoured {RECOMPILE_FLAG;};
+            class impactDust {RECOMPILE_FLAG;};
             class dudPlace {RECOMPILE_FLAG;};
             class dudsToZeus {RECOMPILE_FLAG;};
         };
