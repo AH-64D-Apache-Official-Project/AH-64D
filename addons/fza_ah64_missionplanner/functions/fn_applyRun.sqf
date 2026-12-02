@@ -14,6 +14,7 @@ Description:
     Pylon and gun changes wait until the aircraft's owner has the gunner's
     turret too. The controls stay locked until they show on the aircraft and on
     another machine, or for 15 seconds, and what did not show is reported.
+    Every seat is locked meanwhile, so nobody else gets in.
 
     With an ammunition or fuel source required, the nearest source within the
     source distance is used. With ACE rearm's limited supply, items cost the
@@ -323,6 +324,7 @@ _heli setVariable ["fza_mplanner_applyingBy", player, true];
 _heli setVariable ["fza_mplanner_applyUntil", CBA_missionTime + 60, true];
 _heli setVariable ["bmkhs_inputLockout", true, true];
 _heli setVariable ["fza_mplanner_rearming", true, true];
+["fza_mplanner_lockSeats", [_heli, true], _heli] call CBA_fnc_targetEvent;
 
 ["start", [["count", _count]]] call _send;
 
@@ -541,6 +543,8 @@ private _changesSent = false;
 } forEach _steps;
 
 // ── Finish ─────────────────────────────────────────────────────────────────
+// Time for the check below, so the seats aren't unlocked by the server meanwhile
+_heli setVariable ["fza_mplanner_applyUntil", CBA_missionTime + 45, true];
 _heli setVariable ["fza_mplanner_rearming", false, true];
 ["fza_mplanner_finish", [_heli, _result isEqualTo "complete"], _heli] call CBA_fnc_targetEvent;
 
@@ -612,6 +616,7 @@ if (_gunSent || {_slotsSent isNotEqualTo []}) then {
 _heli setVariable ["fza_mplanner_applyingBy", objNull, true];
 _heli setVariable ["fza_mplanner_applyUntil", 0, true];
 _heli setVariable ["bmkhs_inputLockout", false, true];
+["fza_mplanner_lockSeats", [_heli, false], _heli] call CBA_fnc_targetEvent;
 
 private _text = _stopText;
 if (_result isEqualTo "complete") then {

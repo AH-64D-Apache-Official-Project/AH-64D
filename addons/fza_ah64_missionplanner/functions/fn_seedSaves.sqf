@@ -58,6 +58,9 @@ private _serializeEntries = {
         if (_ownerName isEqualTo "") then {_ownerName = name player};
 
         if (_name isEqualTo "" || {_stateJson isEqualTo ""}) then {continue};
+        // The page reads the whole list at once, so one it can't read would hide them all
+        private _plan = if (count _stateJson > 100000) then {nil} else {fromJSON _stateJson};
+        if (isNil "_plan" || {!(_plan isEqualType createHashMap)}) then {continue};
 
         _serialized pushBack format [
             '{"name":"%1","state":%2,"timestamp":%3,"ownerUid":"%4","ownerName":"%5"}',

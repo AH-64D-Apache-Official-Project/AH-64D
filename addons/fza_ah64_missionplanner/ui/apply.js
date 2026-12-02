@@ -125,7 +125,8 @@ function cancelApply() {
   var cancel = applyEl('btnApplyCancel');
   if (cancel) cancel.disabled = true;
   applyEl('applyStep').textContent = 'Stopping...';
-  callSQF('uiNamespace setVariable ["fza_mplanner_applyCancel", true];');
+  // An apply whose script has stopped can't answer, so the game answers for it
+  callSQF('uiNamespace setVariable ["fza_mplanner_applyCancel", true]; if (scriptDone (missionNamespace getVariable ["fza_mplanner_applyScript", scriptNull])) then {[createHashMapFromArray [["type", "done"], ["status", "failed"], ["text", "The apply had stopped without finishing. Check the loadout."], ["ifBusy", true]]] call fza_mplanner_fnc_pageEvent};');
 }
 
 // ESC: stops a running apply, or closes the finished panel
@@ -186,6 +187,8 @@ window.fza_mplanner_event = function(ev) {
       applyLog(ev.level, ev.text);
       break;
     case 'done':
+      // The apply may have finished on its own meanwhile
+      if (ev.ifBusy && !g_apply.busy) break;
       finishApply(String(ev.status || 'complete'), ev.text);
       break;
   }

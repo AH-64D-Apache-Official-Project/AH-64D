@@ -35,6 +35,15 @@ params [
 private _isDtc = _key isEqualTo "fza_mplanner_dtc_mission";
 if (!isServer || {isNull _player} || {_name isEqualTo ""} || {!_isDtc && {_key isNotEqualTo "fza_mplanner_saves_mission"}}) exitWith {};
 
+// The page reads the whole list at once, so a save it can't read would hide every player's saves
+if (_action isNotEqualTo "delete") then {
+    private _plan = if (count _json > 100000) then {nil} else {fromJSON _json};
+    if (isNil "_plan" || {!(_plan isEqualType createHashMap)}) then {_action = "unreadable"};
+};
+if (_action isEqualTo "unreadable") exitWith {
+    ["fza_mplanner_saveAnswer", [format ["'%1' could not be read, so it was not saved to the mission.", _name], "warn", _key], _player] call CBA_fnc_targetEvent;
+};
+
 private _saves = missionNamespace getVariable [_key, []];
 _saves = if (_saves isEqualType []) then {+_saves} else {[]};
 
