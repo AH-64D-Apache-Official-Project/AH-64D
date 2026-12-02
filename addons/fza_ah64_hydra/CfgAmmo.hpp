@@ -23,7 +23,6 @@ class CfgAmmo {
 
         ace_caliber                 = 20;    // ACE rearm: supply points per rocket pod
 
-        ace_frag_enabled            = 0;
         ace_frag_skip               = 1;
 
         fza_wpnPageIconB            = "";
@@ -83,7 +82,6 @@ class CfgAmmo {
     };
     class fza_275_m151: fza_275_base
     {
-        ace_frag_enabled            = 1;
         ace_frag_skip               = 0;
         fza_shortCode               = "6PD";
         fza_weaponName              = "fza_275_m151_wep";
@@ -236,7 +234,6 @@ class CfgAmmo {
     class fza_m73mpsm: GrenadeBase
     {
         // Scripted fragments instead
-        ace_frag_enabled            = 0;
         ace_frag_skip               = 1;
         // Each radius where 90% of prone people in the open are hit (m), and its chance: landing upright or tilted
         fza_fragRadii[]             = {20, 0.66, 5, 0.33};
@@ -304,7 +301,6 @@ class CfgAmmo {
     };
     class fza_flec_cluster: B_9x21_Ball
     {
-        ace_frag_enabled            = 0;
         ace_frag_skip               = 1;
         
         hit                         = 6;

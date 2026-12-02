@@ -1,4 +1,5 @@
 fza_hydra_payloadConfigs = createHashMap;
+fza_hydra_armourCache    = createHashMap;
 fza_hydra_coverShares    = createHashMap;
 fza_hydra_fragBatches    = [];
 fza_hydra_fragJobs       = [];

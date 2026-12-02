@@ -23,11 +23,10 @@ if (isNil "ace_medical_fnc_addDamageToUnit") exitWith {
     _unit setDamage [(damage _unit + _damage) min 1, true, _source, _instigator];
     1
 };
-if !(_unit getVariable ["ace_medical_allowDamage", true]) exitWith {0};
-
 private _killer = [_instigator, _source] select (isNull _instigator);
+// Not overriding invulnerability, so ACE leaves out units its medical keeps from harm
 {
-    [_unit, _x # 1, _x # 0, _type, _killer] call ace_medical_fnc_addDamageToUnit;
+    [_unit, _x # 1, _x # 0, _type, _killer, [], false] call ace_medical_fnc_addDamageToUnit;
 } forEach _wounds;
 
 count _wounds
