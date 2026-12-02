@@ -150,6 +150,11 @@ window.fza_mplanner_event = function(ev) {
     case 'notice':
       showPlannerNotice(ev.text, ev.level);
       break;
+    case 'savesChanged':
+      // One's own saves too: a list sent before the save can replace the page's after it
+      if ((ev.key === SAVE_STORAGE_KEYS.own || ev.key === SAVE_STORAGE_KEYS.mission) && saveLoadState.open) requestSaveSeed();
+      if (window.fzaDtc) window.fzaDtc.savesChanged(ev.key);
+      break;
     case 'refused':
       g_apply.answered = true;
       finishApply('refused', ev.text);

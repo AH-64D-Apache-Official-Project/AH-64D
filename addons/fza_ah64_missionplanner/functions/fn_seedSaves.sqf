@@ -6,6 +6,8 @@ if (isNull _display) exitWith { false };
 private _browser = _display displayCtrl 100;
 if (isNull _browser) exitWith { false };
 
+private _revision = missionNamespace getVariable ["fza_mplanner_savesRevision", 0];
+
 private _jsonEscape = {
     params ["_text"];
 
@@ -156,6 +158,14 @@ private _payload = format [
 ];
 
 private _jsCode = format ["window.fza_mplanner_receiveSeed && window.fza_mplanner_receiveSeed('%1');", _payload call _jsEscape];
-[_browser, _jsCode] call fza_mpd_fnc_execJs;
+_jsCode = [_jsCode] call fza_mplanner_fnc_jsText;
+
+// Built again if the saves changed meanwhile, as the page replaces its list with this one
+private _current = false;
+isNil {
+    _current = _revision isEqualTo (missionNamespace getVariable ["fza_mplanner_savesRevision", 0]);
+    if (_current) then {[_browser, _jsCode] call fza_mpd_fnc_execJs};
+};
+if (!_current) exitWith {[] call fza_mplanner_fnc_seedSaves};
 
 true;

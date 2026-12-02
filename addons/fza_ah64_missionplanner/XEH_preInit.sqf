@@ -28,6 +28,39 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
     _cat, [1, 50, 8, 0], 1
 ] call CBA_fnc_addSetting;
 
+// The server changes the mission's saves (fza_mplanner_fnc_missionSave) and sends everyone the new list
+["fza_mplanner_missionSave", {_this call fza_mplanner_fnc_missionSave}] call CBA_fnc_addEventHandler;
+["fza_mplanner_missionSaves", {
+    params ["_key", "_saves"];
+    missionNamespace setVariable [_key, _saves];
+    [_key] call fza_mplanner_fnc_savesChanged;
+}] call CBA_fnc_addEventHandler;
+["fza_mplanner_saveAnswer", {
+    params ["_text", ["_level", ""], ["_key", ""]];
+    [createHashMapFromArray [["type", "notice"], ["text", _text], ["level", _level]]] call fza_mplanner_fnc_pageEvent;
+    if (_key != "") then {[_key] call fza_mplanner_fnc_savesChanged};
+}] call CBA_fnc_addEventHandler;
+
+// Whether the aircraft's owner has the gunner's turret too (fza_mplanner_fnc_applyRun)
+["fza_mplanner_askReady", {
+    params ["_heli", "_player"];
+    ["fza_mplanner_ready", [local _heli && {_heli turretLocal [0]}], _player] call CBA_fnc_targetEvent;
+}] call CBA_fnc_addEventHandler;
+["fza_mplanner_ready", {
+    params ["_ready"];
+    fza_mplanner_ownerReady = _ready;
+}] call CBA_fnc_addEventHandler;
+
+// What another machine shows on the aircraft (fza_mplanner_fnc_applyRun)
+["fza_mplanner_askState", {
+    params ["_heli", "_player"];
+    ["fza_mplanner_state", [[_heli] call fza_mplanner_fnc_loadoutState], _player] call CBA_fnc_targetEvent;
+}] call CBA_fnc_addEventHandler;
+["fza_mplanner_state", {
+    params ["_state"];
+    fza_mplanner_otherState = _state;
+}] call CBA_fnc_addEventHandler;
+
 // The planner can be used from outside the aircraft, so everything that changes it runs where it is local
 
 // Fuel as a mass, made a share of the tanks fitted here, where the pylon and IAFS changes are already in.
@@ -47,32 +80,19 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
     _heli setAmmo ["fza_m230", _rounds];
 }] call CBA_fnc_addEventHandler;
 
-// The magazine_set_1200 animation swaps the magazine (onPhaseChanged), so its phase stays with the magazine fitted;
-// an animation already at that phase won't fire, so then the swap is made here
+// Animating magazine_set_1200 doesn't run its onPhaseChanged, so the magazine is swapped as well
 ["fza_mplanner_swapGunMag", {
     params ["_heli", "_phase"];
-    if (abs ((_heli animationSourcePhase "magazine_set_1200") - _phase) < 0.01) then {
-        [_heli, _phase] call fza_fnc_weaponSwapM230Mag;
-    } else {
-        _heli animateSource ["magazine_set_1200", _phase, true];
-    };
+    _heli animateSource ["magazine_set_1200", _phase, true];
+    [_heli, _phase] call fza_fnc_weaponSwapM230Mag;
 }] call CBA_fnc_addEventHandler;
 
-// On the gunner's turret, as fza_fnc_weaponPylonCheckValid expects; a pylon weapon no magazine uses any more is removed
+// On the gunner's turret, as fza_fnc_weaponPylonCheckValid expects
 ["fza_mplanner_setPylon", {
     params ["_heli", "_pylon", "_magazine", "_count"];
-    private _oldWeapon = getText (configFile >> "CfgMagazines" >> ((getPylonMagazines _heli) param [_pylon - 1, ""]) >> "pylonWeapon");
     _heli setPylonLoadout [_pylon, _magazine, false, [0]];
     if (_magazine != "") then {_heli setAmmoOnPylon [_pylon, _count]};
-    if (_oldWeapon == "" || {(getPylonMagazines _heli) findIf {getText (configFile >> "CfgMagazines" >> _x >> "pylonWeapon") == _oldWeapon} != -1}) exitWith {};
-    {
-        ["fza_mplanner_removeWeapon", [_heli, _oldWeapon, _x], _heli, _x] call CBA_fnc_turretEvent;
-    } forEach [[-1], [0]];
-}] call CBA_fnc_addEventHandler;
-
-["fza_mplanner_removeWeapon", {
-    params ["_heli", "_weapon", "_turret"];
-    _heli removeWeaponTurret [_weapon, _turret];
+    [_heli] call fza_mplanner_fnc_pylonWeapons;
 }] call CBA_fnc_addEventHandler;
 
 ["fza_mplanner_animate", {
@@ -84,7 +104,12 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
 ["fza_mplanner_finish", {
     params ["_heli", ["_restock", true]];
     _heli setVariable ["fza_mplanner_rearming", false];
-    [_heli] call fza_fnc_weaponPylonCheckValid;
+    // With the turret elsewhere, a change here would be undone
+    if (_heli turretLocal [0]) then {
+        [_heli] call fza_fnc_weaponPylonCheckValid;
+        // The check can change pylons too
+        [_heli] call fza_mplanner_fnc_pylonWeapons;
+    };
     [_heli] call bmkhs_fnc_massUpdate;
     if (_restock) then {[_heli] call fza_ase_fnc_restock};
 }] call CBA_fnc_addEventHandler;

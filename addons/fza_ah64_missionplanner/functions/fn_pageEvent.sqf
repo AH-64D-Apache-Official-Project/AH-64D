@@ -23,5 +23,6 @@ params [["_event", createHashMap, [createHashMap]]];
 private _display = uiNamespace getVariable ["fza_mplanner_display", displayNull];
 if (isNull _display) exitWith {false};
 
-[_display displayCtrl 100, "window.fza_mplanner_event && window.fza_mplanner_event(" + toJSON _event + ");"] call fza_mpd_fnc_execJs;
+private _code = "window.fza_mplanner_event && window.fza_mplanner_event(" + toJSON _event + ");";
+[_display displayCtrl 100, [_code] call fza_mplanner_fnc_jsText] call fza_mpd_fnc_execJs;
 true

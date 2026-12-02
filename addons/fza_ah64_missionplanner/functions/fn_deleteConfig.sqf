@@ -6,50 +6,22 @@ params [
 private _trimmedName = trim _name;
 if (_trimmedName isEqualTo "") exitWith {false};
 
-private _isMissionScope = toLower _scope isEqualTo "mission";
-private _key = ["fza_mplanner_saves_own", "fza_mplanner_saves_mission"] select _isMissionScope;
-private _namespace = [profileNamespace, missionNamespace] select _isMissionScope;
-private _playerUid = getPlayerUID player;
+if (toLower _scope isEqualTo "mission") exitWith {
+    ["fza_mplanner_missionSave", ["fza_mplanner_saves_mission", "delete", _trimmedName, "", player]] call CBA_fnc_serverEvent;
+    true
+};
 
-private _entries = +(_namespace getVariable [_key, []]);
+private _entries = +(profileNamespace getVariable ["fza_mplanner_saves_own", []]);
 if !(_entries isEqualType []) exitWith {false};
 
-private _nextEntries = [];
-private _deleted = false;
-
-{
-    private _entry = _x;
-    if !(_entry isEqualType []) then {
-        _nextEntries pushBack _entry;
-    } else {
-        if ((count _entry) < 1) then {
-            _nextEntries pushBack _entry;
-        } else {
-            private _entryName = _entry param [0, "", [""]];
-            if ((toLower _entryName) isEqualTo (toLower _trimmedName) && !_deleted) then {
-                private _ownerUid = _entry param [3, "", [""]];
-                private _ownerName = _entry param [4, "the owner", [""]];
-                if (_isMissionScope && {_ownerUid != ""} && {_ownerUid != _playerUid}) then {
-                    [createHashMapFromArray [["type", "notice"], ["level", "warn"], ["text", format ["Only %1 can delete that mission save.", _ownerName]]]] call fza_mplanner_fnc_pageEvent;
-                    _nextEntries pushBack _entry;
-                } else {
-                    _deleted = true;
-                };
-            } else {
-                _nextEntries pushBack _entry;
-            };
-        };
-    };
-} forEach _entries;
-
-if (!_deleted) exitWith {false};
-
-// Only mission saves are broadcast
-if (_isMissionScope) then {
-    missionNamespace setVariable [_key, _nextEntries, true];
-} else {
-    profileNamespace setVariable [_key, _nextEntries];
-    saveProfileNamespace;
+private _index = _entries findIf {
+    _x isEqualType [] && {(toLower (_x param [0, "", [""]])) isEqualTo (toLower _trimmedName)}
 };
+if (_index == -1) exitWith {false};
+_entries deleteAt _index;
+
+profileNamespace setVariable ["fza_mplanner_saves_own", _entries];
+saveProfileNamespace;
+["fza_mplanner_saves_own"] call fza_mplanner_fnc_savesChanged;
 
 true;

@@ -232,6 +232,6 @@ private _jsCode = format [
     _stateJson call _jsEscape,
     ["false", "true"] select _keepPlan
 ];
-[_browser, _jsCode] call fza_mpd_fnc_execJs;
+[_browser, [_jsCode] call fza_mplanner_fnc_jsText] call fza_mpd_fnc_execJs;
 
 true

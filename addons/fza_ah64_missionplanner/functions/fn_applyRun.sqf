@@ -11,6 +11,10 @@ Description:
     being destroyed or another player getting in stops it during the step in
     progress; a gun or fuel step keeps what it had done by then.
 
+    Pylon and gun changes wait until the aircraft's owner has the gunner's
+    turret too. The controls stay locked until they show on the aircraft and on
+    another machine, or for 15 seconds, and what did not show is reported.
+
     With an ammunition or fuel source required, the nearest source within the
     source distance is used. With ACE rearm's limited supply, items cost the
     source supply points, and removed items give them back.
@@ -67,6 +71,11 @@ if (_others isNotEqualTo []) exitWith {
 private _by = _heli getVariable ["fza_mplanner_applyingBy", objNull];
 if (alive _by && {_by != player} && {CBA_missionTime < (_heli getVariable ["fza_mplanner_applyUntil", 0])}) exitWith {
     ["refused", [["text", format ["%1 is applying a loadout to this aircraft.", name _by]]]] call _final;
+};
+
+// The turret is this machine's and the aircraft isn't, and no machine with only one can change the pylons or the gun
+if ((_heli unitTurret player) isEqualTo [0] && {!local _heli}) exitWith {
+    ["refused", [["text", "Get out or move to the pilot's seat first. The loadout can't be changed from the CPG's seat."]]] call _final;
 };
 
 private _plan = fromJSON _json;
@@ -317,23 +326,27 @@ _heli setVariable ["fza_mplanner_rearming", true, true];
 
 ["start", [["count", _count]]] call _send;
 
+private _boarded = {(crew _heli) select {isPlayer _x && {_x != player}}};
 private _abortReason = {
     if (uiNamespace getVariable ["fza_mplanner_applyCancel", false]) exitWith {"Cancelled."};
     if (isNull (uiNamespace getVariable ["fza_mplanner_display", displayNull])) exitWith {"Stopped: the planner was closed."};
     if (!alive player) exitWith {"Stopped: you were killed."};
     if (!alive _heli) exitWith {"Stopped: the aircraft was destroyed."};
-    private _boarded = (crew _heli) select {isPlayer _x && {_x != player}};
-    if (_boarded isNotEqualTo []) exitWith {
-        format ["Stopped: %1 got in. Applying a loadout with other players aboard desyncs it.", (_boarded apply {name _x}) joinString ", "]
+    private _in = call _boarded;
+    if (_in isNotEqualTo []) exitWith {
+        format ["Stopped: %1 got in, so the last changes may be lost. Check the loadout.", (_in apply {name _x}) joinString ", "]
     };
     ""
 };
 // Kept here rather than read back, as a remote aircraft's rounds take a moment to update
 private _gunNow = _gunHave;
 private _gunMax = [1200, 300] select _iafsHave;
+private _gunSent = false;
+private _slotsSent = [];
 private _setGun = {
     params ["_to", "_done", "_src"];
     private _rounds = round (_gunNow + (_to - _gunNow) * _done);
+    _gunSent = true;
     ["fza_mplanner_setGunAmmo", [_heli, _rounds], _heli] call CBA_fnc_targetEvent;
     [_src, [_gunNow, _rounds] call _gunCost] call _charge;
     _gunNow = _rounds;
@@ -350,6 +363,34 @@ private _ammoSource = {
 
 private _result = "complete";
 private _stopText = "";
+
+// The gunner's turret can change owner seconds after the aircraft does, as when a pilot gets in. A pylon or gun
+// change made in between is undone.
+private _ownerReady = {
+    if (local _heli) exitWith {_heli turretLocal [0]};
+    fza_mplanner_ownerReady = nil;
+    ["fza_mplanner_askReady", [_heli, player], _heli] call CBA_fnc_targetEvent;
+    private _asked = diag_tickTime;
+    waitUntil {uiSleep 0.05; !isNil "fza_mplanner_ownerReady" || {diag_tickTime - _asked > 2}};
+    missionNamespace getVariable ["fza_mplanner_ownerReady", false]
+};
+if ((_steps findIf {(_x # 0) in ["gunEmpty", "iafs", "gun", "pylon"]}) != -1 && {!(call _ownerReady)}) then {
+    ["log", [["level", "info"], ["text", "Waiting for the gunner's station to be ready."]]] call _send;
+    private _from = diag_tickTime;
+    private _ready = false;
+    waitUntil {
+        uiSleep 0.25;
+        _stopText = call _abortReason;
+        _ready = _stopText isEqualTo "" && {call _ownerReady};
+        _ready || {_stopText isNotEqualTo ""} || {diag_tickTime - _from > 30}
+    };
+    if (!_ready) then {
+        _steps = [];
+        _result = ["cancelled", "failed"] select (_stopText isEqualTo "");
+        if (_stopText isEqualTo "") then {_stopText = "Nothing was changed: the gunner's station wasn't ready within 30 seconds. Get any AI out of it, then try again."};
+    };
+};
+
 private _ammoGone = false;
 private _changesSent = false;
 {
@@ -460,6 +501,7 @@ private _changesSent = false;
                 };
                 ["fza_mplanner_setGunAmmo", [_heli, 0], _heli] call CBA_fnc_targetEvent;
                 [_src, _cost] call _charge;
+                _gunSent = true;
                 _gunNow = 0;
                 _gunMax = [1200, 300] select _iafsWant;
             };
@@ -471,6 +513,7 @@ private _changesSent = false;
             };
             case "pylon": {
                 private _slot = _data # 0;
+                _slotsSent pushBack _slot;
                 ["fza_mplanner_setPylon", [_heli, _slot + 1, _wantMags # _slot, [_slot] call _roundsFor], _heli] call CBA_fnc_targetEvent;
                 [_src, _cost] call _charge;
             };
@@ -500,6 +543,72 @@ private _changesSent = false;
 // ── Finish ─────────────────────────────────────────────────────────────────
 _heli setVariable ["fza_mplanner_rearming", false, true];
 ["fza_mplanner_finish", [_heli, _result isEqualTo "complete"], _heli] call CBA_fnc_targetEvent;
+
+// ── Check ──────────────────────────────────────────────────────────────────
+private _notShown = {
+    private _mags = getPylonMagazines _heli;
+    private _missing = _slotsSent select {
+        private _want = [_wantMags # _x] call _norm;
+        private _loaded = _want != "" && {!(_want in _placeholders)};
+        _want != ([_mags # _x] call _norm) || {_loaded && {((_heli ammoOnPylon (_x + 1)) max 0) != ([_x] call _roundsFor)}}
+    };
+    _missing = _missing apply {[_x] call _slotLabel};
+    if (_gunSent && {(_heli ammo "fza_m230") != _gunNow}) then {_missing pushBack format ["Gun: %1 rounds", _gunNow]};
+    _missing
+};
+// Pylon and gun changes can take seconds to reach other machines. Whoever takes the turret before then brings what
+// their machine has, and the rest are lost. This compares the owner with another machine.
+private _settled = {
+    fza_mplanner_otherState = nil;
+    switch (true) do {
+        case (!local _heli): {["fza_mplanner_askState", [_heli, player], _heli] call CBA_fnc_targetEvent};
+        case (!isServer): {["fza_mplanner_askState", [_heli, player]] call CBA_fnc_serverEvent};
+        default {
+            private _other = (allPlayers select {_x != player && {!(_x isKindOf "HeadlessClient_F")}}) param [0, objNull];
+            if (isNull _other) then {
+                fza_mplanner_otherState = [_heli] call fza_mplanner_fnc_loadoutState;
+            } else {
+                ["fza_mplanner_askState", [_heli, player], _other] call CBA_fnc_targetEvent;
+            };
+        };
+    };
+    private _asked = diag_tickTime;
+    waitUntil {uiSleep 0.05; !isNil "fza_mplanner_otherState" || {diag_tickTime - _asked > 2}};
+    (missionNamespace getVariable ["fza_mplanner_otherState", []]) isEqualTo ([_heli] call fza_mplanner_fnc_loadoutState)
+};
+if (_gunSent || {_slotsSent isNotEqualTo []}) then {
+    private _from = diag_tickTime;
+    private _told = false;
+    private _missing = [];
+    private _in = [];
+    private _same = false;
+    waitUntil {
+        uiSleep 0.1;
+        _missing = if (_result isEqualTo "complete") then {call _notShown} else {[]};
+        _same = _missing isEqualTo [] && {call _settled};
+        _in = call _boarded;
+        if (!_same && {!_told} && {diag_tickTime - _from > 1}) then {
+            _told = true;
+            ["log", [["level", "info"], ["text", "Waiting for the changes to reach everyone."]]] call _send;
+        };
+        _same || {_in isNotEqualTo []} || {diag_tickTime - _from > 15}
+    };
+    switch (true) do {
+        case (_same): {};
+        case (_in isNotEqualTo []): {
+            if (_result isEqualTo "complete") then {
+                [format ["%1 got in before the changes had reached everyone, so some may be lost. Check the loadout.", (_in apply {name _x}) joinString ", "]] call _warn;
+            };
+        };
+        case (_missing isNotEqualTo []): {
+            {[format ["%1 did not show on the aircraft within 15 seconds.", _x]] call _warn} forEach _missing;
+        };
+        default {
+            ["The changes had not reached everyone after 15 seconds. Check the loadout before anyone else gets in."] call _warn;
+        };
+    };
+};
+
 _heli setVariable ["fza_mplanner_applyingBy", objNull, true];
 _heli setVariable ["fza_mplanner_applyUntil", 0, true];
 _heli setVariable ["bmkhs_inputLockout", false, true];

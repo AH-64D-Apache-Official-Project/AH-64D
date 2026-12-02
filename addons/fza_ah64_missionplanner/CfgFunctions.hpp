@@ -16,7 +16,12 @@ class CfgFunctions
             class seedCurrentConfig {};
             class applyConfig {};
             class applyRun {};
+            class jsText {};
+            class loadoutState {};
+            class missionSave {};
             class pageEvent {};
+            class pylonWeapons {};
+            class savesChanged {};
             class sources {};
             class supply {};
         };

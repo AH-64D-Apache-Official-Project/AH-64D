@@ -120,10 +120,6 @@ function getSaveKey(scope) {
   return SAVE_STORAGE_KEYS[scope] || SAVE_STORAGE_KEYS.own;
 }
 
-// Delete tombstones: track locally-deleted save names so that stale SQF seeds
-// (which read profileNamespace before fn_deleteConfig ran) cannot re-add them.
-// Persisted in localStorage so the filter survives a planner relaunch within
-// the same ArmA 3 session.  Cleared once the seed confirms the name is gone.
 function hydrateSavesFromSqfSeed() {
   var seed = readQueryParam('sqfseed');
   if (!seed) return;
@@ -405,12 +401,9 @@ function receiveSqfSaveSeed(payloadText) {
       return out;
     }
 
-    var _ownCount = parsed.own ? parsed.own.length : 0;
-    var _missionCount = parsed.mission ? parsed.mission.length : 0;
-    var _ownSeed = normalizeSeedList(parsed.own);
-    var _msnSeed = normalizeSeedList(parsed.mission);
-    writeSaveStore('own',     mergeSaveEntries(readSaveStoreRaw('own'), _ownSeed));
-    writeSaveStore('mission', mergeSaveEntries(readSaveStoreRaw('mission'), _msnSeed));
+    // The game's lists replace the page's, so deleted saves go too
+    writeSaveStore('own',     normalizeSeedList(parsed.own));
+    writeSaveStore('mission', normalizeSeedList(parsed.mission));
     saveLoadState.seedReceived = true;
 
     // Update FARP list
@@ -524,7 +517,7 @@ function updateSaveLoadControls() {
 
   if (!hintEl) return;
   if (scope === 'mission' && entry && !canDeleteEntry(scope, entry)) {
-    hintEl.textContent = 'Mission saves display their owner. Only the owner can delete a mission save.';
+    hintEl.textContent = 'Mission saves display their owner. Only the owner can overwrite or delete a mission save.';
   } else if (scope === 'own') {
     hintEl.textContent = 'Select an OWN save to load it, overwrite it, or push it into missionNamespace for the current mission.';
   } else {
@@ -654,6 +647,10 @@ function saveCurrentPlannerState() {
   var idx = findSaveIndex(entries, name);
   if (idx !== -1 && entries[idx].locked) {
     showPlannerNotice('Cannot overwrite a built-in preset. Choose a different name.', 'warn');
+    return;
+  }
+  if (idx !== -1 && !canDeleteEntry(scope, entries[idx])) {
+    showPlannerNotice('Only the owner can overwrite that mission save. Choose a different name.', 'warn');
     return;
   }
   if (idx !== -1) {
@@ -797,6 +794,10 @@ function pushSelectedPlannerStateToMission() {
 
   var missionEntries = readSaveStore('mission');
   var idx = findSaveIndex(missionEntries, entry.name);
+  if (idx !== -1 && !canDeleteEntry('mission', missionEntries[idx])) {
+    showPlannerNotice('Only the owner can overwrite that mission save. Save yours under a different name first.', 'warn');
+    return;
+  }
   if (idx !== -1) {
     showDeleteConfirm('Overwrite mission save "' + missionEntries[idx].name + '"?', function() {
       writeMissionPush(entry);
