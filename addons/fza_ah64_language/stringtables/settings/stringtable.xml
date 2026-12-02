@@ -171,6 +171,40 @@
             <Turkish>Per Item modunda Görev Planlayıcının saniyede kaç litre yakıt ikmali veya boşaltması yaptığı.</Turkish>
             <Dutch>Liter per seconde waarmee de missieplanner in de modus Per Item tankt of brandstof aftapt.</Dutch>
         </Key>
+        <Key ID="STR_FZA_AH64_MPLANNER_LOCK_SEATS">
+            <Original>Lock Seats While Applying</Original>
+            <English>Lock Seats While Applying</English>
+            <Czech>Zamknout sedadla během použití</Czech>
+            <French>Verrouiller les sièges pendant l'application</French>
+            <Spanish>Bloquear asientos al aplicar</Spanish>
+            <Italian>Blocca i posti durante l'applicazione</Italian>
+            <Polish>Blokuj miejsca podczas stosowania</Polish>
+            <Portuguese>Travar assentos ao aplicar</Portuguese>
+            <Russian>Блокировать места при применении</Russian>
+            <German>Sitze beim Anwenden sperren</German>
+            <Korean>적용 중 좌석 잠금</Korean>
+            <Japanese>適用中は座席をロック</Japanese>
+            <Chinesesimp>应用时锁定座位</Chinesesimp>
+            <Turkish>Uygularken Koltukları Kilitle</Turkish>
+            <Dutch>Stoelen vergrendelen tijdens toepassen</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_MPLANNER_LOCK_SEATS_DESC">
+            <Original>Locks every seat while the Mission Planner applies a loadout, so nobody can get in and undo its changes. When off, someone getting in stops the apply instead.</Original>
+            <English>Locks every seat while the Mission Planner applies a loadout, so nobody can get in and undo its changes. When off, someone getting in stops the apply instead.</English>
+            <Czech>Během použití výzbroje plánovačem mise zamkne všechna sedadla, aby nikdo nemohl nastoupit a zrušit jeho změny. Když je vypnuto, nástup jiného hráče použití zastaví.</Czech>
+            <French>Verrouille tous les sièges pendant que le planificateur de mission applique un chargement, pour que personne ne puisse monter et annuler ses changements. Désactivé, quelqu'un qui monte arrête l'application.</French>
+            <Spanish>Bloquea todos los asientos mientras el planificador de misión aplica una carga, para que nadie pueda subir y deshacer sus cambios. Si está desactivado, quien suba detiene la aplicación.</Spanish>
+            <Italian>Blocca tutti i posti mentre il pianificatore di missione applica un carico, così nessuno può salire e annullarne le modifiche. Se disattivato, chi sale interrompe l'applicazione.</Italian>
+            <Polish>Blokuje wszystkie miejsca, gdy planer misji stosuje uzbrojenie, aby nikt nie mógł wsiąść i cofnąć jego zmian. Gdy wyłączone, wejście kogoś zatrzymuje stosowanie.</Polish>
+            <Portuguese>Trava todos os assentos enquanto o planejador de missão aplica um carregamento, para que ninguém possa entrar e desfazer suas alterações. Desativado, alguém que entrar interrompe a aplicação.</Portuguese>
+            <Russian>Блокирует все места, пока планировщик миссии применяет загрузку, чтобы никто не мог сесть и отменить изменения. Если выключено, посадка другого игрока останавливает применение.</Russian>
+            <German>Sperrt alle Sitze, während der Missionsplaner eine Beladung anwendet, damit niemand einsteigen und die Änderungen rückgängig machen kann. Wenn aus, stoppt ein Einsteigender das Anwenden.</German>
+            <Korean>임무 계획기가 무장을 적용하는 동안 모든 좌석을 잠가 아무도 탑승해 변경 사항을 되돌릴 수 없게 합니다. 끄면 누군가 탑승할 때 적용이 중지됩니다.</Korean>
+            <Japanese>ミッションプランナーが搭載を適用している間、すべての座席をロックし、誰も搭乗して変更を取り消せないようにします。オフの場合、誰かが搭乗すると適用が停止します。</Japanese>
+            <Chinesesimp>任务规划器应用挂载时锁定所有座位，以免有人上机撤销更改。关闭时，有人上机会停止应用。</Chinesesimp>
+            <Turkish>Görev Planlayıcı bir yükleme uygularken tüm koltukları kilitler, böylece kimse binip değişiklikleri geri alamaz. Kapalıyken biri binerse uygulama durur.</Turkish>
+            <Dutch>Vergrendelt alle stoelen terwijl de missieplanner een bewapening toepast, zodat niemand kan instappen en de wijzigingen ongedaan kan maken. Uit: wie instapt, stopt het toepassen.</Dutch>
+        </Key>
         <Key ID="STR_FZA_AH64_SETTINGS_LMC_SENSITIVITY">
             <Original>LMC Sensitivity</Original>
             <English>LMC Sensitivity</English>

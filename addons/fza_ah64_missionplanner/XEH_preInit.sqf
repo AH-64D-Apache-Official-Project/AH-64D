@@ -28,6 +28,11 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
     _cat, [1, 50, 8, 0], 1
 ] call CBA_fnc_addSetting;
 
+["fza_mplanner_lockSeatsOnApply", "CHECKBOX",
+    [(localize "STR_FZA_AH64_MPLANNER_LOCK_SEATS"), (localize "STR_FZA_AH64_MPLANNER_LOCK_SEATS_DESC")],
+    _cat, true, 1
+] call CBA_fnc_addSetting;
+
 // The server changes the mission's saves (fza_mplanner_fnc_missionSave) and sends everyone the new list
 ["fza_mplanner_missionSave", {_this call fza_mplanner_fnc_missionSave}] call CBA_fnc_addEventHandler;
 ["fza_mplanner_missionSaves", {
@@ -129,7 +134,7 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
         _heli lockDriver true;
         {_heli lockTurret [_x, true]} forEach _turrets;
         _heli lockCargo true;
-        ["fza_mplanner_watchSeats", [_heli]] call CBA_fnc_serverEvent;
+        ["fza_mplanner_watchApply", [_heli]] call CBA_fnc_serverEvent;
     } else {
         if (isNil "_was") exitWith {};
         // Anything unreadable in the saved locks counts as unlocked
@@ -147,11 +152,11 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
 }] call CBA_fnc_addEventHandler;
 
 // Once an apply's time is up, as when the player applying disconnects or its script stops: unlocks the seats until
-// they are, and 30 seconds later clears the apply itself
-["fza_mplanner_watchSeats", {
+// they are, and 10 seconds later clears the apply itself
+["fza_mplanner_watchApply", {
     params ["_heli"];
-    if (isNull _heli || {_heli getVariable ["fza_mplanner_seatWatch", false]}) exitWith {};
-    _heli setVariable ["fza_mplanner_seatWatch", true];
+    if (isNull _heli || {_heli getVariable ["fza_mplanner_applyWatch", false]}) exitWith {};
+    _heli setVariable ["fza_mplanner_applyWatch", true];
     [_heli] spawn {
         params ["_heli"];
         private _expired = -1;
@@ -163,7 +168,7 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
             if (_expired < 0) then {_expired = CBA_missionTime};
             private _late = CBA_missionTime - _expired;
             private _by = _heli getVariable ["fza_mplanner_applyingBy", objNull];
-            if (!isNull _by && {_late > 30}) then {
+            if (!isNull _by && {_late > 10}) then {
                 _heli setVariable ["fza_mplanner_applyingBy", objNull, true];
                 _heli setVariable ["fza_mplanner_rearming", false, true];
                 _heli setVariable ["bmkhs_inputLockout", false, true];
@@ -173,10 +178,10 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
             private _locked = !isNil {_heli getVariable "fza_mplanner_seatLocks"};
             if (_locked && {CBA_missionTime >= _next}) then {
                 ["fza_mplanner_lockSeats", [_heli, false], _heli] call CBA_fnc_targetEvent;
-                _next = CBA_missionTime + ([0, 15] select (_late > 30));
+                _next = CBA_missionTime + ([0, 5] select (_late > 30));
             };
             !_locked && {isNull _by}
         };
-        if (!isNull _heli) then {_heli setVariable ["fza_mplanner_seatWatch", false]};
+        if (!isNull _heli) then {_heli setVariable ["fza_mplanner_applyWatch", false]};
     };
 }] call CBA_fnc_addEventHandler;

@@ -14,7 +14,8 @@ Description:
     Pylon and gun changes wait until the aircraft's owner has the gunner's
     turret too. The controls stay locked until they show on the aircraft and on
     another machine, or for 15 seconds, and what did not show is reported.
-    Every seat is locked meanwhile, so nobody else gets in.
+    Every seat is locked meanwhile, unless the server setting is off, so nobody
+    else gets in.
 
     With an ammunition or fuel source required, the nearest source within the
     source distance is used. With ACE rearm's limited supply, items cost the
@@ -321,10 +322,25 @@ private _count = count _steps;
 
 // ── Run ────────────────────────────────────────────────────────────────────
 _heli setVariable ["fza_mplanner_applyingBy", player, true];
-_heli setVariable ["fza_mplanner_applyUntil", CBA_missionTime + 60, true];
+_heli setVariable ["fza_mplanner_applyUntil", CBA_missionTime + 20, true];
 _heli setVariable ["bmkhs_inputLockout", true, true];
 _heli setVariable ["fza_mplanner_rearming", true, true];
-["fza_mplanner_lockSeats", [_heli, true], _heli] call CBA_fnc_targetEvent;
+// Keeps the apply's time 20 seconds ahead while this script runs, outside the script scheduler so a busy one can't
+// let it lapse. If the script stops, the server notices once the time is up.
+// A stopped script's handle reads as null, so whether there is one is decided here
+private _main = missionNamespace getVariable ["fza_mplanner_applyScript", scriptNull];
+[{
+    params ["_args", "_handle"];
+    _args params ["_heli", "_main", "_tracked", "_by"];
+    if ((_tracked && {scriptDone _main}) || {isNull _heli} || {(_heli getVariable ["fza_mplanner_applyingBy", objNull]) isNotEqualTo _by}) exitWith {
+        [_handle] call CBA_fnc_removePerFrameHandler;
+    };
+    _heli setVariable ["fza_mplanner_applyUntil", CBA_missionTime + 20, true];
+}, 5, [_heli, _main, !isNull _main, player]] call CBA_fnc_addPerFrameHandler;
+["fza_mplanner_watchApply", [_heli]] call CBA_fnc_serverEvent;
+if (["fza_mplanner_lockSeatsOnApply", true] call _setting) then {
+    ["fza_mplanner_lockSeats", [_heli, true], _heli] call CBA_fnc_targetEvent;
+};
 
 ["start", [["count", _count]]] call _send;
 
@@ -466,7 +482,6 @@ private _changesSent = false;
         continue;
     };
 
-    _heli setVariable ["fza_mplanner_applyUntil", CBA_missionTime + _seconds + 30, true];
     ["step", [["index", _forEachIndex + 1], ["count", _count], ["label", _label], ["duration", _seconds]]] call _send;
 
     private _t0 = diag_tickTime;
@@ -543,8 +558,6 @@ private _changesSent = false;
 } forEach _steps;
 
 // ── Finish ─────────────────────────────────────────────────────────────────
-// Time for the check below, so the seats aren't unlocked by the server meanwhile
-_heli setVariable ["fza_mplanner_applyUntil", CBA_missionTime + 45, true];
 _heli setVariable ["fza_mplanner_rearming", false, true];
 ["fza_mplanner_finish", [_heli, _result isEqualTo "complete"], _heli] call CBA_fnc_targetEvent;
 
