@@ -500,13 +500,19 @@ private _changesSent = false;
             _fsrc = _s;
             if (!isNull _s && {_l >= 0} && {_l < _net}) then {
                 [format ["The fuel source holds %1 L, so the aircraft gets that much.", round _l]] call _warn;
-                // The tanks being filled get the same share of what they were to gain
-                private _share = (_remove + _l * 0.8) / _add;
+                // Forward and aft fill first, each by the same share of what it was to gain, then the centre tank, then aux
+                private _left = _remove + _l * 0.8;
                 {
-                    private _from = _have getOrDefault [_x, 0];
-                    private _to = _targets get _x;
-                    if (_to > _from) then {_targets set [_x, _from + (_to - _from) * _share]};
-                } forEach (keys _targets);
+                    private _names = _x select {(_targets getOrDefault [_x, 0]) > (_have getOrDefault [_x, 0])};
+                    private _gain = 0;
+                    {_gain = _gain + (_targets get _x) - (_have getOrDefault [_x, 0])} forEach _names;
+                    private _share = if (_gain > 0) then {(_left / _gain) min 1} else {0};
+                    {
+                        private _from = _have getOrDefault [_x, 0];
+                        _targets set [_x, _from + ((_targets get _x) - _from) * _share];
+                    } forEach _names;
+                    _left = (_left - _gain) max 0;
+                } forEach [["fwd", "aft"], ["ctr"], ["aux"], (keys _targets) - ["fwd", "aft", "ctr", "aux"]];
                 _add = _remove + _l * 0.8;
                 _net = _l;
             };
