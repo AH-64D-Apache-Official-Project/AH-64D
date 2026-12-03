@@ -26,20 +26,12 @@
 //  bladeChord   - m
 //  bladeMass    - kg, one blade
 //
-//  DISC TILT - min / mid / max in deg, interpolated from the centred stick. A rotor whose
-//  disc does not tilt declares zeroes.
+//  CYCLIC - lonCyclic / latCyclic min / mid / max, blade pitch in deg, interpolated from the
+//  centred stick. A rotor with no cyclic declares zeroes.
 //
-//  coneAngle    - deg at full collective. Coning lifts the tips, so the thrust position
-//                 moves inboard and the disc carries a vertical arm.
-//  rollLiftCoef / pitchLiftCoef - the cyclic lift coefficient, independent of the
-//                 collective's. This is what makes the fore/aft and left/right blades carry
-//                 different lift, so the pitch and roll moments come out of real forces at
-//                 real positions rather than being applied as a torque. Core scales both
-//                 with collective: see cyclicFade below.
+//  hingeOffsetRatio - flap hinge offset over blade radius, e / R. The blades flap about it.
 //  gndEffValue  - thrust multiplier on the deck, fading to 1.0 by one rotor diameter up.
 //                 A rotor that does not sit in ground effect declares 1.0.
-//  reacTqScalar - scales the tangential blade drag that produces the yaw reaction. The same
-//                 drag drives the transmission, which this does not touch.
 //
 //  liftCoefTable / dragCoefTable - rows are the control axis that loads this rotor
 //  (collective for a main, pedal for a tail), columns are the airspeeds in the header row,
@@ -47,11 +39,6 @@
 //  how they vary with speed - that is what the transmission feels.
 
     numSimpleRotors = 2;
-    //Cyclic lift coefficients against collective - {scale at the floor, collective at or below
-    //which the floor applies, collective at or above which they are full}. The floor is the
-    //authority left in an autorotation. 0.20 is taxi power (30% torque), 0.30 is 48% torque.
-    //Required with wheels.
-    cyclicFade[] = {0.5, 0.20, 0.30};
     //Gross mass the main rotor tables were fitted at - 18,000 lb. Core adjusts lift for weight from it.
     fitGrossMass = 8165; //kg
     //Rotor limits, Nr - {normal low, normal high, high rotor, maximum}; below and above normal is transient.
@@ -72,18 +59,15 @@
             bladeChord       = 0.533;     //m
             bladeMass        = 72.108;    //kg
 
-            pitchFlapMin     = -10.0;     //deg
-            pitchFlapMid     =   0.0;
-            pitchFlapMax     =  20.0;
-            rollFlapMin      = -10.5;
-            rollFlapMid      =   0.0;
-            rollFlapMax      =   7.0;
+            lonCyclicMin     = -10.0;     //deg
+            lonCyclicMid     =   0.0;
+            lonCyclicMax     =  20.0;
+            latCyclicMin     = -10.5;
+            latCyclicMid     =   0.0;
+            latCyclicMax     =   7.0;
 
-            coneAngle        = 12.0;  //deg at full collective
-            rollLiftCoef     = 0.15; //0.19
-            pitchLiftCoef    = 0.40; //0.36 > 0.54 > 0.72
+            hingeOffsetRatio = 0.038;     //11 in of 288 in
             gndEffValue      = 1.225;
-            reacTqScalar     = 0.50;
             autoTorque       = 80.0;
 
             //Fitted by rotortables.py (AIRCRAFT_GUIDE, "Fitting the main rotor tables") at the game's CoM
@@ -129,19 +113,16 @@
             bladeChord       = 0.253;     //m
             bladeMass        = 5.131;     //kg
 
-            //The tail disc does not tilt - pedal changes its pitch, not its plane.
-            pitchFlapMin     = 0.0;
-            pitchFlapMid     = 0.0;
-            pitchFlapMax     = 0.0;
-            rollFlapMin      = 0.0;
-            rollFlapMid      = 0.0;
-            rollFlapMax      = 0.0;
+            //No cyclic - pedal changes its pitch, not its plane.
+            lonCyclicMin     = 0.0;
+            lonCyclicMid     = 0.0;
+            lonCyclicMax     = 0.0;
+            latCyclicMin     = 0.0;
+            latCyclicMid     = 0.0;
+            latCyclicMax     = 0.0;
 
-            coneAngle        = 0.0;
-            rollLiftCoef     = 0.0;
-            pitchLiftCoef    = 0.0;
+            hingeOffsetRatio = 0.0;
             gndEffValue      = 1.0;
-            reacTqScalar     = 0.25;
             autoTorque       = 0.0;
 
             //Pedal through controlMap is the table key: the map is the feel (the H-60's), the
