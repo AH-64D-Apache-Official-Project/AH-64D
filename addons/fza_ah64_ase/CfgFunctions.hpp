@@ -61,6 +61,7 @@ class CfgFunctions
             class aceDoppler {RECOMPILE_FLAG;};
             class aceRadarChaff {RECOMPILE_FLAG;};
             class aceRadarFilter {RECOMPILE_FLAG;};
+            class aceRadarSize {RECOMPILE_FLAG;};
             class decoyFired {RECOMPILE_FLAG;};
         };
         class event {

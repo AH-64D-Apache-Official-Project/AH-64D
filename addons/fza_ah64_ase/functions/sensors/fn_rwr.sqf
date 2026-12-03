@@ -22,6 +22,19 @@ params ["_heli"];
 
 [] params [["_rwrObjects",[]],["_rwrCount",0],["_rwrAudio",[]],["_launching",[]]];
 private _threats = getSensorThreats _heli;
+// Missiles guiding on the aircraft are only among its threats where it is local: shared from there, so the other crew
+// station shows and announces the launch too
+if (local _heli) then {
+    [_heli, "fza_ah64_ase_rlwrMissiles", (_threats select {(_x # 1) == "missile"}) apply {_x # 0}] call fza_fnc_updateNetworkGlobal;
+} else {
+    private _announced = _heli getVariable ["fza_ah64_ase_mslAnnounced", []];
+    {
+        private _missile = _x;
+        if (isNull _missile || {_threats findIf {(_x # 0) isEqualTo _missile} >= 0}) then {continue;};
+        _threats pushBack [_missile, "missile", []];
+        if !(_missile in _announced) then {[_heli, objNull, _missile] spawn fza_ase_fnc_missileWarning;};
+    } forEach (_heli getVariable ["fza_ah64_ase_rlwrMissiles", []]);
+};
 
 {
     _x params ["_object", "_type", "_sensor"];

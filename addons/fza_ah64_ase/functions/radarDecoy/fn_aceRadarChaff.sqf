@@ -8,7 +8,10 @@ Description:
     either side of the target's range, and the beam across: ASE_RADAR_CHAFF_SEEKER_BEAM for a missile seeker,
     ASE_RADAR_BEAM_HALF_ANGLE for the launcher's radar, never under ASE_RADAR_CHAFF_CELL.
     Chaff all but stops, so the chance is full while the target is no faster along the line of
-    sight than the Doppler filter, falling to none at ASE_RADAR_CHAFF_DOPPLER_LIMIT. The
+    sight than the Doppler filter, falling to ASE_RADAR_CHAFF_DOPPLER_FLOOR of it at
+    ASE_RADAR_CHAFF_DOPPLER_LIMIT and to none at ASE_RADAR_CHAFF_DOPPLER_ZERO. Rounds in one
+    cell merge into one cloud, so only ASE_RADAR_CHAFF_MAX_ROUNDS are rolled. A target smaller
+    to radar is hidden better: the chance is divided by its size (fza_ase_fnc_aceRadarSize). The
     missile's seeker must have it in its cone and in sight. Once a radar check.
     Draw only: no roll, the chaff drawn green with a chance, red without.
 
@@ -40,7 +43,11 @@ private _range       = _radarPos vectorDistance _targetPos;
 private _los         = _radarPos vectorFromTo _targetPos;
 private _radialSpeed = abs ((velocity _target) vectorDotProduct _los);
 private _chance = ASE_RADAR_CHAFF_CHANCE * _chaffEffectiveness * (missionNamespace getVariable ["ace_missileguidance_chaffEffectivenessCoef", 1])
-    * linearConversion [_minimumSpeed, ASE_RADAR_CHAFF_DOPPLER_LIMIT max (_minimumSpeed + 1), _radialSpeed, 1, 0, true];
+    * ([
+        linearConversion [ASE_RADAR_CHAFF_DOPPLER_LIMIT, ASE_RADAR_CHAFF_DOPPLER_ZERO, _radialSpeed, ASE_RADAR_CHAFF_DOPPLER_FLOOR, 0, true],
+        linearConversion [_minimumSpeed, ASE_RADAR_CHAFF_DOPPLER_LIMIT max (_minimumSpeed + 1), _radialSpeed, 1, ASE_RADAR_CHAFF_DOPPLER_FLOOR, true]
+    ] select (_radialSpeed <= ASE_RADAR_CHAFF_DOPPLER_LIMIT))
+    / (_target call fza_ase_fnc_aceRadarSize);
 private _log       = !_drawOnly && {missionNamespace getVariable ["fza_ase_radarDebug", false]};
 private _crossGate = ASE_RADAR_CHAFF_CELL max (_range * tan ([ASE_RADAR_CHAFF_SEEKER_BEAM, ASE_RADAR_BEAM_HALF_ANGLE] select (_seekerAngle < 0)));
 private _reach     = ASE_RADAR_CHAFF_RANGE_GATE + _crossGate;
@@ -90,6 +97,7 @@ private _nearest = 1e9;
     };
     if !(_considered) then {continue;};
     _inView = _inView + 1;
+    if (_inView > ASE_RADAR_CHAFF_MAX_ROUNDS) then {continue;};
     if (random 1 < _chance) exitWith {_chaff = _x;};
 } forEach (_target nearObjects ["Default", _reach]);
 

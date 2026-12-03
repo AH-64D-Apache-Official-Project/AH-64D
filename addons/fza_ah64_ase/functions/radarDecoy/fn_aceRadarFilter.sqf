@@ -5,7 +5,8 @@ Description:
     Whether a Doppler radar loses a target in ground clutter: slower along the line of sight
     than the Doppler filter, and either the beam's lower half reaches the ground around it or
     ground lies behind it within the missile's time filter. A running helicopter's rotor
-    still shows it ASE_RADAR_ROTOR_CHANCE of checks. In place of ACE's
+    still shows it ASE_RADAR_ROTOR_CHANCE of checks, times its size to radar
+    (fza_ase_fnc_aceRadarSize). In place of ACE's
     ace_missileguidance_fnc_shouldFilterRadarHit, once a radar check.
 
 Parameters:
@@ -62,7 +63,7 @@ if !(_clutter) then {
         _checked = _checked + _step;
     };
 };
-private _rotor = _clutter && {_target isKindOf "Helicopter"} && {isEngineOn _target} && {random 1 < ASE_RADAR_ROTOR_CHANCE};
+private _rotor = _clutter && {_target isKindOf "Helicopter"} && {isEngineOn _target} && {random 1 < ASE_RADAR_ROTOR_CHANCE * (_target call fza_ase_fnc_aceRadarSize)};
 private _lost  = _clutter && {!_rotor};
 
 if (_log) then {
