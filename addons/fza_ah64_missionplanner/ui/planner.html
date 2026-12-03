@@ -688,11 +688,11 @@
 <div id="closeConfirmModal" class="modal-backdrop confirm-modal" aria-hidden="true">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="closeConfirmTitle">
     <div class="modal-head">
-      <div id="closeConfirmTitle" class="modal-title">Unsaved Changes</div>
+      <div id="closeConfirmTitle" class="modal-title">Not Applied</div>
       <button id="btnCloseConfirmCancel" type="button" class="modal-close">Cancel</button>
     </div>
     <div class="modal-body">
-      <div class="confirm-message">Config has been modified but not applied to the aircraft.<br>Close without applying?</div>
+      <div class="confirm-message">The planner's loadout hasn't been applied to the aircraft.<br>Close without applying?</div>
       <div class="confirm-actions">
         <button id="btnCloseConfirmYes" type="button">Close Without Applying</button>
       </div>
@@ -854,7 +854,6 @@ window.fza_mplanner_receiveCurrentConfig = function(stateJson, keepPlan) {
       initialAircraftState = _snap;
       var plan = keepPlan ? getPlannerState() : null;
       applyPlannerState(state);
-      markConfigClean();
       markAircraftState();
       if (plan) {
         applyPlannerState(plan);
@@ -978,6 +977,7 @@ document.getElementById('btnApplyConfig').addEventListener('click', function() {
   var state = getAffordableApplyState();
   var legacy = buildLegacyApplyPayload(state);
   if (!fuelPlanChanged(state.fuel, lastSeededAircraftState && lastSeededAircraftState.fuel)) legacy.fuel = -1;
+  else legacy.fuelTanks = fuelPlanTanksKg(state.fuel);
   var tailNum = state.tailNum !== undefined ? state.tailNum : '';
   var msnEquip = state.msnEquip !== undefined ? state.msnEquip : 'US';
   var cannonRds = parseInt(state.cannonRds || 0, 10) || 0;

@@ -699,7 +699,7 @@ function loadSelectedPlannerState() {
   }
 
   applyPlannerState(entries[idx].state);
-  markConfigClean();
+  syncApplyPending();
   saveLoadState.selectedName = entries[idx].name;
   document.getElementById('currentConfigName').value = entries[idx].name;
   syncSetLastLoadedConfig(entries[idx].name);

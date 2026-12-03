@@ -68,16 +68,45 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
 
 // The planner can be used from outside the aircraft, so everything that changes it runs where it is local
 
-// Fuel as a mass, made a share of the tanks fitted here, where the pylon and IAFS changes are already in.
-// _done < 1 is a stopped step: that share of the way from the fuel aboard.
+// Each tank's fuel in kg by the planner's names ([[name, kg], ...]), set where HeliSim runs and shared with every
+// machine, so one that becomes the owner keeps the split. Aux fuel is spread over the fitted aux tanks by capacity.
+// _done < 1 is a stopped step: that share of the way from the fuel aboard. A total alone gets HeliSim's own split.
 ["fza_mplanner_setFuel", {
-    params ["_heli", "_kg", ["_done", 1]];
-    private _cap = [_heli] call fza_ah64_helisim_fnc_fuelCapacity;
-    if (_cap <= 0) exitWith {};
-    private _from = (fuel _heli) * _cap;
-    private _to = (_kg min _cap) max 0;
-    _heli setFuel (((_from + (_to - _from) * _done) / _cap) max 0 min 1);
-    [_heli] call bmkhs_fnc_fuelSet;
+    params ["_heli", "_want", ["_done", 1]];
+    if (_want isEqualType 0) exitWith {
+        private _cap = [_heli] call fza_ah64_helisim_fnc_fuelCapacity;
+        if (_cap <= 0) exitWith {};
+        private _from = (fuel _heli) * _cap;
+        private _to = (_want min _cap) max 0;
+        _heli setFuel (((_from + (_to - _from) * _done) / _cap) max 0 min 1);
+        [_heli] call bmkhs_fnc_fuelSet;
+    };
+    _want = createHashMapFromArray _want;
+    private _tanks = [_heli] call fza_mplanner_fnc_fuelTanks;
+    private _auxCap = 0;
+    {if ((_x # 2) == "aux" && {_x # 3}) then {_auxCap = _auxCap + (_x # 1)}} forEach _tanks;
+    private _capacity = 0;
+    private _total = 0;
+    {
+        _x params ["_var", "_cap", "_name", "_fitted"];
+        private _from = _heli getVariable [_var + "Mass", 0];
+        private _mass = 0;
+        if (_fitted) then {
+            _capacity = _capacity + _cap;
+            private _to = switch (true) do {
+                case !(_name in _want): {_from};
+                case (_name == "aux"): {(_want get "aux") * _cap / _auxCap};
+                default {_want get _name};
+            };
+            _mass = _from + (((_to min _cap) max 0) - _from) * _done;
+        };
+        _heli setVariable [_var + "Mass", _mass, true];
+        _total = _total + _mass;
+    } forEach _tanks;
+    if (_capacity <= 0) exitWith {};
+    _heli setVariable ["bmkhs_totFuelMass", _total, true];
+    _heli setVariable ["bmkhs_maxTotFuelMass", _capacity, true];
+    _heli setFuel ((_total / _capacity) max 0 min 1);
 }] call CBA_fnc_addEventHandler;
 
 ["fza_mplanner_setGunAmmo", {

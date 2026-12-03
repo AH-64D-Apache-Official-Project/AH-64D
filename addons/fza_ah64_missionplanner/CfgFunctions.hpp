@@ -16,6 +16,8 @@ class CfgFunctions
             class seedCurrentConfig {};
             class applyConfig {};
             class applyRun {};
+            class fuelSync {};
+            class fuelTanks {};
             class jsText {};
             class loadoutState {};
             class missionSave {};

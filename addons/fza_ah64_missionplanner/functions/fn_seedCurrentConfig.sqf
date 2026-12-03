@@ -63,8 +63,7 @@ private _cannonRds = _heli ammo "fza_m230";
 // ── Fuel (per-tank kg → gallons) ─────────────────────────────────────────────
 // Max kg values come from vehicle variables set by bmkhs_fnc_coreConfig.
 // Fallback to typical Apache values if not yet set.
-// HeliSim only keeps the tank masses up to date where the aircraft is local; elsewhere they're rebuilt from its fuel
-if (!local _heli) then {[_heli] call bmkhs_fnc_fuelSet};
+[_heli] call fza_mplanner_fnc_fuelSync;
 private _maxFwdKg = _heli getVariable ["bmkhs_fwdTankMax", 473.1];
 private _maxAftKg = _heli getVariable ["bmkhs_aftTankMax", 668.5];
 private _maxCtrKg = _heli getVariable ["bmkhs_ctrTankMax", 300.7];

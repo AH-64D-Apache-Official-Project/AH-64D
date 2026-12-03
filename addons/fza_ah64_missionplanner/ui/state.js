@@ -278,9 +278,15 @@ function fuelPlanChanged(plan, acft) {
   return ['fwd', 'aft', 'ctr', 'aux'].some(function(k) { return (plan[k] || 0) !== (acft[k] || 0); });
 }
 
-function fuelPlanKg(f) {
+// Each tank's fuel in kg, by the names fza_mplanner_fnc_applyRun uses
+function fuelPlanTanksKg(f) {
   f = f || {};
-  return ((f.fwd || 0) * GAL_TO_LBS_FWD + (f.aft || 0) * GAL_TO_LBS_AFT + (f.ctr || 0) * GAL_TO_LBS_CTR + (f.aux || 0) * GAL_TO_LBS_AUX) / LBS_PER_KG;
+  return {
+    fwd: (f.fwd || 0) * GAL_TO_LBS_FWD / LBS_PER_KG,
+    aft: (f.aft || 0) * GAL_TO_LBS_AFT / LBS_PER_KG,
+    ctr: (f.ctr || 0) * GAL_TO_LBS_CTR / LBS_PER_KG,
+    aux: (f.aux || 0) * GAL_TO_LBS_AUX / LBS_PER_KG
+  };
 }
 
 // A pylon's four stations as fza_mplanner_fnc_applyRun orders them (UL or zone A, UR or zone B, LL or zone E, LR),
@@ -357,21 +363,28 @@ function planApplySteps() {
   }
 
   if (fuelPlanChanged(plan.fuel, acft.fuel)) {
-    var kgWant = fuelPlanKg(plan.fuel);
-    var kgHave = fuelPlanKg(acft.fuel);
-    var litres = Math.abs(kgWant - kgHave) / 0.8;
-    var refuel = kgWant > kgHave;
-    if (refuel && !g_noFuelSourceRequired) {
+    // Fuel put in and taken out, tank by tank; a source is only needed for what is added overall
+    var kgWant = fuelPlanTanksKg(plan.fuel);
+    var kgHave = fuelPlanTanksKg(acft.fuel);
+    var addKg = 0, removeKg = 0;
+    Object.keys(kgWant).forEach(function(k) {
+      var change = kgWant[k] - kgHave[k];
+      if (change > 0) addKg += change; else removeKg -= change;
+    });
+    var net = (addKg - removeKg) / 0.8;
+    var litres = (addKg + removeKg) / 0.8;
+    if (net > 0 && !g_noFuelSourceRequired) {
       var src = (g_farpFuelSources || [])[0];
       if (!src) {
         result.fuelShort = true;
         litres = 0;
-      } else if (src.liters >= 0 && src.liters < litres) {
+      } else if (src.liters >= 0 && src.liters < net) {
         result.fuelShort = true;
-        litres = src.liters;
+        litres -= net - src.liters;
       }
     }
-    if (litres > 1.25) add(refuel ? 'Refuelling' : 'Defuelling', litres / (fzaMplanner_fuelRateLS || 8));
+    var label = (addKg > 1 && removeKg > 1) ? 'Refuelling and defuelling' : (addKg > removeKg ? 'Refuelling' : 'Defuelling');
+    if (litres > 1.25) add(label, litres / (fzaMplanner_fuelRateLS || 8));
   }
   if (!fcrHave && fcrWant) add('Fitting the FCR', 300);
   if ((plan.msnEquip || 'US') !== (acft.msnEquip || 'US')) add('Fitting mission equipment', 30);
@@ -449,9 +462,7 @@ function updateConversionWarning() {
   });
 }
 
-// ── Unsaved-changes tracking ──────────────────────────────────────────────────
-var lastAppliedOrLoadedState = null;
-
+// ── Changes not yet on the aircraft ───────────────────────────────────────────
 function plannerSnapshot() {
   var cur = getPlannerState();
   return {
@@ -465,10 +476,6 @@ function plannerSnapshot() {
   };
 }
 
-function markConfigClean() {
-  lastAppliedOrLoadedState = plannerSnapshot();
-}
-
 // What the aircraft holds: Apply to ACFT is lit while the planner differs from it
 var acftAppliedState = null;
 
@@ -479,21 +486,12 @@ function markAircraftState() {
 
 function syncApplyPending() {
   var b = document.getElementById('btnApplyConfig');
-  if (b) b.classList.toggle('pending', acftAppliedState !== null && JSON.stringify(plannerSnapshot()) !== acftAppliedState);
+  if (b) b.classList.toggle('pending', hasPlannerChanges());
 }
 
+// Whether closing would leave the plan off the aircraft; saving doesn't change that
 function hasPlannerChanges() {
-  var base = lastAppliedOrLoadedState;
-  if (!base) return false;
-  var cur = getPlannerState();
-  if (cur.fcrActive !== base.fcrActive) return true;
-  if ((cur.robbieMode || 'iafs') !== (base.robbieMode || 'iafs')) return true;
-  if ((cur.tailNum    || '')    !== (base.tailNum    || ''))    return true;
-  if ((cur.msnEquip   || 'US')  !== (base.msnEquip   || 'US'))  return true;
-  if ((cur.cannonRds  || 0)     !== (base.cannonRds  || 0))     return true;
-  if (JSON.stringify(cur.fuel   || {}) !== JSON.stringify(base.fuel   || {})) return true;
-  if (JSON.stringify(cur.pylons || []) !== JSON.stringify(base.pylons || [])) return true;
-  return false;
+  return acftAppliedState !== null && JSON.stringify(plannerSnapshot()) !== acftAppliedState;
 }
 
 function openCloseConfirmDialog() {

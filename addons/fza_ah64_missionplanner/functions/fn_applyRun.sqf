@@ -254,13 +254,40 @@ private _fcrWant = if (_fcr < 0) then {
     _fcr > 0
 };
 
-// HeliSim only keeps the tank masses up to date where the aircraft is local; elsewhere they're rebuilt from its fuel
-if (!local _heli) then {[_heli] call bmkhs_fnc_fuelSet};
-private _fuelHaveKg = _heli getVariable ["bmkhs_totFuelMass", 0];
-// -1 when the planner's tanks weren't changed
-private _fuelWantKg = _plan getOrDefault ["fuel", -1];
-if (!(_fuelWantKg isEqualType 0) || {_fuelWantKg < 0}) then {_fuelWantKg = _fuelHaveKg};
-private _fuelLitres = abs (_fuelWantKg - _fuelHaveKg) / 0.8;
+[_heli] call fza_mplanner_fnc_fuelSync;
+// Each tank's planned kg by the planner's names; none when its tanks weren't changed (fuel -1)
+private _fuelWant = _plan getOrDefault ["fuelTanks", createHashMap];
+if (!(_fuelWant isEqualType createHashMap) || {(_plan getOrDefault ["fuel", -1]) isEqualTo -1}) then {_fuelWant = createHashMap};
+// What each named tank holds now, the aux tanks together
+private _fuelHave = {
+    private _have = createHashMap;
+    {
+        _x params ["_var", "", "_name"];
+        _have set [_name, (_have getOrDefault [_name, 0]) + (_heli getVariable [_var + "Mass", 0])];
+    } forEach ([_heli] call fza_mplanner_fnc_fuelTanks);
+    _have
+};
+// [kg added, kg taken out] to bring each tank to the plan
+private _fuelMoves = {
+    params ["_want", "_have"];
+    private _add = 0;
+    private _remove = 0;
+    {
+        private _change = _y - (_have getOrDefault [_x, 0]);
+        if (_change > 0) then {_add = _add + _change} else {_remove = _remove - _change};
+    } forEach _want;
+    [_add, _remove]
+};
+private _fuelLabel = {
+    params ["_add", "_remove"];
+    switch (true) do {
+        case (_add > 1 && {_remove > 1}): {format ["Refuelling and defuelling (%1 L)", round ((_add + _remove) / 0.8)]};
+        case (_add > _remove): {format ["Refuelling (%1 L)", round (_add / 0.8)]};
+        default {format ["Defuelling (%1 L)", round (_remove / 0.8)]};
+    }
+};
+([_fuelWant, call _fuelHave] call _fuelMoves) params ["_fuelAddKg", "_fuelRemoveKg"];
+private _fuelLitres = (_fuelAddKg + _fuelRemoveKg) / 0.8;
 
 private _isUK = _msnEquip == "UK";
 private _isUS = _msnEquip == "US";
@@ -302,10 +329,10 @@ if (_gunWant != _gunFrom) then {
     ["pylon", [_x] call _slotLabel, _seconds, [_x], true] call _addStep;
 } forEach _queue;
 if (_fuelLitres > 1.25) then {
-    if (_fuelWantKg > _fuelHaveKg && {!_noFuelSrc} && {isNull (([1] call _nearest) # 0)}) exitWith {
+    if (_fuelAddKg > _fuelRemoveKg && {!_noFuelSrc} && {isNull (([1] call _nearest) # 0)}) exitWith {
         [format ["No fuel source within %1 m: refuelling skipped.", _range]] call _warn;
     };
-    ["fuel", format [["Defuelling (%1 L)", "Refuelling (%1 L)"] select (_fuelWantKg > _fuelHaveKg), round _fuelLitres], _fuelLitres / _fuelRate] call _addStep;
+    ["fuel", [_fuelAddKg, _fuelRemoveKg] call _fuelLabel, _fuelLitres / _fuelRate] call _addStep;
 };
 if (!_fcrHave && {_fcrWant}) then {["fcrOn", "Fitting the FCR", 300] call _addStep};
 if (_msnChange) then {["msn", format ["Fitting %1 mission equipment", _msnEquip], 30] call _addStep};
@@ -452,32 +479,43 @@ private _changesSent = false;
     };
 
     // What the fitted tanks can take is only known once the IAFS and aux tanks are in. A remote aircraft's
-    // changes take a moment to arrive here, and its tank masses are rebuilt from its fuel.
+    // changes take a moment to arrive here.
     private _fuelPlan = [];
     if (_kind isEqualTo "fuel") then {
-        if (!local _heli) then {
-            if (_changesSent) then {uiSleep 1};
-            [_heli] call bmkhs_fnc_fuelSet;
-        };
-        private _capKg = [_heli] call fza_ah64_helisim_fnc_fuelCapacity;
-        private _from = _heli getVariable ["bmkhs_totFuelMass", 0];
-        private _to = if (_capKg > 0) then {(_fuelWantKg min _capKg) max 0} else {_from};
-        private _litres = abs (_to - _from) / 0.8;
+        if (!local _heli && {_changesSent}) then {uiSleep 1};
+        [_heli] call fza_mplanner_fnc_fuelSync;
+        private _caps = createHashMap;
+        {
+            _x params ["", "_cap", "_name", "_fitted"];
+            if (_fitted) then {_caps set [_name, (_caps getOrDefault [_name, 0]) + _cap]};
+        } forEach ([_heli] call fza_mplanner_fnc_fuelTanks);
+        private _have = call _fuelHave;
+        private _targets = createHashMap;
+        {_targets set [_x, (_y min (_caps getOrDefault [_x, 0])) max 0]} forEach _fuelWant;
+        ([_targets, _have] call _fuelMoves) params ["_add", "_remove"];
+        private _net = (_add - _remove) / 0.8;
         private _fsrc = objNull;
-        if (_to > _from && {!_noFuelSrc}) then {
+        if (_net > 0 && {!_noFuelSrc}) then {
             ([1] call _nearest) params ["_s", "", "_l"];
             _fsrc = _s;
-            if (!isNull _s && {_l >= 0} && {_l < _litres}) then {
+            if (!isNull _s && {_l >= 0} && {_l < _net}) then {
                 [format ["The fuel source holds %1 L, so the aircraft gets that much.", round _l]] call _warn;
-                _to = _from + _l * 0.8;
-                _litres = _l;
+                // The tanks being filled get the same share of what they were to gain
+                private _share = (_remove + _l * 0.8) / _add;
+                {
+                    private _from = _have getOrDefault [_x, 0];
+                    private _to = _targets get _x;
+                    if (_to > _from) then {_targets set [_x, _from + (_to - _from) * _share]};
+                } forEach (keys _targets);
+                _add = _remove + _l * 0.8;
+                _net = _l;
             };
         };
-        _fuelPlan = [_from, _to, _fsrc, _litres];
-        if (_mode == 2) then {_seconds = _litres / _fuelRate};
-        _label = format [["Defuelling (%1 L)", "Refuelling (%1 L)"] select (_to > _from), round _litres];
+        _fuelPlan = [(keys _targets) apply {[_x, _targets get _x]}, _fsrc, _net max 0];
+        if (_mode == 2) then {_seconds = ((_add + _remove) / 0.8) / _fuelRate};
+        _label = [_add, _remove] call _fuelLabel;
     };
-    if (_kind isEqualTo "fuel" && {(_fuelPlan # 1) > (_fuelPlan # 0)} && {!_noFuelSrc} && {isNull (_fuelPlan # 2)}) then {
+    if (_kind isEqualTo "fuel" && {(_fuelPlan # 2) > 0} && {!_noFuelSrc} && {isNull (_fuelPlan # 1)}) then {
         [format ["No fuel source within %1 m any more: refuelling skipped.", _range]] call _warn;
         continue;
     };
@@ -535,9 +573,9 @@ private _changesSent = false;
                 [_src, _cost] call _charge;
             };
             case "fuel": {
-                _fuelPlan params ["_from", "_to", "_fsrc", "_litres"];
-                ["fza_mplanner_setFuel", [_heli, _to, _done], _heli] call CBA_fnc_targetEvent;
-                if (!isNull _fsrc && {_to > _from}) then {[_fsrc, _litres * _done] call _drawFuel};
+                _fuelPlan params ["_tanks", "_fsrc", "_net"];
+                ["fza_mplanner_setFuel", [_heli, _tanks, _done], _heli] call CBA_fnc_targetEvent;
+                if (!isNull _fsrc && {_net > 0}) then {[_fsrc, _net * _done] call _drawFuel};
             };
             case "msn": {
                 ["fza_mplanner_animate", [_heli, "msn_equip_american", [0, 1] select _isUS, true], _heli] call CBA_fnc_targetEvent;

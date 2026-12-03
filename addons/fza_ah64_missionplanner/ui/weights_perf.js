@@ -400,81 +400,54 @@ function updateWeightsAndPerformance() {
   updateConversionWarning();
 }
 
-function setFuelFromPercentage() {
-  var pctEl = document.getElementById('fuelPct');
-  sanitizeFuelInput(pctEl);
+// The percentage fills forward and aft together, each to the same share of its capacity, then the centre tank if fitted,
+// then the aux tanks; each tank can also be set on its own
+function fuelLbsPerGal(id) {
+  return { fuelFwd: GAL_TO_LBS_FWD, fuelAft: GAL_TO_LBS_AFT, fuelCtr: GAL_TO_LBS_CTR, fuelAux: GAL_TO_LBS_AUX }[id] || 0;
+}
 
-  var totalCapacity = 0;
-  var internalIds = getInternalFuelIds();
-  for (var i = 0; i < internalIds.length; i++) {
-    totalCapacity += getFuelMax(internalIds[i]);
-  }
-  totalCapacity += getFuelMax('fuelAux');
+function fuelTankIds() {
+  return getInternalFuelIds().concat(['fuelAux']);
+}
 
-  var pct = parseInt(pctEl.value || '0', 10);
-  if (isNaN(pct) || pct < 0) pct = 0;
-  if (pct > 100) pct = 100;
+function fuelCapacityLbs(ids) {
+  return ids.reduce(function(sum, id) { return sum + getFuelMax(id) * fuelLbsPerGal(id); }, 0);
+}
 
-  var gallonsToAllocate = Math.round((totalCapacity * pct) / 100);
+function fuelPlannedLbs() {
+  return fuelTankIds().reduce(function(sum, id) {
+    return sum + (parseInt(document.getElementById(id).value || '0', 10) || 0) * fuelLbsPerGal(id);
+  }, 0);
+}
 
-  // Fill FWD + AFT evenly first (FWD receives the extra gallon when total is odd).
-  var fwdMax = getFuelMax('fuelFwd');
-  var aftMax = getFuelMax('fuelAft');
-  var pairCapacity = fwdMax + aftMax;
-  var pairToAllocate = gallonsToAllocate > pairCapacity ? pairCapacity : gallonsToAllocate;
-  var half = Math.floor(pairToAllocate / 2);
-  var fwdIdeal = half + (pairToAllocate % 2);
-  var fwd, aft;
-  if (fwdIdeal <= fwdMax && half <= aftMax) {
-    fwd = fwdIdeal; aft = half;
-  } else if (fwdIdeal > fwdMax) {
-    fwd = fwdMax; aft = Math.min(pairToAllocate - fwd, aftMax);
-  } else {
-    aft = aftMax; fwd = Math.min(pairToAllocate - aft, fwdMax);
-  }
-
-  document.getElementById('fuelFwd').value = String(fwd);
-  document.getElementById('fuelAft').value = String(aft);
-  gallonsToAllocate -= (fwd + aft);
-
-  // Fill center next (if installed/visible).
-  var centerFuelRow = document.getElementById('fuelCtrRow');
-  if (centerFuelRow && !centerFuelRow.classList.contains('hidden')) {
-    var ctrMax = getFuelMax('fuelCtr');
-    var ctrValue = gallonsToAllocate > ctrMax ? ctrMax : gallonsToAllocate;
-    if (ctrValue < 0) ctrValue = 0;
-    document.getElementById('fuelCtr').value = String(ctrValue);
-    gallonsToAllocate -= ctrValue;
-  } else {
-    document.getElementById('fuelCtr').value = '0';
-  }
-
-  if (document.getElementById('fuelCtrRow').classList.contains('hidden')) {
-    document.getElementById('fuelCtr').value = '0';
-  }
-
-  // Fill AUX last.
-  var auxMax = getFuelMax('fuelAux');
-  var auxValue = gallonsToAllocate > auxMax ? auxMax : gallonsToAllocate;
-  if (auxValue < 0) auxValue = 0;
-  document.getElementById('fuelAux').value = String(auxValue);
-
+function splitFuel(totalLbs) {
+  var ctr = getInternalFuelIds().indexOf('fuelCtr') === -1 ? [] : ['fuelCtr'];
+  var left = Math.max(0, Math.min(totalLbs, fuelCapacityLbs(fuelTankIds())));
+  document.getElementById('fuelCtr').value = '0';
+  [['fuelFwd', 'fuelAft'], ctr, ['fuelAux']].forEach(function(ids) {
+    var cap = fuelCapacityLbs(ids);
+    var lbs = Math.min(left, cap);
+    left -= lbs;
+    ids.forEach(function(id) {
+      document.getElementById(id).value = String(cap > 0 ? Math.round(getFuelMax(id) * lbs / cap) : 0);
+    });
+  });
   calcFuel();
 }
 
+function setFuelFromPercentage() {
+  var pctEl = document.getElementById('fuelPct');
+  sanitizeFuelInput(pctEl);
+  var pct = parseInt(pctEl.value || '0', 10);
+  if (isNaN(pct) || pct < 0) pct = 0;
+  if (pct > 100) pct = 100;
+  splitFuel(fuelCapacityLbs(fuelTankIds()) * pct / 100);
+}
+
+// By mass, as the aircraft counts its fuel
 function syncFuelPctFromTanks() {
-  var totalCapacity = 0;
-  var totalGallons = 0;
-  var fuelIds = ['fuelFwd', 'fuelAft', 'fuelAux'];
-  var internalIds = getInternalFuelIds();
-  for (var i = 0; i < internalIds.length; i++) {
-    if (fuelIds.indexOf(internalIds[i]) === -1) fuelIds.push(internalIds[i]);
-  }
-  for (var j = 0; j < fuelIds.length; j++) {
-    totalCapacity += getFuelMax(fuelIds[j]);
-    totalGallons += parseInt(document.getElementById(fuelIds[j]).value || '0', 10) || 0;
-  }
-  document.getElementById('fuelPct').value = totalCapacity > 0 ? String(Math.round((totalGallons / totalCapacity) * 100)) : '0';
+  var capacity = fuelCapacityLbs(fuelTankIds());
+  document.getElementById('fuelPct').value = capacity > 0 ? String(Math.round(fuelPlannedLbs() / capacity * 100)) : '0';
 }
 
 function calcFuel() {
