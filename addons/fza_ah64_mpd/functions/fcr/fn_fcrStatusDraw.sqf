@@ -44,37 +44,8 @@ _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_FCR_SIGHT_FCR), parseNumber (_si
 
 _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_FCR_SS), ""];
 
-// This crew station's weapon and its status; holding none, the weapon the other crew station holds
-private _ownSeat  = ["cpg", "plt"] select _isPilot;
-private _ownWas   = [_heli, _ownSeat] call fza_fnc_wasHeld;
-private _otherWas = [_heli, ["plt", "cpg"] select _isPilot] call fza_fnc_wasHeld;
-private _mslTraj  = _heli getVariable "fza_ah64_hellfireTrajectory";
-private _wpnCtrl  = "";
-private _wpnStat  = "";
-switch (_ownWas) do {
-    case WAS_WEAPON_GUN: {
-        _wpnStat = format["ROUNDS %1", _heli ammo "fza_m230"];
-    };
-    case WAS_WEAPON_MSL: {
-        // The trajectory and this crew station's missile MODE. RF has no trajectory: LOBL when the constraints box
-        // shows it (fza_ihadss_fnc_htmlConstraints), otherwise defaulted to LOAL
-        if ((_heli getVariable ["fza_ah64_selectedMissile", ""]) == "fza_agm114l_wep") then {
-            _mslTraj = ["LOAL", "LOBL"] select (([_heli] call fza_ihadss_fnc_htmlConstraints) param [2, false]);
-        };
-        _wpnStat = _mslTraj + " " + ([_heli, "fza_ah64_mslMode"] call fza_fnc_getSeatVariable);
-    };
-    case WAS_WEAPON_RKT: {
-        private _rktAmmo = getText (configFile >> "CfgWeapons" >> (_heli getVariable "fza_ah64_selectedRocket") >> "fza_ammoType");
-        private _rktCode = getText (configFile >> "CfgAmmo" >> _rktAmmo >> "fza_shortCode");
-        _wpnStat = format["%1 NORM %2", _rktCode, _heli ammo(_heli getVariable "fza_ah64_selectedRocket")];
-        if (([_heli] call fza_fnc_wasState) # 2) then {_wpnCtrl = "COOP"};
-    };
-    default {
-        if (_otherWas != WAS_WEAPON_NONE) then {
-            _wpnCtrl = (["P", "C"] select _isPilot) + (["", "GUN", "RKT", "MSL"] select _otherWas);
-        };
-    };
-};
+// The High Action Display's weapon fields, as on the IHADSS
+([_heli, ["cpg", "plt"] select _isPilot] call fza_ihadss_fnc_hadWeapon) params ["_wpnCtrl", "_wpnStat"];
 _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_FCR_WC), _wpnCtrl];
 _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_FCR_WS), _wpnStat];
 
