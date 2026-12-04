@@ -37,6 +37,7 @@ class CfgFunctions
             class weaponFireExecute {R;};
             class weaponFireForward {R;};
             class weaponFireLease {R;};
+            class weaponFireRate {R;};
             class weaponFireSend {R;};
             class weaponInhibit {R;};
             class weaponLog {R;};
