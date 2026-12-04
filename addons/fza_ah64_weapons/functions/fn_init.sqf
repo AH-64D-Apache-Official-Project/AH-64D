@@ -20,6 +20,8 @@ Author:
 #include "\fza_ah64_controls\headers\systemConstants.h"
 params ["_heli"];
 
+[_heli] call fza_fnc_weaponTriggerAction;
+
 if (!(_heli getVariable ["fza_ah64_weaponsInitialised", false]) && local _heli) then {
     _heli setVariable ["fza_ah64_weaponsInitialised", true, true];
 

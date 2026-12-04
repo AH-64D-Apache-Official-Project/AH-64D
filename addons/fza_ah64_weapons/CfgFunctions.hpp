@@ -53,6 +53,7 @@ class CfgFunctions
             class weaponSwapM230Mag {R;};
             class weaponTrajectoryChange {R;};
             class weaponTrigger {R;};
+            class weaponTriggerAction {R;};
             class weaponTriggerAllowed {R;};
             class weaponTriggerUpdate {R;};
             class weaponTurretAim {R;};

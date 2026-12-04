@@ -31,6 +31,8 @@ if (_value) then {
                 private _holds = ([_heli, _seat] call fza_fnc_wasHeld) != WAS_WEAPON_NONE;
                 _heli setVariable ["fza_ah64_trigger_" + _seat, [CBA_missionTime, [-1, 1e9] select !_holds], true];
                 [_heli, true] call fza_fnc_weaponTrigger;
+            } else {
+                [1, "trigger press refused"] call fza_fnc_weaponLog;
             };
         };
         case "fza_ah64_laserDesig": {

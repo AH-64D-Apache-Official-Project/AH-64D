@@ -126,7 +126,8 @@ fza_ah64_eachFrameHandler = addMissionEventHandler["EachFrame", {
     addUserActionEventHandler [actn, "Activate", {[actn, true] call fza_fnc_coreControlHandle}]; \
     addUserActionEventHandler [actn, "Deactivate", {[actn, false] call fza_fnc_coreControlHandle}];
 
-OVERRIDE_ACTION("defaultAction")
+// The trigger's press comes from its action on the aircraft (fza_fnc_weaponTriggerAction)
+addUserActionEventHandler ["defaultAction", "Deactivate", {["defaultAction", false] call fza_fnc_coreControlHandle}];
 OVERRIDE_ACTION("SwitchWeaponGrp1")
 OVERRIDE_ACTION("SwitchWeaponGrp2")
 OVERRIDE_ACTION("SwitchWeaponGrp3")

@@ -4,8 +4,8 @@ Function: fza_fnc_weaponTriggerAllowed
 Description:
     Whether this machine's trigger may fire the crew station's weapon: the
     player alive and conscious, looking from this aircraft, with no map, menu,
-    dialog, Zeus or pause in the way. A press is also refused when it is a
-    click of Hatchet's cockpit cursor or of the radial menu; a held trigger
+    dialog, chat, Zeus or pause in the way. A press is also refused when it is
+    a click of Hatchet's cockpit cursor or of the radial menu; a held trigger
     is not stopped by the cursor passing over a switch.
 
 Parameters:
