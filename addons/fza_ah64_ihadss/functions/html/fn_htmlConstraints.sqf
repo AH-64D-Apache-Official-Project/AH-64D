@@ -5,7 +5,7 @@ Description:
     Hellfire constraints box state for the IHADSS.
 
     The box is on the line of sight of the crew station driving the missiles
-    (fza_fnc_wasUpdate): HMD, TADS or FCR (the NTS, or the FCR centerline
+    (fza_fnc_wasHolder): HMD, TADS or FCR (the NTS, or the FCR centerline
     without one), a steering cue to bring the nose onto it. With the SAL
     trajectory LO or HI it steers to the coordinate point in B5 of the ACQ
     list instead, no other acquisition source, and parks centred with no
@@ -38,7 +38,7 @@ private _isRf = _heli getVariable "fza_ah64_selectedMissile" == "fza_agm114l_wep
 if (_isRf && {([_heli] call fza_hellfire_fnc_rfState) != RF_STATE_READY}) exitWith {[]};
 
 // The crew station driving the missiles, or this one with none
-private _seat = _heli getVariable ["fza_ah64_wasDriver", ""];
+private _seat = [_heli, WAS_WEAPON_MSL] call fza_fnc_wasHolder;
 if (_seat == "") then {_seat = [_heli] call fza_fnc_getSeat};
 if (isNil "_seat") exitWith {[]};
 private _sight = [_heli, "fza_ah64_sight", _seat] call fza_fnc_getSeatVariable;

@@ -54,7 +54,7 @@ if (ctrlFade _profileCtrl > 0) then {
 private _colour = [[0.1, 1, 0, 1], [1, 1, 1, 1]] select _headsDown;
 private _shown  = [];
 private _mode   = _heli getVariable ["fza_ah64_hmdfsmode", "trans"];
-private _was    = _heli getVariable ["fza_ah64_was", WAS_WEAPON_NONE];
+private _was    = [_heli] call fza_fnc_wasHeld;
 
 // Format edges the limited symbols hang on, the same as IH.EDGE in ihadss_common.js; heads up the top moves up with the heading tape
 private _edgeTop = 100 + ([IHADSS_SPREAD_TAPE, 0] select _headsDown);
@@ -207,8 +207,7 @@ if (_was == WAS_WEAPON_RKT) then {
     private _pylonElev = _heli getVariable ["fza_ah64_rocketPylonElev", 0];
     // Inhibited for the aiming crew station and those holding the rockets (fza_ihadss_fnc_htmlModel)
     private _ownSeat   = [_heli] call fza_fnc_getSeat;
-    private _inhibit   = (_heli getVariable ["fza_ah64_weaponInhibited", ""]) != ""
-        && {_ownSeat in (_heli getVariable ["fza_ah64_wasSeats", []]) || {(_heli getVariable ["fza_ah64_weaponInhibitedSeat", ""]) == _ownSeat}};
+    private _inhibit   = ([_heli, _ownSeat] call fza_fnc_weaponInhibit) != "";
     // No stowed cursor until a WPN UTIL page can set ground stow
     private _rktTex    = ("rkt" + (["", "_inhibit"] select _inhibit)) call _tex;
 

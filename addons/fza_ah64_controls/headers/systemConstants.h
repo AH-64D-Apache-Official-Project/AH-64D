@@ -178,6 +178,8 @@
 #define MSL_MODE_MAN                     "MAN"
 #define MSL_MODE_RIPL                    "RIPL" //Selectable; no ripple fire yet, it selects as NORM
 #define MSL_MODES                        [MSL_MODE_NORM, MSL_MODE_MAN, MSL_MODE_RIPL] //The MODE pop-out's R1-R3
+// Seconds the trigger is held before a missile is asked for (fza_fnc_weaponTriggerUpdate)
+#define MSL_TRIGGER_HOLD                 1
 // The missile positions (pylon slots 0-15) in the order they are fired
 #define MSL_FIRING_ORDER                 [0, 12, 1, 13, 2, 14, 3, 15, 4, 8, 5, 9, 6, 10, 7, 11]
 #define RF_STATE_UNPOWERED               0

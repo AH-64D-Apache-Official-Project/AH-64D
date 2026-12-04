@@ -108,9 +108,9 @@ fza_ah64_tadsFOVs = [
 ] apply {getNumber (_fovConfig >> _x >> "initfov")};
 
 //Scheduler arrays
-fza_ah64_draw3Darray      = [fza_fnc_wasUpdate, fza_fnc_targetingRangeUpdate, fza_ihadss_fnc_controller, fza_fnc_weaponTurretAim, fza_fnc_weaponAim, fza_fcr_fnc_controller, fza_fnc_avionicsSlipIndicator, fza_ase_fnc_aseManager, fza_wca_fnc_update, fza_fire_fnc_update, fza_ufd_fnc_update, fza_dms_fnc_routeData];
+fza_ah64_draw3Darray      = [fza_fnc_targetingRangeUpdate, fza_ihadss_fnc_controller, fza_fnc_weaponTurretAim, fza_fnc_weaponAim, fza_fcr_fnc_controller, fza_fnc_avionicsSlipIndicator, fza_ase_fnc_aseManager, fza_wca_fnc_update, fza_fire_fnc_update, fza_ufd_fnc_update, fza_dms_fnc_routeData];
 fza_ah64_draw3DarraySlow  = [fza_fnc_weaponPylonCheckValid, fza_fire_fnc_handleRearm, fza_cannon_fnc_update];
-fza_ah64_eachFrameArray   = [fza_mpd_fnc_update, fza_ihadss_fnc_fovControl, fza_hellfire_fnc_controller, fza_light_fnc_controller, fza_anim_fnc_animationUpdate];
+fza_ah64_eachFrameArray   = [fza_fnc_wasUpdate, fza_fnc_weaponTriggerUpdate, fza_fnc_weaponUpdateSelected, fza_mpd_fnc_update, fza_ihadss_fnc_fovControl, fza_hellfire_fnc_controller, fza_light_fnc_controller, fza_anim_fnc_animationUpdate];
 
 //Draw3d handler
 fza_ah64_draw3Dhandler = addMissionEventHandler["Draw3D", {
@@ -126,7 +126,8 @@ fza_ah64_eachFrameHandler = addMissionEventHandler["EachFrame", {
     addUserActionEventHandler [actn, "Activate", {[actn, true] call fza_fnc_coreControlHandle}]; \
     addUserActionEventHandler [actn, "Deactivate", {[actn, false] call fza_fnc_coreControlHandle}];
 
-OVERRIDE_ACTION("defaultAction")
+// The trigger's press comes from its action on the aircraft (fza_fnc_weaponTriggerAction)
+addUserActionEventHandler ["defaultAction", "Deactivate", {["defaultAction", false] call fza_fnc_coreControlHandle}];
 OVERRIDE_ACTION("SwitchWeaponGrp1")
 OVERRIDE_ACTION("SwitchWeaponGrp2")
 OVERRIDE_ACTION("SwitchWeaponGrp3")

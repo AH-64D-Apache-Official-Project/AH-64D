@@ -284,7 +284,7 @@ private _ntsIndex  = if (!isNull _nts) then { _displayTargets findIf {_x # 3 == 
 private _antsIndex = [_displayTargets, _ntsIndex] call fza_fcr_fnc_antsIndex;
 
 // "a" normalised to -1..1 over the fixed +-45 B-scope x axis
-([_heli, _displayTargets, _scanPos, _ntsIndex, _antsIndex, _heli getVariable "fza_ah64_was",
+([_heli, _displayTargets, _scanPos, _ntsIndex, _antsIndex, [_heli] call fza_fnc_wasHeld,
     _gtmHalfFov, _maxRange, _dir, 45, false
 ] call fza_mpd_fnc_buildFCRTargetsJson) params ["_tgtJson", "_shotJson", "_symbols"];
 

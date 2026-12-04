@@ -56,6 +56,7 @@ class CfgFunctions
         class html {
             file = "\fza_ah64_ihadss\functions\html";
             class formatRect {R;};
+            class hadWeapon {R;};
             class hduMonocle {R;};
             class hduPnvsMask {R;};
             class htmlConstraints {R;};

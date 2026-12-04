@@ -14,6 +14,10 @@ class CfgWeapons {
         weight = 80;
         useAction = 0;
         useActionTitle = "";
+        // The crew's rate, a pair every interval, timed by fza_fnc_weaponFireExecute; the Single mode it fires with
+        // reloads faster than this
+        fza_fireInterval = 0.09;
+        fza_fireShots = 2;
 
         //ACE CFG
         ace_overpressure_angle = 50;
@@ -61,7 +65,7 @@ class CfgWeapons {
             displayName="$STR_FZA_AH64_HYDRA_M275";
             soundContinuous = 0;
             autoFire = 1;
-            reloadTime = 0.09;
+            reloadTime = 0.02;
             dispersion = 0.0025;
             aiRateOfFire = 1;
             aiRateOfFireDistance = 10;

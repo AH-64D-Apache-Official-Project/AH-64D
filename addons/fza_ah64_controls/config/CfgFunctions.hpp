@@ -86,28 +86,6 @@ class CfgFunctions
             file = "\fza_ah64_controls\functions\ui";
             class uiShowIntro    {R;};
         };
-        class weapon
-        {
-            file = "\fza_ah64_controls\functions\weapon";
-            class weaponActionSwitch {R;};
-            class weaponAltLaunch {R;};
-            class weaponMissileGetSelected {R;};
-            class weaponMissileAdvance {R;};
-            class weaponMissilePriority {R;};
-            class weaponMissileCycleType {R;};
-            class weaponMissileCycleTypeSal {R;};
-            class weaponMissileInventory {R;};
-            class weaponPylonCheckValid {R;};
-            class weaponRocketInventory {R;};
-            class weaponRocketSetSelected {R;};
-            class weaponSwapM230Mag {R;};
-            class weaponTrajectoryChange {R;};
-            class weaponTurretAim {R;};
-            class weaponUpdateSelected {R;};
-            class wasSeat {R;};
-            class weaponAim {R;};
-            class wasUpdate {R;};
-        };
         class functions
         {
             file = "\fza_ah64_controls\functions";

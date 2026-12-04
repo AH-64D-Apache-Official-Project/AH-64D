@@ -7,6 +7,7 @@ Parameters: _firedEH      - Full ACE fired-EH array
 Returns: Nothing
 Author: Snow(Dryden)
 ---------------------------------------------------------------------------- */
+#include "\fza_ah64_controls\headers\systemConstants.h"
 params ["_firedEH", "_launchParams"];
 _launchParams params ["_shooter"];
 _firedEH params ["", "", "", "", "_ammo", "_magazine", "_projectile"];
@@ -18,7 +19,7 @@ private _lasePos       = [_heli] call fza_hellfire_fnc_salFindLaserDesignation;
 // Locked on before launch (LOBL) it flies direct to the spot; otherwise (LOAL) the selected trajectory to the range
 // source range
 // The range of the crew station driving the missiles: the shooter is the aircraft, which has no range of its own
-private _rangeSeat = _heli getVariable ["fza_ah64_wasDriver", ""];
+private _rangeSeat = [_heli, WAS_WEAPON_MSL] call fza_fnc_wasHolder;
 if (_rangeSeat == "") then {_rangeSeat = "cpg"};
 private _tofRange = ([_heli, _rangeSeat] call fza_fnc_targetingRange) # 0;
 if (!isNil "_lasePos") then {

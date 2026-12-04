@@ -94,7 +94,7 @@ if (_manualRange <= 0) then {_manualRange = [RANGE_DEFAULT_CPG, RANGE_DEFAULT_PL
 _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_WPN_MANRNG), str _manualRange];
 
 [_heli, _mpdIndex, MFD_IND_WPN_ACQ_BOX, MFD_TEXT_IND_WPN_ACQ_SRC] call fza_mpd_fnc_acqDraw;
-private _was = _heli getVariable "fza_ah64_was";
+private _was = [_heli] call fza_fnc_wasHeld;
 private _selectedWeapon = _state get "selectedWeapon";
 private _wasOverride = _state get "wasOverride";
 

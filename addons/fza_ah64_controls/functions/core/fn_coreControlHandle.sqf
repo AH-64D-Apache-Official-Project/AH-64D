@@ -23,17 +23,16 @@ if (_value) then {
     //When button pressed
     switch (_name) do {
         case "defaultAction": {
-            _heli setVariable ["fza_ah64_salvofired", 0];
-            _heli setVariable ["fza_ah64_burst_fired", 0];
-            // Unless the press was a click of Hatchet's cockpit cursor or of the radial menu, the crew station's
-            // [trigger pressed at, WEAPON? until]: the press for ALT LAUNCH (fza_fnc_weaponAltLaunch), WEAPON? while held
-            // holding no weapon (fza_ihadss_fnc_htmlModel). Shared, for the other crew station's VIDEO page.
+            // A press that may fire (fza_fnc_weaponTriggerAllowed), the crew station's [trigger pressed at, WEAPON? until]:
+            // the press for ALT LAUNCH (fza_fnc_weaponAltLaunch), WEAPON? while held holding no weapon
+            // (fza_ihadss_fnc_htmlModel). Shared, for the other crew station's VIDEO page.
             private _seat = [_heli] call fza_fnc_getSeat;
-            if (!isNil "_seat" && {isNil "hct_interaction_currentButton"} && {!(uiNamespace getVariable ["hct_interaction_mouseBlocker", false])}
-                && {!(uiNamespace getVariable ["fza_radialOpen", false])}) then {
-                private _holds = (_heli getVariable ["fza_ah64_was", WAS_WEAPON_NONE]) != WAS_WEAPON_NONE
-                    && {_seat in (_heli getVariable ["fza_ah64_wasSeats", []])};
+            if (!isNil "_seat" && {[_heli, true] call fza_fnc_weaponTriggerAllowed}) then {
+                private _holds = ([_heli, _seat] call fza_fnc_wasHeld) != WAS_WEAPON_NONE;
                 _heli setVariable ["fza_ah64_trigger_" + _seat, [CBA_missionTime, [-1, 1e9] select !_holds], true];
+                [_heli, true] call fza_fnc_weaponTrigger;
+            } else {
+                [1, "trigger press refused"] call fza_fnc_weaponLog;
             };
         };
         case "fza_ah64_laserDesig": {
@@ -100,7 +99,6 @@ if (_value) then {
             private _missiles = weapons _heli select {_x isKindOf ["fza_hellfire", configFile >> "CfgWeapons"]};
             if ("fza_agm114l_wep" in _missiles) then {
                 _heli setVariable ["fza_ah64_selectedMissile", "fza_agm114l_wep", true];
-                [_heli] call fza_fnc_weaponUpdateSelected;
             };
         };
         case "fza_ah64_symbologySelectUp": {
@@ -164,14 +162,6 @@ if (_value) then {
             if (!_gndOrideOn && _onGnd) exitWith {[_heli, WAS_WEAPON_NONE] call fza_fnc_weaponActionSwitch;};
             private _weapon = [WAS_WEAPON_GUN, WAS_WEAPON_RKT, WAS_WEAPON_MSL] select (["fza_ah64_wasGun", "fza_ah64_wasRkt", "fza_ah64_wasMsl"] find _name);
             [_heli, [_weapon, WAS_WEAPON_NONE] select ([_heli, _weapon] call fza_fnc_wasSeat)] call fza_fnc_weaponActionSwitch;
-        };
-        case "SwitchWeaponGrp1";
-        case "SwitchWeaponGrp2";
-        case "SwitchWeaponGrp3";
-        case "SwitchWeaponGrp4";
-        case "nextWeapon";
-        case "prevWeapon": {
-            ["fza_ah64_weaponUpdate", {[vehicle player] call fza_fnc_weaponUpdateSelected}, 1, "frames"] call BIS_fnc_runLater;
         };
         case "vehLockTargets": {
             if (FCR_OWNER(_heli) != ([_heli] call fza_fnc_getSeat)) exitWith {};
@@ -402,6 +392,7 @@ if !(_value) then {
         };
         // WEAPON? held a second more after the trigger is let go
         case "defaultAction": {
+            [_heli, false] call fza_fnc_weaponTrigger;
             private _seat = [_heli] call fza_fnc_getSeat;
             if (isNil "_seat") exitWith {};
             (_heli getVariable ["fza_ah64_trigger_" + _seat, [-1e6, -1]]) params ["_pressedAt", "_queryUntil"];

@@ -55,7 +55,7 @@ private _count = if (!_rfSelected) then {0} else {switch (_heli getVariable ["fz
     default {0};
 }};
 if (_count == 0 && {_rfSelected && {_available > 0
-    && {(_heli getVariable ["fza_ah64_was", WAS_WEAPON_NONE]) == WAS_WEAPON_MSL}}}) then {
+    && {([_heli, WAS_WEAPON_MSL] call fza_fnc_wasHolder) != ""}}}) then {
     _count = 1;
 };
 

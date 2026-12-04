@@ -21,6 +21,8 @@ class CfgWeapons {
         useAction           = 0;
         useActionTitle      = "";
         modes[]             = {"manual","close","short","medium","far"};
+        // The crew's rate, timed by fza_fnc_weaponFireExecute; the manual mode it fires with reloads faster than this
+        fza_fireInterval    = 0.109;
 
         //ACE Advanced Ballistics Cfg
         ACE_barrelTwist             = 177.8;
@@ -52,7 +54,7 @@ class CfgWeapons {
             };
             soundContinuous = 0;
             soundBurst = 0;
-            reloadTime = 0.109;
+            reloadTime = 0.02;
             dispersion = 0.006;
             aiRateOfFire = 1;
             aiRateOfFireDistance = 10;
@@ -65,6 +67,7 @@ class CfgWeapons {
         };
         class close: manual
         {
+            reloadTime = 0.109;
             aiBurstTerminable = 1;
             showToPlayer = 0;
             burst = 16;
