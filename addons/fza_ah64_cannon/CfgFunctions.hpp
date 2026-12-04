@@ -13,6 +13,7 @@ class CfgFunctions {
         class functions {
             file = "\fza_ah64_cannon\functions";
             class aimSolve {R;};
+            class cookOff {R;};
             class fired {R;};
             class init {R;};
             class rangePoint {R;};
