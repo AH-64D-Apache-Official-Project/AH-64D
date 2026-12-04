@@ -14,6 +14,7 @@ class CfgPatches {
 #include "CfgAmmo.hpp"
 #include "CfgFunctions.hpp"
 #include "CfgMagazines.hpp"
+#include "CfgSounds.hpp"
 #include "CfgSoundSets.hpp"
 #include "CfgSoundShaders.hpp"
 #include "CfgWeapons.hpp"
