@@ -109,7 +109,8 @@ function updateAmmoWarnings() {
       var rcPlanRails = (rcPylon.type === 'hellfire') ? (rcPylon.rails || []) : [];
       for (var rk = 0; rk < 4; rk++) {
         var rcHadAmmo = typeof rcInitAmmos[rk] === 'undefined' || rcInitAmmos[rk] > 0;
-        if (!!(rcInitRails[rk] && rcInitRails[rk] !== '') && rcHadAmmo && !(rcPlanRails[rk] && rcPlanRails[rk] !== '')) {
+        var rcKept = !!(rcPlanRails[rk] && rcPlanRails[rk] !== '') && (g_rearmNewPylons || String(rcPlanRails[rk]).toUpperCase() === String(rcInitRails[rk] || '').toUpperCase());
+        if (!!(rcInitRails[rk] && rcInitRails[rk] !== '') && rcHadAmmo && !rcKept) {
           recyclableCredit += (costs.hellfire || 50);
         }
       }
@@ -117,7 +118,13 @@ function updateAmmoWarnings() {
       var rcInitZones = rcInit.zones || [];
       var rcPlanZones = (rcPylon.type === 'rocket') ? (rcPylon.zones || []) : [];
       for (var rz = 0; rz < rcInitZones.length; rz++) {
-        var rcReduced = Math.max(0, ((rcInitZones[rz] || {}).count || 0) - ((rcPlanZones[rz] || {}).count || 0));
+        var rcInitZone = rcInitZones[rz] || {};
+        var rcPlanZone = rcPlanZones[rz] || {};
+        var rcPlanCount = rcPlanZone.count || 0;
+        if (!g_rearmNewPylons) {
+          rcPlanCount = String(rcPlanZone.type || '').trim().toUpperCase() === String(rcInitZone.type || '').trim().toUpperCase() ? Math.min(rcPlanCount, rcInitZone.count || 0) : 0;
+        }
+        var rcReduced = Math.max(0, (rcInitZone.count || 0) - rcPlanCount);
         if (rcReduced > 0) recyclableCredit += rcReduced * (costs.rocket || 5);
       }
     } else if (rcInit.type === 'aux' && rcPylon.type !== 'aux') {
@@ -144,7 +151,10 @@ function updateAmmoWarnings() {
   for (var pii = 1; pii <= 4; pii++) {
     var pylon = state.pylons[pii - 1] || { type: 'none' };
     var initP = initPylons[pii - 1] || { type: 'none' };
-    if (pylon.type === 'hellfire') {
+    // Without Rearm New Pylons no rockets or missiles are loaded, so none are charged
+    if ((pylon.type === 'hellfire' || pylon.type === 'rocket') && !g_rearmNewPylons) {
+      continue;
+    } else if (pylon.type === 'hellfire') {
       var rails = pylon.rails || [];
       var initRails = (initP.type === 'hellfire') ? (initP.rails || []) : [];
       var initAmmos = (initP.type === 'hellfire') ? (initP.ammos || []) : [];
@@ -239,15 +249,11 @@ function updateAmmoTypes(remaining) {
   var isUnlim = g_rearmData.unlimited || g_rearmData.mode === 0;
   var hasTrucks = !!(g_rearmData.trucks && g_rearmData.trucks.length);
   var isMode2 = g_rearmData.mode === 2;
-  if (!isUnlim && !isMode2 && !(g_rearmData.mode === 1 && hasTrucks)) { el.innerHTML = ''; return; }
+  // A guide to what the supply buys, so not shown when it is unlimited
+  if (!hasTrucks || isUnlim) { el.innerHTML = ''; return; }
   var html = '<div class="farp-section">';
   html += '<div class="farp-sec-hdr">AMMO TYPES</div>';
-  if (isUnlim) {
-    html += '<div class="farp-src-row"><span class="farp-src-name">Hellfire</span><span class="farp-src-val">INF</span></div>';
-    html += '<div class="farp-src-row"><span class="farp-src-name">Rockets</span><span class="farp-src-val">INF</span></div>';
-    html += '<div class="farp-src-row"><span class="farp-src-name">Cannon</span><span class="farp-src-val">INF</span></div>';
-    html += '<div class="farp-src-row"><span class="farp-src-name">Aux Tank</span><span class="farp-src-val">INF</span></div>';
-  } else if (isMode2) {
+  if (isMode2) {
     html += '<div class="farp-src-row"><span class="farp-src-name">Supply Mode</span><span class="farp-src-val">Mag Inventory</span></div>';
     html += '<div class="farp-src-row"><span class="farp-src-name">Supply varies per truck</span><span class="farp-src-val"></span></div>';
   } else {

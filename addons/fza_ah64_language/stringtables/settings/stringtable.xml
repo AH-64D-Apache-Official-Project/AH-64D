@@ -205,6 +205,40 @@
             <Turkish>Görev Planlayıcı bir yükleme uygularken tüm koltukları kilitler, böylece kimse binip değişiklikleri geri alamaz. Kapalıyken biri binerse uygulama durur.</Turkish>
             <Dutch>Vergrendelt alle stoelen terwijl de missieplanner een bewapening toepast, zodat niemand kan instappen en de wijzigingen ongedaan kan maken. Uit: wie instapt, stopt het toepassen.</Dutch>
         </Key>
+        <Key ID="STR_FZA_AH64_MPLANNER_REARM_NEW_PYLONS">
+            <Original>Rearm New Pylons</Original>
+            <English>Rearm New Pylons</English>
+            <Czech>Přezbrojit nové pylony</Czech>
+            <French>Réarmer les nouveaux pylônes</French>
+            <Spanish>Rearmar pilones nuevos</Spanish>
+            <Italian>Riarma i nuovi piloni</Italian>
+            <Polish>Uzbrajaj nowe pylony</Polish>
+            <Portuguese>Rearmar novos pilones</Portuguese>
+            <Russian>Перезаряжать новые пилоны</Russian>
+            <German>Neue Pylonen aufmunitionieren</German>
+            <Korean>새 파일런 재무장</Korean>
+            <Japanese>新しいパイロンを再武装</Japanese>
+            <Chinesesimp>装填新挂架</Chinesesimp>
+            <Turkish>Yeni Pilonları Doldur</Turkish>
+            <Dutch>Nieuwe pylonen herbewapenen</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_MPLANNER_REARM_NEW_PYLONS_DESC">
+            <Original>When on, the Mission Planner loads the rockets and missiles it fits. When off, rockets and missiles it fits or changes go on empty and are rearmed by hand from an ammunition source, and fired ones are not reloaded. The gun and aux tanks are not affected.</Original>
+            <English>When on, the Mission Planner loads the rockets and missiles it fits. When off, rockets and missiles it fits or changes go on empty and are rearmed by hand from an ammunition source, and fired ones are not reloaded. The gun and aux tanks are not affected.</English>
+            <Czech>Když je zapnuto, plánovač mise nabije rakety a střely, které namontuje. Když je vypnuto, rakety a střely, které namontuje nebo změní, jsou prázdné a přezbrojují se ručně ze zdroje munice; vystřelené se znovu nenabíjejí. Kanón a přídavné nádrže to neovlivní.</Czech>
+            <French>Activé, le planificateur de mission charge les roquettes et missiles qu'il monte. Désactivé, les roquettes et missiles qu'il monte ou change sont posés vides et se réarment à la main depuis une source de munitions, et ceux tirés ne sont pas rechargés. Le canon et les réservoirs auxiliaires ne sont pas concernés.</French>
+            <Spanish>Activado, el planificador de misión carga los cohetes y misiles que monta. Desactivado, los cohetes y misiles que monta o cambia se colocan vacíos y se rearman a mano desde una fuente de munición, y los disparados no se recargan. El cañón y los tanques auxiliares no se ven afectados.</Spanish>
+            <Italian>Se attivo, il pianificatore di missione carica i razzi e i missili che monta. Se disattivato, i razzi e i missili che monta o cambia vengono montati vuoti e si riarmano a mano da una fonte di munizioni, e quelli sparati non vengono ricaricati. Il cannone e i serbatoi ausiliari non sono interessati.</Italian>
+            <Polish>Gdy włączone, planer misji ładuje rakiety i pociski, które montuje. Gdy wyłączone, rakiety i pociski, które montuje lub zmienia, są montowane puste i uzbraja się je ręcznie ze źródła amunicji, a wystrzelone nie są ładowane ponownie. Nie dotyczy to działka ani zbiorników dodatkowych.</Polish>
+            <Portuguese>Ativado, o planejador de missão carrega os foguetes e mísseis que instala. Desativado, os foguetes e mísseis que instala ou altera são colocados vazios e rearmados à mão a partir de uma fonte de munição, e os disparados não são recarregados. O canhão e os tanques auxiliares não são afetados.</Portuguese>
+            <Russian>Если включено, планировщик миссии заряжает устанавливаемые НАР и ракеты. Если выключено, НАР и ракеты, которые он устанавливает или меняет, ставятся пустыми и перезаряжаются вручную от источника боеприпасов, а израсходованные не перезаряжаются. Пушка и дополнительные баки не затрагиваются.</Russian>
+            <German>Wenn an, lädt der Missionsplaner die Raketen und Flugkörper, die er montiert. Wenn aus, werden Raketen und Flugkörper, die er montiert oder ändert, leer angebracht und von Hand an einer Munitionsquelle aufmunitioniert; verschossene werden nicht nachgeladen. Bordkanone und Zusatztanks sind nicht betroffen.</German>
+            <Korean>켜면 임무 계획기가 장착하는 로켓과 미사일을 장전합니다. 끄면 장착하거나 변경하는 로켓과 미사일은 빈 상태로 장착되어 탄약 공급원에서 수동으로 재무장하며, 발사된 것은 다시 장전되지 않습니다. 기관포와 보조 연료 탱크는 영향을 받지 않습니다.</Korean>
+            <Japanese>オンの場合、ミッションプランナーは搭載するロケットとミサイルを装填します。オフの場合、搭載または変更するロケットとミサイルは空の状態で取り付けられ、弾薬源から手動で再武装し、発射済みのものは再装填されません。機関砲と補助タンクには影響しません。</Japanese>
+            <Chinesesimp>开启时，任务规划器会装填其挂载的火箭弹和导弹。关闭时，其挂载或更换的火箭弹和导弹以空载方式安装，需在弹药源处手动重新装填，已发射的不会重新装填。机炮和副油箱不受影响。</Chinesesimp>
+            <Turkish>Açıkken Görev Planlayıcı taktığı roketleri ve füzeleri doldurur. Kapalıyken taktığı veya değiştirdiği roketler ve füzeler boş takılır ve bir mühimmat kaynağından elle doldurulur; atılanlar yeniden doldurulmaz. Top ve yardımcı tanklar etkilenmez.</Turkish>
+            <Dutch>Aan: de missieplanner laadt de raketten en geleide wapens die hij monteert. Uit: raketten en geleide wapens die hij monteert of wijzigt worden leeg gemonteerd en met de hand herbewapend bij een munitiebron; afgevuurde worden niet herladen. Het boordkanon en de hulptanks vallen hier niet onder.</Dutch>
+        </Key>
         <Key ID="STR_FZA_AH64_SETTINGS_LMC_SENSITIVITY">
             <Original>LMC Sensitivity</Original>
             <English>LMC Sensitivity</English>

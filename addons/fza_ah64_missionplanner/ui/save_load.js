@@ -7,6 +7,7 @@ var g_noAmmoSourceRequired = true; // updated from SQF seed; default true matche
 var g_noFuelSourceRequired = true;
 var g_farpFuelSources = [];        // [{name,liters,distance},...] from SQF seed; liters=-1 means unlimited
 var g_sourceDistance = 25;         // fza_mplanner_sourceDistance, metres
+var g_rearmNewPylons = true;       // fza_mplanner_rearmNewPylons
 
 var saveLoadState = {
   open: false,
@@ -384,6 +385,9 @@ function receiveSqfSaveSeed(payloadText) {
     }
     if (typeof parsed.sourceDistance === 'number' && parsed.sourceDistance > 0) {
       g_sourceDistance = parsed.sourceDistance;
+    }
+    if (typeof parsed.rearmNewPylons === 'boolean') {
+      g_rearmNewPylons = parsed.rearmNewPylons;
     }
 
     if (parsed.currentConfig !== undefined) {

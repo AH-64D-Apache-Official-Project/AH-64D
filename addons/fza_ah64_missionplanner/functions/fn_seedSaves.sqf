@@ -143,7 +143,7 @@ private _seedRearmMode = (round (["fza_mplanner_rearmMode", 1] call _setting)) m
 private _seedRange = ["fza_mplanner_sourceDistance", 25] call _setting;
 
 private _payload = format [
-    '{"player":{"uid":"%1","name":"%2"},"environment":%3,"currentConfig":"%4","own":%5,"mission":%6,"farpFuel":%7,"farpRearm":%8,"ammoLimits":%9,"fuelRateLS":%10,"rearmMode":%11,"noAmmoSourceRequired":%12,"noFuelSourceRequired":%13,"sourceDistance":%14}',
+    '{"player":{"uid":"%1","name":"%2"},"environment":%3,"currentConfig":"%4","own":%5,"mission":%6,"farpFuel":%7,"farpRearm":%8,"ammoLimits":%9,"fuelRateLS":%10,"rearmMode":%11,"noAmmoSourceRequired":%12,"noFuelSourceRequired":%13,"sourceDistance":%14,"rearmNewPylons":%15}',
     (getPlayerUID player) call _jsonEscape,
     (name player) call _jsonEscape,
     if (isNil "bmkhs_helisimEnvironment" || {!(bmkhs_helisimEnvironment isEqualType 0)}) then { "null" } else { bmkhs_helisimEnvironment },
@@ -157,7 +157,8 @@ private _payload = format [
     _seedRearmMode,
     ["false", "true"] select _seedNoAmmoSrc,
     ["false", "true"] select _seedNoFuelSrc,
-    round _seedRange
+    round _seedRange,
+    ["false", "true"] select (["fza_mplanner_rearmNewPylons", true] call _setting)
 ];
 
 private _jsCode = format ["window.fza_mplanner_receiveSeed && window.fza_mplanner_receiveSeed('%1');", _payload call _jsEscape];

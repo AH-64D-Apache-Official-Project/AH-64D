@@ -33,6 +33,11 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
     _cat, true, 1
 ] call CBA_fnc_addSetting;
 
+["fza_mplanner_rearmNewPylons", "CHECKBOX",
+    [(localize "STR_FZA_AH64_MPLANNER_REARM_NEW_PYLONS"), (localize "STR_FZA_AH64_MPLANNER_REARM_NEW_PYLONS_DESC")],
+    _cat, true, 1
+] call CBA_fnc_addSetting;
+
 // The server changes the mission's saves (fza_mplanner_fnc_missionSave) and sends everyone the new list
 ["fza_mplanner_missionSave", {_this call fza_mplanner_fnc_missionSave}] call CBA_fnc_addEventHandler;
 ["fza_mplanner_missionSaves", {

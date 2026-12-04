@@ -320,8 +320,9 @@ function pylonStations(p, fromAircraft) {
 
 // The steps fza_mplanner_fnc_applyRun will take, with its Per Item seconds, so the page's time is the game's.
 // fuelShort: a refuel that the nearest fuel source, when one is required, can't fully make.
+// fittedEmpty: rockets or missiles the plan has that stay empty, without Rearm New Pylons.
 function planApplySteps() {
-  var result = { steps: [], ammoDropped: false, fuelShort: false };
+  var result = { steps: [], ammoDropped: false, fuelShort: false, fittedEmpty: false };
   var acft = lastSeededAircraftState || initialAircraftState;
   if (!acft) return result;
   var plan = getPlannerState();
@@ -355,6 +356,12 @@ function planApplySteps() {
       var h = have[s];
       var w = want[s];
       var same = h[0] === w[0] && h[1] === w[1];
+      // Without Rearm New Pylons new or changed rockets and missiles go on empty, and none are loaded
+      if (!g_rearmNewPylons && (w[0] === 'rocket' || w[0] === 'hellfire')) {
+        var fit = same ? Math.min(w[2], h[2]) : 0;
+        if (fit < w[2] && ammoOk) result.fittedEmpty = true;
+        w = [w[0], w[1], fit];
+      }
       if (same && !(loaded(w) && h[2] === 0 && w[2] > 0) && !(w[0] === 'rocket' && h[2] !== w[2])) continue;
       var seconds = 5;
       if (rocket(h) || rocket(w)) seconds = Math.max(1, same ? Math.abs(w[2] - h[2]) : h[2] + w[2]);
@@ -410,6 +417,8 @@ function updateConversionWarning() {
   var iafsChanged = (curState.robbieMode || 'iafs') !== (acft.robbieMode || 'iafs');
   var applyPlan = planApplySteps();
   var steps = applyPlan.steps;
+  var byHandEl = document.getElementById('rearmByHand');
+  if (byHandEl) byHandEl.classList.toggle('hidden', !applyPlan.fittedEmpty);
   var rearmMode = (typeof g_rearmMode !== 'undefined') ? g_rearmMode : 1;
 
   if (steps.length) {
@@ -508,7 +517,7 @@ function closeCloseConfirmDialog() {
 // and the current plan still has a missile on that rail (i.e. it will be rearmed by Apply).
 function syncFiredRailHighlights() {
   eachNode('.rail-ammo', function(sel) { sel.classList.remove('rail-fired'); });
-  if (!initialAircraftState || !initialAircraftState.pylons) return;
+  if (!g_rearmNewPylons || !initialAircraftState || !initialAircraftState.pylons) return;
   var curPylons = getPlannerState().pylons || [];
   var railKeys = ['tr', 'tl', 'br', 'bl'];
   for (var pi = 0; pi < 4; pi++) {

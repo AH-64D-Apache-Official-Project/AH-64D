@@ -204,14 +204,30 @@ private _roundsFor = {
     private _n = _wantRounds # _slot;
     if (_n < 0) then {_full} else {(_n min _full) max 0}
 };
+// Without Rearm New Pylons a new or changed rocket or missile station goes on empty, and none are loaded
+if !(["fza_mplanner_rearmNewPylons", true] call _setting) then {
+    for "_i" from 0 to 15 do {
+        private _want = [_wantMags # _i] call _norm;
+        if (_want == "" || {_want in _placeholders}) then {continue};
+        if !(getText (configFile >> "CfgMagazines" >> _want >> "fza_pylonType") in ["rocket", "hellfire"]) then {continue};
+        private _keep = ([_i] call _roundsFor) min ((_heli ammoOnPylon (_i + 1)) max 0);
+        _wantRounds set [_i, [0, _keep] select (_want == ([_haveMags # _i] call _norm))];
+    };
+};
 private _slotLabel = {
     params ["_slot"];
     private _mag = _wantMags # _slot;
     private _what = "emptying a station";
     if (_mag != "") then {
         _what = getText (configFile >> "CfgMagazines" >> _mag >> "displayName");
-        if (getText (configFile >> "CfgMagazines" >> _mag >> "fza_pylonType") == "rocket" && {!(toLower _mag in _placeholders)}) then {
-            _what = format ["%1 x%2", _what, [_slot] call _roundsFor];
+        private _type = getText (configFile >> "CfgMagazines" >> _mag >> "fza_pylonType");
+        if (_type in ["rocket", "hellfire"] && {!(toLower _mag in _placeholders)}) then {
+            private _n = [_slot] call _roundsFor;
+            _what = switch (true) do {
+                case (_n == 0): {_what + ", empty"};
+                case (_type == "rocket"): {format ["%1 x%2", _what, _n]};
+                default {_what};
+            };
         };
     };
     format ["Pylon %1: %2", 4 - floor (_slot / 4), _what]
