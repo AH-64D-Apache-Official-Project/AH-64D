@@ -3,10 +3,10 @@ Function: fza_fnc_wasState
 
 Description:
     The weapons each crew station holds, worked out the same way on every machine
-    from the two WAS records (fza_fnc_weaponActionSwitch). The gun and the missiles
-    go to the later take, the CPG when taken at once; both crew stations can hold
-    the rockets. A record is void once its unit is no longer in that seat.
-    Worked out once a frame.
+    from the two WAS records (fza_fnc_weaponActionSwitch). A weapon taken by both
+    goes to the later take, the CPG when taken at once, except rockets in COOP:
+    both crew stations on rockets with the CPG's sight TADS. A record is void
+    once its unit is no longer in that seat. Worked out once a frame.
 
 Parameters:
     _heli - The helicopter
@@ -39,13 +39,11 @@ private _read = {
 (["plt", driver _heli] call _read) params ["_plt", "_pltStamp"];
 (["cpg", gunner _heli] call _read) params ["_cpg", "_cpgStamp"];
 
-if (_plt == _cpg && {_plt in [WAS_WEAPON_GUN, WAS_WEAPON_MSL]}) then {
+private _coop = _plt == WAS_WEAPON_RKT && {_cpg == WAS_WEAPON_RKT}
+    && {(_heli getVariable ["fza_ah64_sight_cpg", SIGHT_HMD]) isEqualTo SIGHT_TADS};
+if (_plt == _cpg && {_plt != WAS_WEAPON_NONE} && {!_coop}) then {
     if (_pltStamp > _cpgStamp) then {_cpg = WAS_WEAPON_NONE} else {_plt = WAS_WEAPON_NONE};
 };
-
-private _coop = _plt == WAS_WEAPON_RKT && {_cpg == WAS_WEAPON_RKT}
-    && {(_heli getVariable ["fza_ah64_sight_cpg", SIGHT_HMD]) isEqualTo SIGHT_TADS}
-    && {(_heli getVariable ["fza_ah64_sight_plt", SIGHT_HMD]) isEqualTo SIGHT_HMD};
 private _holder = {
     switch (true) do {
         case (_plt == _this && {_cpg == _this}): {["cpg", "plt"] select (!_coop && {_pltStamp > _cpgStamp})};
