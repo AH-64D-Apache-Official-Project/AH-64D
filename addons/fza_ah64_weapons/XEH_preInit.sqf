@@ -12,4 +12,5 @@ fza_weapons_trigger      = [];
 fza_weapons_seq          = 0;
 fza_weapons_execHelis    = [];
 fza_weapons_fireRates    = createHashMap;
+fza_weapons_frameTime    = 1 / 60;
 fza_weapons_executeHandler = addMissionEventHandler ["EachFrame", {call fza_fnc_weaponFireExecute}];
