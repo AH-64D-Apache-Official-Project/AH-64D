@@ -19,4 +19,44 @@ class CfgFunctions
             class jettisonAll {R;};
         };
     };
+    // The weapon action and fire functions keep the FZA tag they had in fza_ah64_controls
+    class fza_ah64_weaponAction
+    {
+        tag = "FZA";
+        class weapon {
+            file = "\fza_ah64_weapons\functions\weapon";
+            class wasHeld {R;};
+            class wasHolder {R;};
+            class wasSeat {R;};
+            class wasState {R;};
+            class wasUpdate {R;};
+            class weaponActionSwitch {R;};
+            class weaponAim {R;};
+            class weaponAltLaunch {R;};
+            class weaponFireCount {R;};
+            class weaponFireExecute {R;};
+            class weaponFireForward {R;};
+            class weaponFireLease {R;};
+            class weaponFireSend {R;};
+            class weaponInhibit {R;};
+            class weaponLog {R;};
+            class weaponMissileAdvance {R;};
+            class weaponMissileCycleType {R;};
+            class weaponMissileCycleTypeSal {R;};
+            class weaponMissileGetSelected {R;};
+            class weaponMissileInventory {R;};
+            class weaponMissilePriority {R;};
+            class weaponPylonCheckValid {R;};
+            class weaponRocketInventory {R;};
+            class weaponRocketSetSelected {R;};
+            class weaponShotParents {R;};
+            class weaponSwapM230Mag {R;};
+            class weaponTrajectoryChange {R;};
+            class weaponTrigger {R;};
+            class weaponTriggerAllowed {R;};
+            class weaponTriggerUpdate {R;};
+            class weaponTurretAim {R;};
+            class weaponUpdateSelected {R;};
+        };
+    };
 };

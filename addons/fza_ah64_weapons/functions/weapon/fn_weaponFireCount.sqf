@@ -4,8 +4,9 @@ Function: fza_fnc_weaponFireCount
 Description:
     On the machine firing for the crew stations (fza_fnc_weaponFireExecute),
     from the Fired event: counts the shot against the lease of the crew
-    station that last asked for that weapon, and a shot fired for the pilot
-    with a CPG aboard is credited to the pilot (fza_fnc_weaponShotParents).
+    station that last asked for that weapon, and a rocket or missile fired for
+    the pilot with a CPG aboard is credited to the pilot
+    (fza_fnc_weaponShotParents).
     Counted here, as fireAtTarget also returns true while the weapon reloads.
 
 Parameters:
@@ -39,6 +40,7 @@ if (_lease isNotEqualTo [] && {(_lease # 1) == _seq}) then {
     if (fza_ah64_wasDebug >= 3) then {[3, format ["shot %1 %2 %3 of %4 seq %5", _seat, _weapon, _fired, _lease # 5, _seq]] call fza_fnc_weaponLog};
 };
 
-if (!isNull _unit && {_unit != gunner _heli} && {!isNull _projectile}) then {
+// Rockets and missiles only: the server has no copy of a gun round to credit
+if (_kind != "gun" && {!isNull _unit} && {_unit != gunner _heli} && {!isNull _projectile}) then {
     [_projectile, _heli, _unit] remoteExecCall ["fza_fnc_weaponShotParents", 2];
 };

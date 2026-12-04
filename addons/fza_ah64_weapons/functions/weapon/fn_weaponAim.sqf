@@ -12,8 +12,9 @@ Description:
     Run on every crew station's machine. It animates the gun and pylons it
     drives or stows, and publishes for the other crew station, the fire
     executor (fza_fnc_weaponFireExecute) and the displays:
-        fza_ah64_weaponInhibit_gun/_rkt/_msl - [inhibit, block], from the
-            weapon's driver; a block stops it firing
+        fza_ah64_weaponInhibit_gun/_rkt/_msl - [inhibit, block, seat], from
+            the weapon's driver; a block, or another seat's values, stops it
+            firing
         fza_ah64_sightInhibit_plt/_cpg       - the crew station's own line of
             sight inhibit, from its own machine
         the rocket steering azimuth, pylon elevation, time of flight and the
@@ -89,41 +90,46 @@ private _maingun = 0.298;
 private _sightFixed = !_acBusOn;
 if _sightFixed then {_sight = -1};
 
-// This crew station's line of sight
-switch (_sight) do {
-    case SIGHT_FCR:{
-        _targpos = _heli modelToWorldVisual [0,1000,0];
-        if (!isNull _nts) then {
-            _targPos = _ntspos;
-            if (isVehicleRadarOn _heli) then {
-                _targPos = aimPos _nts;
-                _targVel = velocity _nts;
-            };
-        };
-    };
-    case SIGHT_HMD:{
-        _targPos = if (_hasHelmet) then {AGLToASL (positionCameraToWorld [0, 0, 1000])} else {_heli modelToWorldVisualWorld [0, 1000, 0]};
-    };
-    case SIGHT_TADS:{
-        private _camPosASL = _heli modelToWorldVisualWorld (_heli selectionPosition "laserEnd");
-        _worldTargetpos = _camPosASL vectorAdd (([_heli, "TADS"] call fza_fnc_targetingAcqVec) vectorMultiply 50000);
-        _targPos = terrainIntersectAtASL [_camPosASL, _worldTargetpos];
-    };
-};
-
 // Rocket pylon travel, less on the ground
 private _pylonMin = [HYDRA_PYLON_MIN_AIR, HYDRA_PYLON_MIN_GROUND] select _onGnd;
-if (_targPos isEqualTo [0,0,0] && _sight == SIGHT_TADS) then {
-    _targPos = _worldTargetpos;
+private _origin   = getPosASLVisual _heli;
+private _losDir   = _heli vectorModelToWorldVisual [0, 1, 0];
+private _range    = 0;
+
+// This crew station's line of sight, only when it drives a weapon
+if (_driveGun || _driveRkt || _driveMsl) then {
+    switch (_sight) do {
+        case SIGHT_FCR:{
+            _targpos = _heli modelToWorldVisual [0,1000,0];
+            if (!isNull _nts) then {
+                _targPos = _ntspos;
+                if (isVehicleRadarOn _heli) then {
+                    _targPos = aimPos _nts;
+                    _targVel = velocity _nts;
+                };
+            };
+        };
+        case SIGHT_HMD:{
+            _targPos = if (_hasHelmet) then {AGLToASL (positionCameraToWorld [0, 0, 1000])} else {_heli modelToWorldVisualWorld [0, 1000, 0]};
+        };
+        case SIGHT_TADS:{
+            private _camPosASL = _heli modelToWorldVisualWorld (_heli selectionPosition "laserEnd");
+            _worldTargetpos = _camPosASL vectorAdd (([_heli, "TADS"] call fza_fnc_targetingAcqVec) vectorMultiply 50000);
+            _targPos = terrainIntersectAtASL [_camPosASL, _worldTargetpos];
+        };
+    };
+    if (_targPos isEqualTo [0,0,0] && _sight == SIGHT_TADS) then {
+        _targPos = _worldTargetpos;
+    };
+    _origin = switch (_sight) do {
+        case SIGHT_TADS: {_heli modelToWorldVisualWorld (_heli selectionPosition "laserEnd")};
+        case SIGHT_HMD:  {_hmdOrigin};
+        default          {getPosASLVisual _heli};
+    };
+    private _dir = _origin vectorFromTo _targPos;
+    if (_dir isNotEqualTo [0, 0, 0]) then {_losDir = _dir};
+    _range = ([_heli, player] call fza_fnc_targetingRange) # 0;
 };
-private _origin = switch (_sight) do {
-    case SIGHT_TADS: {_heli modelToWorldVisualWorld (_heli selectionPosition "laserEnd")};
-    case SIGHT_HMD:  {_hmdOrigin};
-    default          {getPosASLVisual _heli};
-};
-private _losDir = _origin vectorFromTo _targPos;
-if (_losDir isEqualTo [0, 0, 0]) then {_losDir = _heli vectorModelToWorldVisual [0, 1, 0]};
-private _range = ([_heli, player] call fza_fnc_targetingRange) # 0;
 
 if (_driveRkt) then {
     private _inhibit = _losInhibit;
@@ -164,7 +170,7 @@ if (_driveRkt) then {
         };
     };
     if (!_armed) then {_inhibit = "SAFE"};
-    [_heli, "fza_ah64_weaponInhibit_rkt", [_inhibit, _block]] call fza_fnc_updateNetworkGlobal;
+    [_heli, "fza_ah64_weaponInhibit_rkt", [_inhibit, _block, _seat]] call fza_fnc_updateNetworkGlobal;
 };
 
 if (_driveMsl) then {
@@ -237,7 +243,7 @@ if (_driveMsl) then {
         };
     };
     if (!_armed) then {_inhibit = "SAFE"};
-    [_heli, "fza_ah64_weaponInhibit_msl", [_inhibit, _block]] call fza_fnc_updateNetworkGlobal;
+    [_heli, "fza_ah64_weaponInhibit_msl", [_inhibit, _block, _seat]] call fza_fnc_updateNetworkGlobal;
 };
 
 for "_i" from 0 to 3 do {
@@ -344,4 +350,4 @@ if ([_heli] call fza_fnc_weaponAltLaunch) then {
     _block   = 2;
 };
 if (!_armed) then {_inhibit = "SAFE"};
-[_heli, "fza_ah64_weaponInhibit_gun", [_inhibit, _block]] call fza_fnc_updateNetworkGlobal;
+[_heli, "fza_ah64_weaponInhibit_gun", [_inhibit, _block, _seat]] call fza_fnc_updateNetworkGlobal;

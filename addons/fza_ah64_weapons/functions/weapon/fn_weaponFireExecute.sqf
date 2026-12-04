@@ -8,7 +8,7 @@ Description:
     and its rate of fire, while the crew station still holds the weapon, the
     aircraft is armed and the weapon is not blocked by an inhibit
     (fza_fnc_weaponAim). A press fires up to its burst or salvo limit, one
-    missile, and no more than 10 s; the shots are counted from the Fired event
+    missile, and no more than 60 s; the shots are counted from the Fired event
     (fza_fnc_weaponFireCount).
 
 Parameters:
@@ -41,11 +41,13 @@ private _now = diag_tickTime;
         private _seat  = _x;
         private _lease = _y;
         _lease params ["_weapon", "_seq", "", "_until", "", "", "_done", "_started", "_unit"];
-        if (_now > _until + 2 || {_now - _started > 30}) then {_remove pushBack _seat; continue};
-        if (_done || {_now > _until} || {_now - _started > 10} || {!_armed}) then {continue};
+        if (_now > _until + 2) then {_remove pushBack _seat; continue};
+        if (_done || {_now > _until} || {_now - _started > 60} || {!_armed}) then {continue};
         if ((_state select (["plt", "cpg"] find _seat)) != _weapon) then {continue};
         private _kind = ["", "gun", "rkt", "msl"] select _weapon;
-        if (((_heli getVariable ["fza_ah64_weaponInhibit_" + _kind, ["", 0]]) param [1, 0]) != 0) then {continue};
+        // Blocked by an inhibit, or by values not yet from the weapon's present driver
+        (_heli getVariable ["fza_ah64_weaponInhibit_" + _kind, []]) params ["", ["_block", 0], ["_by", ""]];
+        if (_block isNotEqualTo 0 || {_by isNotEqualTo (_state select ([-1, 4, 3, 5] select _weapon))}) then {continue};
 
         private _class = switch (_weapon) do {
             case WAS_WEAPON_GUN: {"fza_m230"};

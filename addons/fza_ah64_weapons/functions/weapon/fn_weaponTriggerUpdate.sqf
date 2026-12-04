@@ -26,8 +26,10 @@ params ["_heli"];
 
 if (fza_weapons_trigger isEqualTo []) exitWith {};
 fza_weapons_trigger params ["_h", "_seat", "_weapon", "_seq", "_sentAt", "_pressedAt"];
+if (isNull _h) exitWith {fza_weapons_trigger = []};
 
-if (_h != _heli || {([_h, _seat] call fza_fnc_wasHeld) != _weapon}
+// Also stopped by anything that would stop a trigger held (fza_fnc_weaponTriggerAllowed)
+if (_h != _heli || {([_h, _seat] call fza_fnc_wasHeld) != _weapon} || {!([_h, false] call fza_fnc_weaponTriggerAllowed)}
     || {diag_tickTime - _pressedAt > 0.25 && {inputAction "defaultAction" <= 0}}) exitWith {
     [_h, _seat, _weapon, _seq, "STOP"] call fza_fnc_weaponFireSend;
     fza_weapons_trigger = [];

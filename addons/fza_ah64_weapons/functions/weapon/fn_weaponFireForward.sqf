@@ -14,7 +14,7 @@ Returns:
 Author:
     Snow(Dryden)
 ---------------------------------------------------------------------------- */
-if (!isServer) exitWith {};
+if (!isServer || {!(_this isEqualTypeParams [objNull, "", 0, 0, "", 0, objNull, 0, 0])}) exitWith {};
 private _msg = +_this;
 private _heli = _msg # 0;
 if (isNull _heli || {(_msg # 7) >= 2}) exitWith {[1, format ["fire request dropped %1", _msg select [1, 5]]] call fza_fnc_weaponLog};

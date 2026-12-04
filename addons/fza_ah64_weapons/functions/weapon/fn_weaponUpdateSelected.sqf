@@ -24,7 +24,7 @@ Author:
 params ["_heli"];
 
 {
-    if (_heli turretLocal _x && {(_heli currentWeaponTurret _x) != "fza_ma_safe"}) then {
+    if (_heli turretLocal _x && {(_heli currentWeaponTurret _x) != "fza_ma_safe"} && {"fza_ma_safe" in (_heli weaponsTurret _x)}) then {
         _heli selectWeaponTurret ["fza_ma_safe", _x, "fza_ma_safe"];
     };
 } forEach [[0], [-1]];

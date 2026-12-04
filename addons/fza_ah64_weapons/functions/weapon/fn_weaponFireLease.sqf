@@ -18,9 +18,11 @@ Returns:
 Author:
     Snow(Dryden)
 ---------------------------------------------------------------------------- */
+#include "\fza_ah64_controls\headers\systemConstants.h"
 params ["_heli", "_seat", "_weapon", "_seq", "_what", "_owner", "_unit", "_hops", ["_limit", 1]];
 
-if (isNull _heli) exitWith {};
+if !(_this isEqualTypeParams [objNull, "", 0, 0, "", 0, objNull, 0, 0]) exitWith {[1, format ["fire request malformed %1", _this]] call fza_fnc_weaponLog};
+if (isNull _heli || {!(_seat in ["plt", "cpg"])} || {!(_weapon in [WAS_WEAPON_GUN, WAS_WEAPON_RKT, WAS_WEAPON_MSL])} || {!(_what in ["START", "HOLD", "STOP"])}) exitWith {};
 if !(_heli turretLocal [0]) exitWith {
     if (_hops < 2) then {_this remoteExecCall ["fza_fnc_weaponFireForward", 2]};
 };

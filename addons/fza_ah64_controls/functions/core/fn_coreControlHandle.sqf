@@ -23,12 +23,11 @@ if (_value) then {
     //When button pressed
     switch (_name) do {
         case "defaultAction": {
-            // Unless the press was a click of Hatchet's cockpit cursor or of the radial menu, the crew station's
-            // [trigger pressed at, WEAPON? until]: the press for ALT LAUNCH (fza_fnc_weaponAltLaunch), WEAPON? while held
-            // holding no weapon (fza_ihadss_fnc_htmlModel). Shared, for the other crew station's VIDEO page.
+            // A press that may fire (fza_fnc_weaponTriggerAllowed), the crew station's [trigger pressed at, WEAPON? until]:
+            // the press for ALT LAUNCH (fza_fnc_weaponAltLaunch), WEAPON? while held holding no weapon
+            // (fza_ihadss_fnc_htmlModel). Shared, for the other crew station's VIDEO page.
             private _seat = [_heli] call fza_fnc_getSeat;
-            if (!isNil "_seat" && {isNil "hct_interaction_currentButton"} && {!(uiNamespace getVariable ["hct_interaction_mouseBlocker", false])}
-                && {!(uiNamespace getVariable ["fza_radialOpen", false])}) then {
+            if (!isNil "_seat" && {[_heli, true] call fza_fnc_weaponTriggerAllowed}) then {
                 private _holds = ([_heli, _seat] call fza_fnc_wasHeld) != WAS_WEAPON_NONE;
                 _heli setVariable ["fza_ah64_trigger_" + _seat, [CBA_missionTime, [-1, 1e9] select !_holds], true];
                 [_heli, true] call fza_fnc_weaponTrigger;

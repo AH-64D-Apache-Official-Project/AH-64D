@@ -34,11 +34,11 @@ private _unit  = [driver _heli, gunner _heli] select (_seat == "cpg");
 private _var   = "fza_ah64_wasRec_" + _seat;
 (_heli getVariable [_var, []]) params [["_current", WAS_WEAPON_NONE], ["_stamp", 0], ["_by", objNull]];
 if !(_stamp isEqualType 0) then {_stamp = 0};
+// Letting go of nothing, as on the ground every frame, changes nothing
+if (_weapon == WAS_WEAPON_NONE && {_current isEqualTo WAS_WEAPON_NONE} && {_by isEqualTo _unit}) exitWith {};
 
 if (_weapon == WAS_WEAPON_NONE) then {
-    if (_current != WAS_WEAPON_NONE || {_by isNotEqualTo _unit}) then {
-        _heli setVariable [_var, [WAS_WEAPON_NONE, _stamp, _unit], true];
-    };
+    _heli setVariable [_var, [WAS_WEAPON_NONE, _stamp, _unit], true];
 } else {
     private _other = (_heli getVariable ["fza_ah64_wasRec_" + (["cpg", "plt"] select (_seat == "cpg")), []]) param [1, 0];
     if !(_other isEqualType 0) then {_other = 0};
