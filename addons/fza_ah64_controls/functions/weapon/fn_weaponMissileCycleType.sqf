@@ -29,4 +29,3 @@ if (_currentMissile != "fza_agm114l_wep" && "fza_agm114l_wep" in _missiles) then
 };
 
 _heli setVariable ["fza_ah64_selectedMissile", _nextMissile, true];
-[_heli] call fza_fnc_weaponUpdateSelected;

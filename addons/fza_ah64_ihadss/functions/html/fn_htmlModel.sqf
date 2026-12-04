@@ -37,7 +37,7 @@ private _unit     = [gunner _heli, driver _heli] select _isPilot;
 private _sight    = [_heli, "fza_ah64_sight", _seat] call fza_fnc_getSeatVariable;
 if (isNil "_sight") then {_sight = SIGHT_HMD};
 private _mode     = _heli getVariable ["fza_ah64_hmdfsmode", "trans"];
-private _was      = _heli getVariable ["fza_ah64_was", WAS_WEAPON_NONE];
+private _was      = [_heli, _seat] call fza_fnc_wasHeld;
 private _heliDir  = getDir _heli;
 private _tadsAz   = _heli getVariable ["fza_ah64_tadsAzimuth", 0];
 private _tadsEl   = _heli getVariable ["fza_ah64_tadsElevation", 0];
@@ -287,8 +287,8 @@ private _range = ([_heli, _seat] call fza_fnc_targetingRange) # 1;
 
 private _wpnCtl  = "";
 private _wpnStat = "";
-// The crew station driving the weapon (fza_fnc_wasUpdate); COOP rockets show COOP
-private _manual  = ["C", "P"] select ((_heli getVariable ["fza_ah64_wasDriver", ""]) == "plt");
+// The crew station driving the weapon (fza_fnc_wasHolder); COOP rockets show COOP
+private _manual  = ["C", "P"] select (([_heli, _was] call fza_fnc_wasHolder) == "plt");
 switch (_was) do {
     case WAS_WEAPON_GUN: {
         _wpnCtl  = _manual + "GUN";
@@ -296,7 +296,7 @@ switch (_was) do {
         if (_gunFailed) then {_wpnStat = ["GUN FAIL", "GUN JAM"] select _gunJam};
     };
     case WAS_WEAPON_RKT: {
-        _wpnCtl = [_manual + "RKT", "COOP"] select (_heli getVariable ["fza_ah64_wasCoop", false]);
+        _wpnCtl = [_manual + "RKT", "COOP"] select (([_heli] call fza_fnc_wasState) # 2);
         private _curAmmo   = getText (configFile >> "CfgWeapons" >> (_heli getVariable ["fza_ah64_selectedRocket", ""]) >> "fza_ammoType");
         private _rktCode   = getText (configFile >> "CfgAmmo" >> _curAmmo >> "fza_shortCode");
         private _inventory = [_heli] call fza_fnc_weaponRocketInventory;
@@ -369,10 +369,8 @@ if (_isPilot && {_heli getHitPointDamage "hit_msnEquip_pnvs_flir" >= SYS_SIGHT_D
 if (!_isPilot && {_heli getHitPointDamage "hit_msnEquip_tads_flir" >= SYS_SIGHT_DMG_THRESH && _heli getHitPointDamage "hit_msnEquip_tads_dtv" >= SYS_SIGHT_DMG_THRESH}) then {_sightStat = "TADS FAIL"};
 
 // A target just stored (fza_fnc_targetingStore) shows for 3 seconds in place of the inhibit message
-// The inhibits are the aiming crew station's, shown to it and to any crew station holding the weapon
-private _holdsWeapon = _was != WAS_WEAPON_NONE && {_seat in (_heli getVariable ["fza_ah64_wasSeats", []])};
-private _inhibit = ["", _heli getVariable ["fza_ah64_weaponInhibited", ""]]
-    select (_holdsWeapon || {(_heli getVariable ["fza_ah64_weaponInhibitedSeat", ""]) == _seat});
+// The inhibit of the weapon held, from its driver, or this crew station's own line of sight inhibit (fza_fnc_weaponInhibit)
+private _inhibit = [_heli, _seat] call fza_fnc_weaponInhibit;
 // TARGET DATA? stops the launch like an inhibit (fza_fnc_weaponAim) but is a sight status message
 if (_inhibit == "TARGET DATA?") then {
     if !(_sightStat in ["FCR FAIL", "NVS FAIL", "TADS FAIL"]) then {_sightStat = _inhibit};
@@ -382,7 +380,7 @@ if (_inhibit == "TARGET DATA?") then {
 if (_storeSeat != _seat) then {_storeUntil = 0};
 if (CBA_missionTime < _storeUntil) then {_inhibit = _storeMsg};
 // This crew station's own trigger pressed with the gun straight after a rocket or missile launch
-if (_holdsWeapon && {_was == WAS_WEAPON_GUN} && {[_heli, _seat] call fza_fnc_weaponAltLaunch}) then {_inhibit = "ALT LAUNCH"};
+if (_was == WAS_WEAPON_GUN && {[_heli, _seat] call fza_fnc_weaponAltLaunch}) then {_inhibit = "ALT LAUNCH"};
 
 _m set ["had", [_sightSel, _range, _wpnCtl, _curAcq, _sightStat, _wpnStat, _inhibit]];
 

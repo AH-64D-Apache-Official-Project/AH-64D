@@ -2,17 +2,22 @@
 Function: fza_fnc_weaponAim
 
 Description:
-    Aims the actioned weapon along the line of sight of the crew station
-    driving it (fza_fnc_wasUpdate): the WAS holder's own sight and range drive
-    the gun, the rocket pylons and steering cursor, the missile pylons, and
-    the weapon inhibits. In COOP the CPG drives, so the TADS does. With no
-    weapon actioned the CPG, or without a player CPG the pilot, stows them.
+    Aims each weapon along the line of sight of the crew station driving it
+    (fza_fnc_wasHolder): the gun's holder aims the gun, the rockets' driver the
+    rocket pylons and steering cursor (the CPG in COOP), the missiles' holder
+    the missile pylons. Each crew station can drive a different weapon at the
+    same time. What no one drives the CPG, or without a player CPG the pilot,
+    stows.
 
-    Run on every crew station's machine; only the aiming crew station's
-    acts. It animates the gun and pylons, and publishes the steering azimuth,
-    pylon elevation, rocket time of flight, gun aim and inhibit for the other.
-    A blocking inhibit is applied to the turret where it is local, which
-    swaps in an inhibit weapon so the trigger cannot fire.
+    Run on every crew station's machine. It animates the gun and pylons it
+    drives or stows, and publishes for the other crew station, the fire
+    executor (fza_fnc_weaponFireExecute) and the displays:
+        fza_ah64_weaponInhibit_gun/_rkt/_msl - [inhibit, block], from the
+            weapon's driver; a block stops it firing
+        fza_ah64_sightInhibit_plt/_cpg       - the crew station's own line of
+            sight inhibit, from its own machine
+        the rocket steering azimuth, pylon elevation, time of flight and the
+        gun aim
 
 Parameters:
     _heli - The helicopter
@@ -36,33 +41,37 @@ params["_heli"];
 #define MSL_BAL_LIMIT 8000
 #define RKT_BAL_LIMIT 7500
 
-// The blocking inhibit, on the turret's machine: 1 the pylon inhibit weapon, 2 the gun's
-if (_heli turretLocal [0]) then {
-    private _block   = _heli getVariable ["fza_ah64_weaponBlock", 0];
-    private _blocker = ["", "fza_pylon_inhibit", "fza_gun_inhibit"] select _block;
-    private _current = currentWeapon _heli;
-    if (_blocker != "" && {_current != _blocker}) then {_heli selectWeaponTurret [_blocker, [0], _blocker]};
-    if (_blocker == "" && {_current in ["fza_pylon_inhibit", "fza_gun_inhibit"]}) then {[_heli] call fza_fnc_weaponUpdateSelected};
-};
+private _seat = [_heli] call fza_fnc_getSeat;
+if (isNil "_seat") exitWith {};
 
-// The aiming crew station: the one driving the weapon, else the CPG, or the pilot without a player CPG
-private _aiming = _heli getVariable ["fza_ah64_wasDriver", ""];
-if (_aiming == "") then {_aiming = ["plt", "cpg"] select (isPlayer gunner _heli)};
-if (([_heli] call fza_fnc_getSeat) != _aiming) exitWith {};
+private _sight   = [_heli, "fza_ah64_sight"] call fza_fnc_getSeatVariable;
+private _acBusOn = _heli getVariable "bmkhs_acBusOn";
+private _nts     = (_heli getVariable "fza_ah64_fcrNts") # 0;
+private _ntspos  = (_heli getVariable "fza_ah64_fcrNts") # 1;
 
-private _was             = _heli getVariable "fza_ah64_was";
-private _sight           = [_heli, "fza_ah64_sight"] call fza_fnc_getSeatVariable;
+// This crew station's own line of sight inhibit: the FCR as sight with no target
+private _losInhibit = ["", "TARGET DATA?"] select (_acBusOn && {_sight == SIGHT_FCR} && {isNull _nts});
+[_heli, "fza_ah64_sightInhibit_" + _seat, _losInhibit] call fza_fnc_updateNetworkGlobal;
+
+([_heli] call fza_fnc_wasState) params ["", "", "", "_rktDriver", "_gunHolder", "_mslHolder"];
+private _stower   = ["plt", "cpg"] select (isPlayer gunner _heli);
+private _driveGun = _gunHolder == _seat;
+private _driveRkt = _rktDriver == _seat;
+private _driveMsl = _mslHolder == _seat;
+private _stowGun  = _gunHolder == "" && {_seat == _stower};
+private _stowRkt  = _rktDriver == "" && {_seat == _stower};
+private _stowMsl  = _mslHolder == "" && {_seat == _stower};
+if !(_driveGun || _driveRkt || _driveMsl || {_seat == _stower}) exitWith {};
+
+private _armed           = _heli getVariable ["fza_ah64_armSafeArmed", false];
 // The HMD sight's LOS is the head's, tracked by the IHADSS helmet; without it, the aircraft's nose
 private _hasHelmet       = [player] call fza_ihadss_fnc_hasHelmet;
 private _hmdOrigin       = [getPosASLVisual _heli, AGLToASL positionCameraToWorld [0, 0, 0]] select _hasHelmet;
 private _onGnd           = [_heli] call bmkhs_fnc_stateOnGround;
-private _nts             = (_heli getVariable "fza_ah64_fcrNts") # 0;
-private _ntspos          = (_heli getVariable "fza_ah64_fcrNts") # 1;
 private _pylonMagazines  = getPylonMagazines _heli;
 private _firstPylonMags  = [_pylonMagazines#0,_pylonMagazines#4,_pylonMagazines#8,_pylonMagazines#12];
-private _inhibit         = "";
-private _block           = 0;
-private _pylonAdjustment = 0;
+private _rktAdjustment   = 0;
+private _mslAdjustment   = 0;
 private _targVel         = [0, 0, 0];
 private _targPos         = [0, 0, 0];
 private _worldTargetpos  = [0, 0, 0];
@@ -71,7 +80,6 @@ private _gunDamage     = (_heli getHitPointDamage "hit_msnEquip_gun_turret" > SY
 private _magDamage     = (_heli getHitPointDamage "hit_msnEquip_magAndRobbie" > SYS_WPN_DMG_THRESH && _heli animationPhase "magazine_set_1200" == 1);
 private _utilLevelMin  = (_heli getVariable "bmkhs_utilLevel_pct" < SYS_HYD_MIN_LVL);
 private _utilHydFailed = (_heli getVariable "bmkhs_utilHydPsi" < SYS_MIN_HYD_PSI);
-private _acBusOn       = _heli getVariable "bmkhs_acBusOn";
 private _dcBusOn       = _heli getVariable "bmkhs_dcBusOn";
 private _gunFailed = (_utilHydFailed || _utilLevelMin || _gunDamage || !_acBusOn || !_dcBusOn || _magDamage);
 private _mainturret = 0;
@@ -81,13 +89,11 @@ private _maingun = 0.298;
 private _sightFixed = !_acBusOn;
 if _sightFixed then {_sight = -1};
 
-// The aiming crew station's line of sight
+// This crew station's line of sight
 switch (_sight) do {
     case SIGHT_FCR:{
         _targpos = _heli modelToWorldVisual [0,1000,0];
-        if (isNull _nts) then {
-            _inhibit = "TARGET DATA?";
-        } else {
+        if (!isNull _nts) then {
             _targPos = _ntspos;
             if (isVehicleRadarOn _heli) then {
                 _targPos = aimPos _nts;
@@ -105,164 +111,171 @@ switch (_sight) do {
     };
 };
 
-private _targDistance = _heli distance _targPos;
 // Rocket pylon travel, less on the ground
 private _pylonMin = [HYDRA_PYLON_MIN_AIR, HYDRA_PYLON_MIN_GROUND] select _onGnd;
 if (_targPos isEqualTo [0,0,0] && _sight == SIGHT_TADS) then {
-    _targDistance = 1000;
     _targPos = _worldTargetpos;
 };
+private _origin = switch (_sight) do {
+    case SIGHT_TADS: {_heli modelToWorldVisualWorld (_heli selectionPosition "laserEnd")};
+    case SIGHT_HMD:  {_hmdOrigin};
+    default          {getPosASLVisual _heli};
+};
+private _losDir = _origin vectorFromTo _targPos;
+if (_losDir isEqualTo [0, 0, 0]) then {_losDir = _heli vectorModelToWorldVisual [0, 1, 0]};
+private _range = ([_heli, player] call fza_fnc_targetingRange) # 0;
 
-if (_was == WAS_WEAPON_RKT && !_sightFixed) then {
-    // Aimed along the sight line at the crew station's range source range, not the true range to what it looks at
-    private _origin = switch (_sight) do {
-        case SIGHT_TADS: {_heli modelToWorldVisualWorld (_heli selectionPosition "laserEnd")};
-        case SIGHT_HMD:  {_hmdOrigin};
-        default          {getPosASLVisual _heli};
-    };
-    private _losDir = _origin vectorFromTo _targPos;
-    if (_losDir isEqualTo [0, 0, 0]) then {_losDir = _heli vectorModelToWorldVisual [0, 1, 0]};
-    _targDistance = ([_heli, player] call fza_fnc_targetingRange) # 0;
-    _targPos      = _origin vectorAdd (_losDir vectorMultiply _targDistance);
+if (_driveRkt) then {
+    private _inhibit = _losInhibit;
+    private _block   = 0;
+    if (!_sightFixed) then {
+        // Aimed along the sight line at the crew station's range source range, not the true range to what it looks at
+        private _rktTarget = _origin vectorAdd (_losDir vectorMultiply _range);
 
-    // The rocket's own solution through its flight, leading a moving radar target (fza_hydra_fnc_aimSolve). Solved 20 times
-    // a second for its correction, which is applied to the aim point every frame. The pylons are commanded to its
-    // elevation and the steering cursor to its azimuth from the nose; the pylons still take their time to get there.
-    private _rktIndex = _firstPylonMags findIf {WEP_TYPE(_x) == "rocket"};
-    private _rktMag   = "";
-    if (_rktIndex != -1) then {_rktMag = _firstPylonMags # _rktIndex};
-    private _solution = _heli getVariable ["fza_hydra_solution", [-1, [0, 0, 0]]];
-    if (time - (_solution # 0) > 0.05) then {
-        ([_heli, _targPos, _targVel, _solution # 1, _rktMag] call fza_hydra_fnc_aimSolve) params ["", "_rktTof", "_correction"];
-        _solution = [time, _correction];
-        _heli setVariable ["fza_hydra_solution", _solution];
-        // The time of flight a volley is launched with (RKT TOF, fza_hydra_fnc_fired), to the tenth of a second
-        [_heli, "fza_ah64_rocketSolutionTof", (round (_rktTof * 10)) / 10] call fza_fnc_updateNetworkGlobal;
-    };
-    (_heli vectorWorldToModelVisual ((_heli modelToWorldVisualWorld HYDRA_LAUNCH_POS(_heli)) vectorFromTo (_targPos vectorAdd (_solution # 1)))) params ["_solX", "_solY", "_solZ"];
-    _pylonAdjustment = _solZ atan2 (sqrt (_solX * _solX + _solY * _solY));
-    [_heli, "fza_ah64_rocketSteerAz", round ((_solX atan2 _solY) * 10) / 10] call fza_fnc_updateNetworkGlobal;
+        // The rocket's own solution through its flight, leading a moving radar target (fza_hydra_fnc_aimSolve). Solved 20
+        // times a second for its correction, which is applied to the aim point every frame. The pylons are commanded to its
+        // elevation and the steering cursor to its azimuth from the nose; the pylons still take their time to get there.
+        private _rktIndex = _firstPylonMags findIf {WEP_TYPE(_x) == "rocket"};
+        private _rktMag   = "";
+        if (_rktIndex != -1) then {_rktMag = _firstPylonMags # _rktIndex};
+        private _solution = _heli getVariable ["fza_hydra_solution", [-1, [0, 0, 0]]];
+        if (time - (_solution # 0) > 0.05) then {
+            ([_heli, _rktTarget, _targVel, _solution # 1, _rktMag] call fza_hydra_fnc_aimSolve) params ["", "_rktTof", "_correction"];
+            _solution = [time, _correction];
+            _heli setVariable ["fza_hydra_solution", _solution];
+            // The time of flight a volley is launched with (RKT TOF, fza_hydra_fnc_fired), to the tenth of a second
+            [_heli, "fza_ah64_rocketSolutionTof", (round (_rktTof * 10)) / 10] call fza_fnc_updateNetworkGlobal;
+        };
+        (_heli vectorWorldToModelVisual ((_heli modelToWorldVisualWorld HYDRA_LAUNCH_POS(_heli)) vectorFromTo (_rktTarget vectorAdd (_solution # 1)))) params ["_solX", "_solY", "_solZ"];
+        _rktAdjustment = _solZ atan2 (sqrt (_solX * _solX + _solY * _solY));
+        [_heli, "fza_ah64_rocketSteerAz", round ((_solX atan2 _solY) * 10) / 10] call fza_fnc_updateNetworkGlobal;
 
-    // Inhibits, the most serious shown: the pylons failed with the utility hydraulics as on the WPN page,
-    // too little G for the rotor to stay clear, the solution beyond the pylons' travel. Beyond it is only a warning in
-    // the air; on the ground the rockets could strike it.
-    private _rktInhibit = "";
-    if !(_pylonMin < _pylonAdjustment && _pylonAdjustment < HYDRA_PYLON_MAX) then {_rktInhibit = "PYLON LIMIT"};
-    if (([_heli] call fza_fnc_avionicsLoadFactor) < HYDRA_ACCEL_LIMIT_G) then {_rktInhibit = "ACCEL LIMIT"};
-    if (_utilHydFailed || _utilLevelMin) then {_rktInhibit = "PYLON ERROR"};
-    if (_rktInhibit == "" && {_targDistance > RKT_BAL_LIMIT}) then {_rktInhibit = "BAL LIMIT"};
-    // Beyond the pylons' travel in the air only warns
-    if (_rktInhibit != "") then {
-        _inhibit = _rktInhibit;
-        if !(_rktInhibit == "PYLON LIMIT" && !_onGnd) then {_block = 1};
+        // Inhibits, the most serious shown: the pylons failed with the utility hydraulics as on the WPN page,
+        // too little G for the rotor to stay clear, the solution beyond the pylons' travel. Beyond it is only a warning in
+        // the air; on the ground the rockets could strike it.
+        private _rktInhibit = "";
+        if !(_pylonMin < _rktAdjustment && _rktAdjustment < HYDRA_PYLON_MAX) then {_rktInhibit = "PYLON LIMIT"};
+        if (([_heli] call fza_fnc_avionicsLoadFactor) < HYDRA_ACCEL_LIMIT_G) then {_rktInhibit = "ACCEL LIMIT"};
+        if (_utilHydFailed || _utilLevelMin) then {_rktInhibit = "PYLON ERROR"};
+        if (_rktInhibit == "" && {_range > RKT_BAL_LIMIT}) then {_rktInhibit = "BAL LIMIT"};
+        if (_rktInhibit != "") then {
+            _inhibit = _rktInhibit;
+            if !(_rktInhibit == "PYLON LIMIT" && !_onGnd) then {_block = 1};
+        };
     };
+    if (!_armed) then {_inhibit = "SAFE"};
+    [_heli, "fza_ah64_weaponInhibit_rkt", [_inhibit, _block]] call fza_fnc_updateNetworkGlobal;
 };
 
-if (_was == WAS_WEAPON_MSL && !_sightFixed) then {
-    private _velYZ = vectorMagnitude [velocityModelSpace _heli # 1, velocityModelSpace _heli # 2];
-    private _hellfiretable = [[33, 4],[1000, -15]];
-    private _hellfireZero = ([_hellfiretable, ((getPos _heli)#2*SCALE_METERS_FEET)] call fza_fnc_linearInterp) # 1;
-    private _velocityComp  = [[0, _hellfireZero], [VEL_ETL, 0]];
-    _pylonAdjustment = ([_velocityComp, _velYZ] call fza_fnc_linearInterp) # 1;
+if (_driveMsl) then {
+    private _inhibit = _losInhibit;
+    private _block   = 0;
+    if (!_sightFixed) then {
+        private _velYZ = vectorMagnitude [velocityModelSpace _heli # 1, velocityModelSpace _heli # 2];
+        private _hellfiretable = [[33, 4],[1000, -15]];
+        private _hellfireZero = ([_hellfiretable, ((getPos _heli)#2*SCALE_METERS_FEET)] call fza_fnc_linearInterp) # 1;
+        private _velocityComp  = [[0, _hellfireZero], [VEL_ETL, 0]];
+        _mslAdjustment = ([_velocityComp, _velYZ] call fza_fnc_linearInterp) # 1;
 
-    // Safety inhibits stop the launch; performance inhibits only warn the missile may not hit. The first safety inhibit
-    // is shown, else the first performance one.
-    private _safety      = [];
-    private _performance = [];
-    private _selectedMissile = _heli getVariable ["fza_ah64_selectedMissile", ""];
-    // An RF missile cannot be fired until it is powered and aligned (fza_hellfire_fnc_rfPowerUpdate)
-    if (_selectedMissile == "fza_agm114l_wep" && {([_heli] call fza_hellfire_fnc_rfState) != RF_STATE_READY}) then {
-        _safety pushBack "MSL NOT RDY";
-    };
-    private _handoffData = _heli getVariable ["fza_ah64_tadsRfHandoffData", []];
-    if (_selectedMissile == "fza_agm114l_wep" && _sight == SIGHT_TADS && _handoffData isEqualTo []) then {
-        _safety pushBack "TARGET DATA?";
-    };
-    // A SAL seeker not tracking the TADS designation (fza_hellfire_fnc_backscatter)
-    if (_selectedMissile != "fza_agm114l_wep" && {[_heli] call fza_hellfire_fnc_backscatter}) then {_safety pushBack "BACKSCATTER"};
-    // At the range source's range, as the rockets and gun: the sight's line to the terrain passes through buildings
-    if ((([_heli, player] call fza_fnc_targetingRange) # 0) > MSL_BAL_LIMIT) then {_safety pushBack "BAL LIMIT"};
-    // Too little G for the rotor to stay clear of the missile
-    if (([_heli] call fza_fnc_avionicsLoadFactor) < HYDRA_ACCEL_LIMIT_G) then {_safety pushBack "ACCEL LIMIT"};
-    // Beyond the articulation limits: on the ground the missile could strike it
-    if !(_pylonMin <= _pylonAdjustment && _pylonAdjustment <= HYDRA_PYLON_MAX) then {
-        ([_performance, _safety] select _onGnd) pushBack "PYLON LIMIT";
-    };
-    // The launchers over 10 deg off the launch angle, or unknown with the pylons failed
-    private _mslPylon = _firstPylonMags findIf {WEP_TYPE(_x) == "hellfire"};
-    if (_utilHydFailed || _utilLevelMin
-        || {_mslPylon != -1 && {abs ((_heli animationPhase ("pylon" + str (_mslPylon + 1))) - _pylonAdjustment) > 10}}) then {
-        _performance pushBack "PYLON ANGLE";
-    };
-    // The aircraft turning or rolling too hard for the missile to be launched accurately
-    (angularVelocityModelSpace _heli) params ["_pitchRate", "_rollRate", "_yawRate"];
-    if ((deg abs _pitchRate) max (deg abs _rollRate) max (deg abs _yawRate) > MSL_RATE_LIMIT) then {_performance pushBack "RATE LIMIT"};
-    // Roll and yaw: an RF missile 20 deg each, the yaw to the target to be handed over. A SAL missile locked on before
-    // launch 20 deg of roll; locked on after, 10 deg of roll and the target (no target at all too) 7.5 deg off the nose.
-    private _isRf    = _selectedMissile == "fza_agm114l_wep";
-    private _salLobl = !_isRf && {!isNil {[_heli] call fza_hellfire_fnc_salFindLaserDesignation}};
-    if (abs ((_heli call fza_fnc_getPitchBank) # 1) > ([[10, 20] select _salLobl, 20] select _isRf)) then {_performance pushBack "ROLL LIMIT"};
-    private _offNose = {
-        (_heli worldToModelVisual (ASLToAGL _this)) params ["_tx", "_ty"];
-        abs (_tx atan2 _ty)
-    };
-    if (_isRf) then {
-        private _handoffPos = (_heli getVariable ["fza_ah64_fcrNts", [objNull, [0, 0, 0]]]) param [1, [0, 0, 0]];
-        if (_sight == SIGHT_TADS) then {
-            private _loblTarget = _heli getVariable ["fza_ah64_tadsRfHandoffLoblTarget", objNull];
-            _handoffPos = [_handoffData param [0, [0, 0, 0]], getPosASL _loblTarget] select !isNull _loblTarget;
+        // Safety inhibits stop the launch; performance inhibits only warn the missile may not hit. The first safety
+        // inhibit is shown, else the first performance one.
+        private _safety      = [];
+        private _performance = [];
+        private _selectedMissile = _heli getVariable ["fza_ah64_selectedMissile", ""];
+        // An RF missile cannot be fired until it is powered and aligned (fza_hellfire_fnc_rfPowerUpdate)
+        if (_selectedMissile == "fza_agm114l_wep" && {([_heli] call fza_hellfire_fnc_rfState) != RF_STATE_READY}) then {
+            _safety pushBack "MSL NOT RDY";
         };
-        if (_handoffPos isNotEqualTo [0, 0, 0] && {(_handoffPos call _offNose) > 20}) then {_performance pushBack "YAW LIMIT"};
-    } else {
-        if (!_salLobl && {_targPos isEqualTo [0, 0, 0] || {(_targPos call _offNose) > 7.5}}) then {_performance pushBack "YAW LIMIT"};
-    };
+        private _handoffData = _heli getVariable ["fza_ah64_tadsRfHandoffData", []];
+        if (_selectedMissile == "fza_agm114l_wep" && _sight == SIGHT_TADS && _handoffData isEqualTo []) then {
+            _safety pushBack "TARGET DATA?";
+        };
+        // A SAL seeker not tracking the TADS designation (fza_hellfire_fnc_backscatter)
+        if (_selectedMissile != "fza_agm114l_wep" && {[_heli] call fza_hellfire_fnc_backscatter}) then {_safety pushBack "BACKSCATTER"};
+        // At the range source's range, as the rockets and gun: the sight's line to the terrain passes through buildings
+        if (_range > MSL_BAL_LIMIT) then {_safety pushBack "BAL LIMIT"};
+        // Too little G for the rotor to stay clear of the missile
+        if (([_heli] call fza_fnc_avionicsLoadFactor) < HYDRA_ACCEL_LIMIT_G) then {_safety pushBack "ACCEL LIMIT"};
+        // Beyond the articulation limits: on the ground the missile could strike it
+        if !(_pylonMin <= _mslAdjustment && _mslAdjustment <= HYDRA_PYLON_MAX) then {
+            ([_performance, _safety] select _onGnd) pushBack "PYLON LIMIT";
+        };
+        // The launchers over 10 deg off the launch angle, or unknown with the pylons failed
+        private _mslPylon = _firstPylonMags findIf {WEP_TYPE(_x) == "hellfire"};
+        if (_utilHydFailed || _utilLevelMin
+            || {_mslPylon != -1 && {abs ((_heli animationPhase ("pylon" + str (_mslPylon + 1))) - _mslAdjustment) > 10}}) then {
+            _performance pushBack "PYLON ANGLE";
+        };
+        // The aircraft turning or rolling too hard for the missile to be launched accurately
+        (angularVelocityModelSpace _heli) params ["_pitchRate", "_rollRate", "_yawRate"];
+        if ((deg abs _pitchRate) max (deg abs _rollRate) max (deg abs _yawRate) > MSL_RATE_LIMIT) then {_performance pushBack "RATE LIMIT"};
+        // Roll and yaw: an RF missile 20 deg each, the yaw to the target to be handed over. A SAL missile locked on before
+        // launch 20 deg of roll; locked on after, 10 deg of roll and the target (no target at all too) 7.5 deg off the nose.
+        private _isRf    = _selectedMissile == "fza_agm114l_wep";
+        private _salLobl = !_isRf && {!isNil {[_heli] call fza_hellfire_fnc_salFindLaserDesignation}};
+        if (abs ((_heli call fza_fnc_getPitchBank) # 1) > ([[10, 20] select _salLobl, 20] select _isRf)) then {_performance pushBack "ROLL LIMIT"};
+        private _offNose = {
+            (_heli worldToModelVisual (ASLToAGL _this)) params ["_tx", "_ty"];
+            abs (_tx atan2 _ty)
+        };
+        if (_isRf) then {
+            private _handoffPos = (_heli getVariable ["fza_ah64_fcrNts", [objNull, [0, 0, 0]]]) param [1, [0, 0, 0]];
+            if (_sight == SIGHT_TADS) then {
+                private _loblTarget = _heli getVariable ["fza_ah64_tadsRfHandoffLoblTarget", objNull];
+                _handoffPos = [_handoffData param [0, [0, 0, 0]], getPosASL _loblTarget] select !isNull _loblTarget;
+            };
+            if (_handoffPos isNotEqualTo [0, 0, 0] && {(_handoffPos call _offNose) > 20}) then {_performance pushBack "YAW LIMIT"};
+        } else {
+            if (!_salLobl && {_targPos isEqualTo [0, 0, 0] || {(_targPos call _offNose) > 7.5}}) then {_performance pushBack "YAW LIMIT"};
+        };
 
-    if (_safety isNotEqualTo []) then {
-        _inhibit = _safety # 0;
-        _block   = 1;
-    } else {
-        if (_performance isNotEqualTo []) then {_inhibit = _performance # 0};
+        if (_safety isNotEqualTo []) then {
+            _inhibit = _safety # 0;
+            _block   = 1;
+        } else {
+            if (_performance isNotEqualTo []) then {_inhibit = _performance # 0};
+        };
     };
+    if (!_armed) then {_inhibit = "SAFE"};
+    [_heli, "fza_ah64_weaponInhibit_msl", [_inhibit, _block]] call fza_fnc_updateNetworkGlobal;
 };
 
 for "_i" from 0 to 3 do {
     if ((_utilHydFailed || _utilLevelMin)) exitWith {};
     private _pylon = "pylon" + str(_i + 1);
     private _pylonD = [4, 0] select _onGnd;
-    if (WEP_TYPE(_firstPylonMags#_i) == "rocket") then {
-        if (_was == WAS_WEAPON_RKT) exitWith {
-            [_heli, _pylon, (_pylonAdjustment max _pylonMin) min HYDRA_PYLON_MAX] call fza_anim_fnc_updateAnimations;
-            [_heli, "fza_ah64_rocketPylonElev", _pylonAdjustment] call fza_fnc_updateNetworkGlobal;
-
+    private _type = WEP_TYPE(_firstPylonMags#_i);
+    if (_type == "rocket") then {
+        if (_driveRkt) exitWith {
+            [_heli, _pylon, (_rktAdjustment max _pylonMin) min HYDRA_PYLON_MAX] call fza_anim_fnc_updateAnimations;
+            [_heli, "fza_ah64_rocketPylonElev", _rktAdjustment] call fza_fnc_updateNetworkGlobal;
         };
-        [_heli, _pylon, _pylonD] call fza_anim_fnc_updateAnimations;
-
+        if (_stowRkt) then {[_heli, _pylon, _pylonD] call fza_anim_fnc_updateAnimations};
     };
-    if (WEP_TYPE(_firstPylonMags#_i) == "hellfire") then {
-        if (_was == WAS_WEAPON_MSL) exitWith {
-            [_heli, _pylon, _pylonAdjustment] call fza_anim_fnc_updateAnimations;
+    if (_type == "hellfire") then {
+        if (_driveMsl) exitWith {
+            [_heli, _pylon, _mslAdjustment] call fza_anim_fnc_updateAnimations;
         };
-        [_heli, _pylon, _pylonD] call fza_anim_fnc_updateAnimations;
+        if (_stowMsl) then {[_heli, _pylon, _pylonD] call fza_anim_fnc_updateAnimations};
+    };
+    if (_type == "auxTank" && {_seat == _stower}) then {
+        [_heli, _pylon, +4] call fza_anim_fnc_updateAnimations;
     };
 };
 
-if (_was == WAS_WEAPON_GUN) then {
+if !(_driveGun || _stowGun) exitWith {};
+
+private _inhibit = _losInhibit;
+private _block   = 0;
+if (_driveGun) then {
     if (_gunFailed) exitWith {
         _block = 2;
     };
     // The gun's own solution: the sight LOS at the range source range, through the round's flight, leading a moving radar
     // target (fza_cannon_fnc_aimSolve)
-    private _origin = switch (_sight) do {
-        case SIGHT_TADS: {_heli modelToWorldVisualWorld (_heli selectionPosition "laserEnd")};
-        case SIGHT_HMD:  {_hmdOrigin};
-        default          {getPosASLVisual _heli};
-    };
-    private _losDir = _origin vectorFromTo _targPos;
-    if (_losDir isEqualTo [0, 0, 0]) then {_losDir = _heli vectorModelToWorldVisual [0, 1, 0]};
-    private _gunRange = ([_heli, player] call fza_fnc_targetingRange) # 0;
-    private _aimPoint = _origin vectorAdd (_losDir vectorMultiply _gunRange);
+    private _aimPoint = _origin vectorAdd (_losDir vectorMultiply _range);
     // Beyond the ballistic range of the round; not solved there, the gun holds its last solution
-    private _outOfRange = _gunRange > 4200;
+    private _outOfRange = _range > 4200;
     if (_outOfRange) then {_inhibit = "BAL LIMIT"};
     // Solved 20 times a second for its correction (superelevation and lead), which is applied to the aim point every
     // frame, so the gun follows the sight smoothly between solutions
@@ -318,29 +331,17 @@ _maingun    = rad _gunEl;
 [_heli, "mainTurret", _mainturret] call fza_anim_fnc_updateAnimations;
 [_heli, "mainGun", _maingun] call fza_anim_fnc_updateAnimations;
 
-for "_i" from 0 to 3 do {
-    if (WEP_TYPE(_firstPylonMags#_i) == "auxTank") then {
-        _pylon = "pylon" + str(_i + 1);
-        [_heli, _pylon, +4] call fza_anim_fnc_updateAnimations;
-    };
-};
-
-// The gun's aim for the other crew station, whose fired rounds leave along it too (fza_cannon_fnc_fired), 10 times a second
+// The gun's aim for the machine that fires it, whose rounds leave along it (fza_cannon_fnc_fired), 10 times a second
 if (isMultiplayer && {time - (_heli getVariable ["fza_ah64_gunAimPropagated", -1]) > 0.1}) then {
     _heli setVariable ["fza_ah64_gunAimPropagated", time];
     _heli setVariable ["fza_cannon_gunAim", _heli getVariable "fza_cannon_gunAim", true];
 };
 
+if (!_driveGun) exitWith {};
 // The gun's trigger pressed straight after a rocket or missile launch
-if (_was == WAS_WEAPON_GUN && {[_heli] call fza_fnc_weaponAltLaunch}) then {
+if ([_heli] call fza_fnc_weaponAltLaunch) then {
     _inhibit = "ALT LAUNCH";
     _block   = 2;
 };
-
-// Not armed at the armament panel, nothing fires (fza_fnc_weaponUpdateSelected)
-if (_was != WAS_WEAPON_NONE && {!(_heli getVariable ["fza_ah64_armSafeArmed", false])}) then {_inhibit = "SAFE"};
-
-[_heli, "fza_ah64_weaponInhibited", _inhibit] call fza_fnc_updateNetworkGlobal;
-// The crew station whose sight and weapon it is, which with any crew station holding the weapon sees it
-[_heli, "fza_ah64_weaponInhibitedSeat", _aiming] call fza_fnc_updateNetworkGlobal;
-[_heli, "fza_ah64_weaponBlock", _block] call fza_fnc_updateNetworkGlobal;
+if (!_armed) then {_inhibit = "SAFE"};
+[_heli, "fza_ah64_weaponInhibit_gun", [_inhibit, _block]] call fza_fnc_updateNetworkGlobal;

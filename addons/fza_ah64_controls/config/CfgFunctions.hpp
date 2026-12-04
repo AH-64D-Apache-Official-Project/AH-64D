@@ -105,8 +105,21 @@ class CfgFunctions
             class weaponTurretAim {R;};
             class weaponUpdateSelected {R;};
             class wasSeat {R;};
+            class wasState {R;};
+            class wasHeld {R;};
+            class wasHolder {R;};
+            class weaponInhibit {R;};
             class weaponAim {R;};
             class wasUpdate {R;};
+            class weaponLog {R;};
+            class weaponTrigger {R;};
+            class weaponTriggerUpdate {R;};
+            class weaponFireSend {R;};
+            class weaponFireForward {R;};
+            class weaponFireLease {R;};
+            class weaponFireExecute {R;};
+            class weaponFireCount {R;};
+            class weaponShotParents {R;};
         };
         class functions
         {

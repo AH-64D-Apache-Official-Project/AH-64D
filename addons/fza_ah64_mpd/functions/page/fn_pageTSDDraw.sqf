@@ -175,7 +175,7 @@ if (_showObstacles && _rangesetting < 25000) then {
 //FCR Points: the top targets, and in the attack phase with TOTAL TGTS/OBSTACLES the low priority ones as well
 _heli getVariable "fza_ah64_fcrLastScan" params ["_dir", "_scanPos"];
 private _displayTargets = (_heli getVariable "fza_ah64_fcrDisplayTargets") select [0, [FCR_PAGE_NAV_PHASE_DISPLAY_TARGETS, FCR_TARGET_FILE] select (_phase == 1 && _showObstacles)];
-private _systemWas      = _heli getVariable "fza_ah64_was";
+private _systemWas      = [_heli] call fza_fnc_wasHeld;
 
 private _nts  = (_heli getVariable "fza_ah64_fcrNts") # 0;
 private _ntsIndex  = _displayTargets findIf {_x # 3 == _nts};

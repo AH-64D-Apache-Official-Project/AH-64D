@@ -311,5 +311,39 @@
             <Original>Enable HeliSim-driven swashplate, blade pitch, and tail rotor animations (collective translation, cyclic tilt, pedal blade pitch)</Original>
             <English>Enable HeliSim-driven swashplate, blade pitch, and tail rotor animations (collective translation, cyclic tilt, pedal blade pitch)</English>
         </Key>
+        <Key ID="STR_FZA_AH64_SETTINGS_WAS_DEBUG">
+            <Original>Weapon Fire Debug Log</Original>
+            <English>Weapon Fire Debug Log</English>
+            <Czech>Ladicí záznam palby zbraní</Czech>
+            <French>Journal de débogage des tirs</French>
+            <Spanish>Registro de depuración de disparos</Spanish>
+            <Italian>Registro di debug del fuoco</Italian>
+            <Polish>Dziennik debugowania ognia</Polish>
+            <Portuguese>Registro de depuração de disparos</Portuguese>
+            <Russian>Журнал отладки стрельбы</Russian>
+            <German>Debug-Protokoll für Waffenfeuer</German>
+            <Korean>무기 발사 디버그 로그</Korean>
+            <Japanese>武器射撃のデバッグログ</Japanese>
+            <Chinesesimp>武器射击调试日志</Chinesesimp>
+            <Turkish>Silah Atışı Hata Ayıklama Günlüğü</Turkish>
+            <Dutch>Debuglogboek wapenvuur</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_SETTINGS_WAS_DEBUG_INFO">
+            <Original>Writes weapon action and fire lines to the RPT: 0 off, 1 rejections and failures, 2 weapon takes and fire requests, 3 every shot</Original>
+            <English>Writes weapon action and fire lines to the RPT: 0 off, 1 rejections and failures, 2 weapon takes and fire requests, 3 every shot</English>
+            <Czech>Zapisuje akce a palbu zbraní do RPT: 0 vypnuto, 1 odmítnutí a chyby, 2 převzetí zbraní a požadavky na palbu, 3 každý výstřel</Czech>
+            <French>Écrit les actions et tirs des armes dans le RPT : 0 désactivé, 1 refus et échecs, 2 prises d'armes et demandes de tir, 3 chaque tir</French>
+            <Spanish>Escribe las acciones y disparos de armas en el RPT: 0 desactivado, 1 rechazos y fallos, 2 tomas de arma y solicitudes de disparo, 3 cada disparo</Spanish>
+            <Italian>Scrive le azioni e il fuoco delle armi nell'RPT: 0 disattivato, 1 rifiuti ed errori, 2 prese d'arma e richieste di fuoco, 3 ogni colpo</Italian>
+            <Polish>Zapisuje akcje i ogień broni w RPT: 0 wyłączone, 1 odrzucenia i błędy, 2 przejęcia broni i żądania ognia, 3 każdy strzał</Polish>
+            <Portuguese>Grava ações e disparos de armas no RPT: 0 desligado, 1 recusas e falhas, 2 tomadas de arma e pedidos de disparo, 3 cada disparo</Portuguese>
+            <Russian>Записывает действия и стрельбу оружия в RPT: 0 выкл., 1 отказы и ошибки, 2 выбор оружия и запросы огня, 3 каждый выстрел</Russian>
+            <German>Schreibt Waffenwahl und Feuer in das RPT: 0 aus, 1 Ablehnungen und Fehler, 2 Waffenübernahmen und Feueranforderungen, 3 jeder Schuss</German>
+            <Korean>무기 선택과 발사 기록을 RPT에 남깁니다: 0 끔, 1 거부 및 실패, 2 무기 선택 및 발사 요청, 3 모든 발사</Korean>
+            <Japanese>武器の選択と射撃をRPTに記録します：0 オフ、1 拒否と失敗、2 武器の選択と射撃要求、3 すべての射撃</Japanese>
+            <Chinesesimp>将武器选择和射击写入RPT：0 关闭，1 拒绝和失败，2 武器选择和射击请求，3 每次射击</Chinesesimp>
+            <Turkish>Silah seçimini ve atışları RPT'ye yazar: 0 kapalı, 1 retler ve hatalar, 2 silah seçimleri ve atış istekleri, 3 her atış</Turkish>
+            <Dutch>Schrijft wapenkeuze en vuur naar het RPT: 0 uit, 1 weigeringen en fouten, 2 wapenkeuzes en vuurverzoeken, 3 elk schot</Dutch>
+        </Key>
     </Package>
 </Project>

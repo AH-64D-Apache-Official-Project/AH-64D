@@ -21,8 +21,11 @@ Author:
 ---------------------------------------------------------------------------- */
 params["_heli", "_weapon", "_muzzle", "_mode", "_ammotype", "_magazine", "_missobj"];
 
-_gunner = getShotParents _missobj#1;//unable to retrieve correct gunner from EH
-if (player != _gunner) exitWith {};
+// Every weapon is fired on the machine the turret is local to (fza_fnc_weaponFireExecute)
+if !(_heli turretLocal [0]) exitWith {};
+if (_weapon == "fza_ma_safe") exitWith {};
+
+[_heli, _weapon, _missobj] call fza_fnc_weaponFireCount;
 
 _this call fza_cannon_fnc_fired;
 _this call fza_hydra_fnc_fired;

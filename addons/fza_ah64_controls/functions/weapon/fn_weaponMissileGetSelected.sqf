@@ -29,7 +29,7 @@ params ["_inventory", "_ammo", ["_heli", objNull]];
 
 private _manual = -1;
 if (!isNull _heli) then {
-    private _seat = _heli getVariable ["fza_ah64_wasDriver", ""];
+    private _seat = [_heli, WAS_WEAPON_MSL] call fza_fnc_wasHolder;
     if (_seat == "") then {_seat = [_heli] call fza_fnc_getSeat};
     if (!isNil "_seat" && {(_heli getVariable ["fza_ah64_mslMode_" + _seat, MSL_MODE_NORM]) == MSL_MODE_MAN}) then {
         _manual = _heli getVariable ["fza_ah64_mslSlot", -1];
