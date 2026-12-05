@@ -15,6 +15,17 @@ class CfgFunctions
             class seedHelisimData {};
             class seedCurrentConfig {};
             class applyConfig {};
+            class applyRun {};
+            class fuelSync {};
+            class fuelTanks {};
+            class jsText {};
+            class loadoutState {};
+            class missionSave {};
+            class pageEvent {};
+            class pylonWeapons {};
+            class savesChanged {};
+            class sources {};
+            class supply {};
         };
         class dtc
         {
