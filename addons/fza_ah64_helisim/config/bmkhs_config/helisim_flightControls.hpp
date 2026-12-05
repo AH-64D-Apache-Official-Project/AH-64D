@@ -46,13 +46,14 @@
     pidRateCommandPitch[] = {0.0300, 0.1500, 0.00030, 1.0};
     pidRateCommandRoll[]  = {0.0150, 0.0750, 0.00015, 1.0};
     pidRateCommandYaw[]   = {0.0800, 0.2000, 0.00080, 1.0};
-    //Auto-pedal
-    pidAutoPedalHdg[]   = {0.0400, 0.0080, 0.0400, 0.15};
-    pidAutoPedalNtt[]   = {0.1200, 0.0320, 0.0400, 0.15};
-    pidAutoPedalAero[]  = {2.4000, 2.0000, 1.6000, 0.1};
-    pidAutoPedalTaxi[]  = {0.0400, 0.0080, 0.0080, 0.15};
+    //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover alone takes 0.33 left). Aero: the
+    //pilot's own pace, and a limit that keeps a full-power acceleration off the pedal stop
+    pidAutoPedalHdg[]   = {0.0400, 0.0080, 0.0400, 1.00};
+    pidAutoPedalNtt[]   = {0.1200, 0.0320, 0.0400, 1.00};
+    pidAutoPedalAero[]  = {2.4000, 8.0000, 0.0300, 0.50};
+    pidAutoPedalTaxi[]  = {0.0400, 0.0080, 0.0080, 1.00};
     //Heading hold on the wheels under 10 kt: pedal per deg of heading error
-    pidAutoPedalTaxiHdg[] = {0.2000, 0.1200, 0.0400, 0.50};
+    pidAutoPedalTaxiHdg[] = {0.2000, 0.1200, 0.0400, 1.00};
     //Keyboard auto taxi: cyclic per m/s of taxi speed error
     pidAutoTaxi[]       = {0.1000, 0.0200, 0.0000, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic
