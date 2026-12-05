@@ -5,7 +5,7 @@ class CfgPatches {
         author = "$STR_FZA_AH64_DEVELOPMENT_TEAM";
         weapons[] = {};
         requiredVersion = 2.10;
-        requiredAddons[] = {"A3_Air_F_Beta","A3_Sounds_F","A3_Data_F", "cba_main", "cba_xeh"};
+        requiredAddons[] = {"A3_Air_F_Beta","A3_Sounds_F","A3_Data_F", "A3_Data_F_ParticleEffects", "cba_main", "cba_xeh"};
         #include "version.hpp"
     };
 };

@@ -91,6 +91,8 @@
 // Hellfire TOF (fza_hellfire_fnc_tofEstimate): approximate climb above the launch for the LO and HI trajectories, m
 #define HELLFIRE_CLIMB_LO 100
 #define HELLFIRE_CLIMB_HI 300
+// Scripted warhead wounds each machine applies in a frame
+#define DAMAGE_WOUNDS_PER_FRAME 18
 // Rockets (fza_hydra_fnc_aimSolve): where they leave the pods, in model space, which the pylon solution is measured from:
 // the tubes' centre is 0.33 m below the pylon pivot axis (osa_pylon) and 0.02 m ahead of it
 #define HYDRA_LAUNCH_POS(heli) (((heli) selectionPosition ["osa_pylon", "Memory"]) vectorAdd [0, 0.02, -0.33])
@@ -109,6 +111,47 @@
 #define HYDRA_PYLON_MAX        4
 // ACCEL LIMIT: below this vertical load factor the rotor may obstruct the rockets
 #define HYDRA_ACCEL_LIMIT_G 0.5
+// Rocket payloads: how old a solution a fuze can be set from, and how far ahead of the solution the rocket flies (s)
+#define HYDRA_FUZE_AGE  0.5
+#define HYDRA_FUZE_LEAD 0.03
+// How far back and forward along its path a rocket is moved to burst at its distance (m)
+#define HYDRA_FUZE_BACK    150
+#define HYDRA_FUZE_FORWARD 40
+// Bursts sent together (s, m), people worked out a frame, bursts traced to each, hits at most
+#define HYDRA_FRAG_BATCH_TIME 0.25
+#define HYDRA_FRAG_BATCH_DIST 250
+#define HYDRA_FRAG_PER_FRAME  24
+#define HYDRA_FRAG_EMITTERS   3
+#define HYDRA_FRAG_MAX_HITS   10
+// The share of fragments cover lets through, by the first of these in its penetration material; nothing else lets any
+#define HYDRA_FRAG_COVER [["foliage", 0.8], ["cloth", 0.8], ["void", 1], ["\metal.", 0.5], ["glass.", 0.25], ["glass_plate", 0.25], \
+    ["plastic", 0.25], ["wood_plate", 0.25], ["metal_plate_thin", 0.25], ["hay", 0.25], ["leather", 0.25]]
+// How far a fragment falls over a distance (m), from its release speed (m/s) and drag (its -airFriction): slowed as the
+// engine slows a bullet, its fall slowed by the same drag
+#define HYDRA_FRAG_DROP(dist,speed,drag) (4.9033 / ((((drag) max 1e-4) * (speed)) ^ 2) * ((exp (2 * ((drag) max 1e-4) * (dist)) - 1) / 2 - ((drag) max 1e-4) * (dist)))
+// The share of their reach before fragments thin out with it, and the outline they can hit (m2)
+#define HYDRA_FRAG_FULL       0.7
+#define HYDRA_AREA_STANDING   0.7
+#define HYDRA_AREA_CROUCHED   0.45
+#define HYDRA_AREA_PRONE      0.25
+// The same for a tyre and a window, half hidden by the vehicle, and the armor config value from which its glass holds
+#define HYDRA_AREA_TYRE        0.15
+#define HYDRA_AREA_GLASS       0.25
+#define HYDRA_VEHICLE_ARMOURED 100
+// ACE medical's armour for a bare head or body
+#define HYDRA_ARMOUR_SKIN     2
+// Duds: their share of the submunitions, scatter (m), the wait after the last one goes off (s)
+#define HYDRA_DUD_CHANCE      0.1
+#define HYDRA_DUD_MINE        "BombCluster_01_UXO1_F"
+#define HYDRA_DUD_SCATTER     5
+#define HYDRA_DUD_DELAY       5
+// Testing only (fza_hydra_fragDebug): how long a burst is shown (s), paths worked out a frame, how often a real
+// fragment's position is recorded (s) and for how long (s), how far round the burst they are looked for (m)
+#define HYDRA_DEBUG_LIFE       60
+#define HYDRA_DEBUG_RAYS       300
+#define HYDRA_DEBUG_DART_STEP  0.05
+#define HYDRA_DEBUG_DART_TIME  10
+#define HYDRA_DEBUG_DART_RANGE 200
 
 // A coordinate point as the acquisition source is its name, W01, C51 or T01; ?01 when no point is stored
 #define ACQ_POINT_NONE "?01"
