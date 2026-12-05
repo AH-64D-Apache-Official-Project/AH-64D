@@ -17,7 +17,7 @@
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
             pitch[]     = {0.010, 0.0000, 0.000035, 0.00};
             roll[]      = {0.010, 0.0000, 0.000035, 0.00};
-            yaw[]       = {0.0052, 0.00087, 0.00044, 0.002523};
+            yaw[]       = {0.0208, 0.00348, 0.00176, 0.002523};
         };
         class AttitudeHold {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
@@ -35,24 +35,24 @@
         class HeadingHold {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
             subModes[]  = {"hdg", "yaw", "trn"};
-            hdg[]       = {0.0750, 0.0200, 0.0050, 0.1};
+            hdg[]       = {0.3000, 0.0800, 0.0200, 0.1};
             //Turn coordination. Error is lateral g and the output is clamped to the hold's
             //authority (0.1), so size these against that rather than the +-1 gauge.
-            trn[]       = {0.2500, 0.0600, 0.3000, 0.1};
+            trn[]       = {1.0000, 0.2400, 1.2000, 0.1};
         };
     };
 
     //Keyboard rate command, sized to this aircraft's control authority: control per deg/s of rate error
     pidRateCommandPitch[] = {0.0300, 0.1500, 0.00030, 1.0};
     pidRateCommandRoll[]  = {0.0150, 0.0750, 0.00015, 1.0};
-    pidRateCommandYaw[]   = {0.0200, 0.0500, 0.00020, 1.0};
+    pidRateCommandYaw[]   = {0.0800, 0.2000, 0.00080, 1.0};
     //Auto-pedal
-    pidAutoPedalHdg[]   = {0.0100, 0.0020, 0.0100, 0.15};
-    pidAutoPedalNtt[]   = {0.0300, 0.0080, 0.0100, 0.15};
-    pidAutoPedalAero[]  = {0.6000, 0.5000, 0.4000, 0.1};
-    pidAutoPedalTaxi[]  = {0.0100, 0.0020, 0.0020, 0.15};
+    pidAutoPedalHdg[]   = {0.0400, 0.0080, 0.0400, 0.15};
+    pidAutoPedalNtt[]   = {0.1200, 0.0320, 0.0400, 0.15};
+    pidAutoPedalAero[]  = {2.4000, 2.0000, 1.6000, 0.1};
+    pidAutoPedalTaxi[]  = {0.0400, 0.0080, 0.0080, 0.15};
     //Heading hold on the wheels under 10 kt: pedal per deg of heading error
-    pidAutoPedalTaxiHdg[] = {0.0500, 0.0300, 0.0100, 0.50};
+    pidAutoPedalTaxiHdg[] = {0.2000, 0.1200, 0.0400, 0.50};
     //Keyboard auto taxi: cyclic per m/s of taxi speed error
     pidAutoTaxi[]       = {0.1000, 0.0200, 0.0000, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic

@@ -26,12 +26,22 @@
 //  bladeChord   - m
 //  bladeMass    - kg, one blade
 //
-//  CYCLIC - lonCyclic / latCyclic min / mid / max, blade pitch in deg, interpolated from the
-//  centred stick. A rotor with no cyclic declares zeroes.
+//  DISC TILT - min / mid / max in deg, interpolated from the centred stick. A rotor whose
+//  disc does not tilt declares zeroes.
 //
-//  hingeOffsetRatio - flap hinge offset over blade radius, e / R. The blades flap about it.
+//  coneAngle    - deg at full collective. Coning lifts the tips, so the thrust position
+//                 moves inboard and the disc carries a vertical arm.
+//  rollLiftCoef / pitchLiftCoef - the cyclic lift coefficient, independent of the
+//                 collective's. This is what makes the fore/aft and left/right blades carry
+//                 different lift, so the pitch and roll moments come out of real forces at
+//                 real positions rather than being applied as a torque. Core scales both
+//                 with collective: see cyclicFade below.
 //  gndEffValue  - thrust multiplier on the deck, fading to 1.0 by one rotor diameter up.
 //                 A rotor that does not sit in ground effect declares 1.0.
+//  reacTqScalar - scales the tangential blade drag that produces the yaw reaction. The same
+//                 drag drives the transmission, which this does not touch.
+//  sideForceCorrection[] - optional, {in-plane airspeed m/s, fraction of thrust}: a side force to the
+//                 retreating side (left for ccw), no torque - the side force four positions cannot make.
 //
 //  liftCoefTable / dragCoefTable - rows are the control axis that loads this rotor
 //  (collective for a main, pedal for a tail), columns are the airspeeds in the header row,
@@ -39,6 +49,11 @@
 //  how they vary with speed - that is what the transmission feels.
 
     numSimpleRotors = 2;
+    //Cyclic lift coefficients against collective - {scale at the floor, collective at or below
+    //which the floor applies, collective at or above which they are full}. The floor is the
+    //authority left in an autorotation. 0.20 is taxi power (30% torque), 0.30 is 48% torque.
+    //Required with wheels.
+    cyclicFade[] = {0.5, 0.20, 0.30};
     //Gross mass the main rotor tables were fitted at - 18,000 lb. Core adjusts lift for weight from it.
     fitGrossMass = 8165; //kg
     //Rotor limits, Nr - {normal low, normal high, high rotor, maximum}; below and above normal is transient.
@@ -59,42 +74,54 @@
             bladeChord       = 0.533;     //m
             bladeMass        = 72.108;    //kg
 
-            lonCyclicMin     = -10.0;     //deg
-            lonCyclicMid     =   0.0;
-            lonCyclicMax     =  20.0;
-            latCyclicMin     = -10.5;
-            latCyclicMid     =   0.0;
-            latCyclicMax     =   7.0;
+            pitchFlapMin     = -10.0;     //deg
+            pitchFlapMid     =   0.0;
+            pitchFlapMax     =  20.0;
+            rollFlapMin      = -10.5;
+            rollFlapMid      =   0.0;
+            rollFlapMax      =   7.0;
 
-            hingeOffsetRatio = 0.038;     //11 in of 288 in
+            coneAngle        = 12.0;  //deg at full collective
+            rollLiftCoef     = 0.137; //0.19 > 0.15 > 0.167
+            pitchLiftCoef    = 0.136; //0.36 > 0.54 > 0.72 > 0.40
             gndEffValue      = 1.225;
+            reacTqScalar     = 1.00;
             autoTorque       = 80.0;
+            //Rig fit: hover 3 deg left side low; ball centered, sideslip 6 / 2 / 2.5 / 4 / 5 at 40 / 70 / 90 / 120 / 140 kt
+            sideForceCorrection[] = {
+                { 0.00,  0.0287},
+                {20.58,  0.0616},
+                {36.01,  0.0551},
+                {46.30,  0.0621},
+                {61.73,  0.0852},
+                {72.02,  0.1131}
+            };
 
             //Fitted by rotortables.py (AIRCRAFT_GUIDE, "Fitting the main rotor tables") at the game's CoM
             //at 18,000 lb: sea level, 15 C, OGE - 18,000 lb 94% at 0.64, 19,200 lb 100%, 20,260 lb 112%,
             //21,000 lb 125% (the peak, 0.766); the AH-64D power curve at 18,000 lb, max range 120 kt,
-            //extended past 140 kt along its slope. Trims 9.7 deg nose low at 130 kt, 6.1 at 90. Full-down
+            //extended past 140 kt along its slope. Trims 7.5 deg nose low at 130 kt, 5.1 at 90. Full-down
             //collective falls from the 18% idle torque to 0.5% by 60 kt, so power-on autos overrun the engines.
             //------------Coll----0-------10------20------30------40------50------60------70------80------90------100-----110-----120-----130-----140-----150-----160-----180 kt
             liftCoefTable[] = {
                         {"A/S", 0.00, 5.14, 10.29, 15.43, 20.58, 25.72, 30.87, 36.01, 41.16, 46.30, 51.44, 56.59, 61.73, 66.88, 72.02, 77.17, 82.31, 92.60}
-                        ,{0.000, 0.0373, 0.0387, 0.0410, 0.0451, 0.0515, 0.0597, 0.0671, 0.0762, 0.0850, 0.0897, 0.0998, 0.1017, 0.0924, 0.0941, 0.0928, 0.0959, 0.1012, 0.1118}
-                        ,{0.766, 0.3523, 0.3652, 0.3872, 0.4259, 0.4854, 0.5632, 0.6333, 0.7193, 0.8014, 0.8458, 0.9410, 0.9595, 0.8718, 0.8875, 0.8753, 0.9048, 0.9547, 1.0547}
-                        ,{0.844, 0.3372, 0.3495, 0.3706, 0.4076, 0.4645, 0.5389, 0.6060, 0.6883, 0.7670, 0.8095, 0.9006, 0.9182, 0.8343, 0.8493, 0.8376, 0.8659, 0.9137, 1.0093}
-                        ,{0.922, 0.3111, 0.3225, 0.3419, 0.3760, 0.4286, 0.4973, 0.5592, 0.6351, 0.7077, 0.7469, 0.8309, 0.8472, 0.7698, 0.7837, 0.7729, 0.7989, 0.8430, 0.9313}
-                        ,{1.000, 0.2699, 0.2798, 0.2966, 0.3262, 0.3718, 0.4314, 0.4851, 0.5510, 0.6139, 0.6479, 0.7208, 0.7350, 0.6678, 0.6798, 0.6704, 0.6931, 0.7313, 0.8079}
+                        ,{0.000, 0.0373, 0.0387, 0.0409, 0.0449, 0.0513, 0.0595, 0.0663, 0.0749, 0.0828, 0.0827, 0.0880, 0.0857, 0.0721, 0.0725, 0.0703, 0.0681, 0.0659, 0.0616}
+                        ,{0.766, 0.3523, 0.3649, 0.3860, 0.4239, 0.4842, 0.5617, 0.6250, 0.7064, 0.7815, 0.7803, 0.8302, 0.8090, 0.6801, 0.6837, 0.6632, 0.6426, 0.6220, 0.5808}
+                        ,{0.844, 0.3372, 0.3492, 0.3694, 0.4057, 0.4633, 0.5376, 0.5982, 0.6760, 0.7479, 0.7468, 0.7945, 0.7742, 0.6509, 0.6543, 0.6346, 0.6149, 0.5952, 0.5558}
+                        ,{0.922, 0.3111, 0.3222, 0.3408, 0.3743, 0.4275, 0.4960, 0.5519, 0.6238, 0.6901, 0.6890, 0.7330, 0.7143, 0.6005, 0.6037, 0.5856, 0.5674, 0.5492, 0.5128}
+                        ,{1.000, 0.2699, 0.2795, 0.2956, 0.3247, 0.3709, 0.4303, 0.4788, 0.5411, 0.5987, 0.5977, 0.6359, 0.6197, 0.5210, 0.5237, 0.5080, 0.4922, 0.4764, 0.4449}
                         };
 
             dragCoefTable[] = {
                         {"A/S", 0.00, 5.14, 10.29, 15.43, 20.58, 25.72, 30.87, 36.01, 41.16, 46.30, 51.44, 56.59, 61.73, 66.88, 72.02, 77.17, 82.31, 92.60}
                         ,{0.000, 0.0078, 0.0039, 0.0019, 0.0013, 0.0006, 0.0004, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002}
-                        ,{0.640, 0.0435, 0.0431, 0.0425, 0.0417, 0.0413, 0.0413, 0.0413, 0.0413, 0.0413, 0.0413, 0.0413, 0.0413, 0.0413, 0.0429, 0.0445, 0.0461, 0.0477, 0.0477}
-                        ,{0.690, 0.0463, 0.0459, 0.0453, 0.0444, 0.0440, 0.0440, 0.0440, 0.0440, 0.0440, 0.0440, 0.0440, 0.0440, 0.0440, 0.0457, 0.0474, 0.0491, 0.0508, 0.0508}
-                        ,{0.734, 0.0520, 0.0515, 0.0508, 0.0498, 0.0494, 0.0494, 0.0494, 0.0494, 0.0494, 0.0494, 0.0494, 0.0494, 0.0494, 0.0513, 0.0532, 0.0551, 0.0570, 0.0570}
-                        ,{0.766, 0.0583, 0.0578, 0.0570, 0.0559, 0.0554, 0.0554, 0.0554, 0.0554, 0.0554, 0.0554, 0.0554, 0.0554, 0.0554, 0.0575, 0.0596, 0.0618, 0.0639, 0.0639}
-                        ,{0.844, 0.0758, 0.0751, 0.0741, 0.0726, 0.0720, 0.0720, 0.0720, 0.0720, 0.0720, 0.0720, 0.0720, 0.0720, 0.0720, 0.0748, 0.0775, 0.0803, 0.0831, 0.0831}
-                        ,{0.922, 0.1050, 0.1040, 0.1026, 0.1006, 0.0997, 0.0997, 0.0997, 0.0997, 0.0997, 0.0997, 0.0997, 0.0997, 0.0997, 0.1035, 0.1074, 0.1112, 0.1150, 0.1150}
-                        ,{1.000, 0.1516, 0.1503, 0.1481, 0.1453, 0.1440, 0.1440, 0.1440, 0.1440, 0.1440, 0.1440, 0.1440, 0.1440, 0.1440, 0.1495, 0.1551, 0.1606, 0.1661, 0.1661}
+                        ,{0.640, 0.0432, 0.0428, 0.0422, 0.0414, 0.0410, 0.0410, 0.0410, 0.0410, 0.0410, 0.0410, 0.0410, 0.0410, 0.0410, 0.0421, 0.0432, 0.0432, 0.0432, 0.0432}
+                        ,{0.690, 0.0460, 0.0456, 0.0450, 0.0441, 0.0437, 0.0437, 0.0437, 0.0437, 0.0437, 0.0437, 0.0437, 0.0437, 0.0437, 0.0449, 0.0460, 0.0460, 0.0460, 0.0460}
+                        ,{0.734, 0.0517, 0.0512, 0.0505, 0.0495, 0.0491, 0.0491, 0.0491, 0.0491, 0.0491, 0.0491, 0.0491, 0.0491, 0.0491, 0.0504, 0.0517, 0.0517, 0.0517, 0.0517}
+                        ,{0.766, 0.0580, 0.0575, 0.0567, 0.0556, 0.0551, 0.0551, 0.0551, 0.0551, 0.0551, 0.0551, 0.0551, 0.0551, 0.0551, 0.0566, 0.0580, 0.0580, 0.0580, 0.0580}
+                        ,{0.844, 0.0754, 0.0748, 0.0737, 0.0723, 0.0717, 0.0717, 0.0717, 0.0717, 0.0717, 0.0717, 0.0717, 0.0717, 0.0717, 0.0735, 0.0754, 0.0754, 0.0754, 0.0754}
+                        ,{0.922, 0.1044, 0.1035, 0.1021, 0.1001, 0.0992, 0.0992, 0.0992, 0.0992, 0.0992, 0.0992, 0.0992, 0.0992, 0.0992, 0.1018, 0.1044, 0.1044, 0.1044, 0.1044}
+                        ,{1.000, 0.1509, 0.1495, 0.1474, 0.1445, 0.1433, 0.1433, 0.1433, 0.1433, 0.1433, 0.1433, 0.1433, 0.1433, 0.1433, 0.1471, 0.1509, 0.1509, 0.1509, 0.1509}
                         };
         };
 
@@ -113,21 +140,23 @@
             bladeChord       = 0.253;     //m
             bladeMass        = 5.131;     //kg
 
-            //No cyclic - pedal changes its pitch, not its plane.
-            lonCyclicMin     = 0.0;
-            lonCyclicMid     = 0.0;
-            lonCyclicMax     = 0.0;
-            latCyclicMin     = 0.0;
-            latCyclicMid     = 0.0;
-            latCyclicMax     = 0.0;
+            //The tail disc does not tilt - pedal changes its pitch, not its plane.
+            pitchFlapMin     = 0.0;
+            pitchFlapMid     = 0.0;
+            pitchFlapMax     = 0.0;
+            rollFlapMin      = 0.0;
+            rollFlapMid      = 0.0;
+            rollFlapMax      = 0.0;
 
-            hingeOffsetRatio = 0.0;
+            coneAngle        = 0.0;
+            rollLiftCoef     = 0.0;
+            pitchLiftCoef    = 0.0;
             gndEffValue      = 1.0;
+            reacTqScalar     = 1.00;
             autoTorque       = 0.0;
 
-            //Pedal through controlMap is the table key: the map is the feel (the H-60's), the
-            //three rows are left / mid / right, the old full-throw rows. The main rotor turns
-            //counter-clockwise, so left pedal carries the torque and the drag rises to the left.
+            //Pedal through controlMap is the table key: the map is the feel (the H-60's). Rig fit: the mid row lands the
+            //real pedal at every speed; left / right are it plus / minus the real pedal's yaw power, 25.6 kNm per in.
             controlMap[] = {
                 {-1.00, -1.0000},
                 {-0.75, -0.8875},
@@ -142,16 +171,16 @@
             //-----------Pedal----0.00---10.29---20.58---36.01---46.30---51.44---61.73---66.88---72.02
             liftCoefTable[] = {
                          {"A/S", 0.00,  10.29,  20.58,  36.01,  46.30,  51.44,  61.73,  66.88,  72.02}
-                        ,{-1.00, 1.0672, 1.1730, 1.2662, 1.3892, 1.4628, 1.4976, 1.5640, 1.5956, 1.6262}
-                        ,{ 0.00, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000}
-                        ,{ 1.00,-1.0672,-1.1730,-1.2662,-1.3892,-1.4628,-1.4976,-1.5640,-1.5956,-1.6262}
+                        ,{-1.00, 0.4474, 0.4910, 0.5827, 0.5311, 0.5630, 0.5495, 0.6430, 0.6580, 0.7859}
+                        ,{ 0.00, 0.0358, 0.0795, 0.1309, 0.0973, 0.1140, 0.1006, 0.1430, 0.1449, 0.2317}
+                        ,{ 1.00,-0.3497,-0.3060,-0.2923,-0.3091,-0.3067,-0.3198,-0.3253,-0.3357,-0.2874}
                         };
             //-----------Pedal----0.00---10.29---20.58---36.01---46.30---51.44---61.73---66.88---72.02
             dragCoefTable[] = {
                          {"A/S", 0.00,  10.29,  20.58,  36.01,  46.30,  51.44,  61.73,  66.88,  72.02}
-                        ,{-1.00, 0.1200, 0.1200, 0.1200, 0.1200, 0.1200, 0.1200, 0.1200, 0.1200, 0.1200}
-                        ,{ 0.00, 0.0130, 0.0130, 0.0130, 0.0130, 0.0130, 0.0130, 0.0130, 0.0130, 0.0130}
-                        ,{ 1.00, 0.0040, 0.0040, 0.0040, 0.0040, 0.0040, 0.0040, 0.0040, 0.0040, 0.0040}
+                        ,{-1.00, 0.0578, 0.0578, 0.0620, 0.0538, 0.0542, 0.0523, 0.0594, 0.0666, 0.0736}
+                        ,{ 0.00, 0.0169, 0.0206, 0.0244, 0.0208, 0.0219, 0.0207, 0.0265, 0.0354, 0.0401}
+                        ,{ 1.00, 0.0101, 0.0106, 0.0108, 0.0116, 0.0166, 0.0149, 0.0108, 0.0105, 0.0096}
                         };
         };
     };

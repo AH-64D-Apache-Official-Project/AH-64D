@@ -7,16 +7,16 @@
         class FuselagePanel01 {
             name          = "fuselageFront";
             facing        = "forward";
-            //0 ft: the sea level fit, 10 deg nose low at 130 kt (9.7 since 2026-12-01).
+            //0 ft: the sea level fit, 5.2 deg nose low at 90 kt and 7.6 at 130 kt (rig, the whole-aircraft solve).
             //2,000 ft and up: solved against TASTable's max range points at 18,000 lb, the mean of
             //the five FATs at each altitude. The 0 ft row is the sea level fit and is not moved.
             dragCoefTable[] =
             {
-             {   0, 1.247}
-            ,{2000, 1.508}
-            ,{4000, 1.600}
-            ,{6000, 1.729}
-            ,{8000, 1.931}
+             {   0, 1.528}
+            ,{2000, 1.829}
+            ,{4000, 1.934}
+            ,{6000, 2.109}
+            ,{8000, 2.386}
             };
             panels[] =
             {
