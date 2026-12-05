@@ -6,6 +6,10 @@ class BMKHS_HeliSim {
     //Off means vanilla behaviour and Core's optional-input defaults.
     useSystems = 1;
 
+    //Core turns and moves the aircraft itself in flight, from its own forces and inertia[] (helisim_mass.hpp).
+    //Off means Arma's physics does, and Arma's helicopter classes pull the nose to the velocity vector.
+    useCoreRigidBody = 1;
+
     //How many engines, when no hitpoint declares them. This airframe's hitpoints do, so the
     //count comes from there and this is the fallback.
     numEngines = 2;
@@ -22,5 +26,6 @@ class BMKHS_HeliSim {
     #include "bmkhs_config\helisim_misc.hpp"
     #include "bmkhs_config\helisim_rotor.hpp"
     #include "bmkhs_config\helisim_simpleRotor.hpp"
+    #include "bmkhs_config\helisim_wheels.hpp"
     #include "bmkhs_config\helisim_wings.hpp"
 };
