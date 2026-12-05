@@ -78,7 +78,7 @@ private _threatObjects = _threats apply {vehicle (_x # 0)};
     if (_object in _threatObjects) then {continue;};
     if ("passiveradar" in _sensor) then {
         [_heli, _object] call fza_ase_fnc_classification params ["_soundclass","_iconClass"];
-        _rwrObjects pushBack [ASE_SRH, getPos _object, _iconClass, false, _object];
+        _rwrObjects pushBack [ASE_SRH, _object, _iconClass, false, _object];
         _rwrAudio pushBack [_object, "searching", _soundclass];
     };
 } forEach getSensorTargets _heli;

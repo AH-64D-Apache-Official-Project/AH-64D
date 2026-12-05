@@ -5,7 +5,7 @@ Description:
     Runs a countermeasure dispense program where the aircraft is local, one cartridge at a
     time through fza_ase_fnc_cmdsFire. One program at a time: a request while one is still
     firing is dropped. Holds off AUTO and SEMI (fza_ase_fnc_cmds) until the
-    program has run and ASE_CMDS_HOLD has passed.
+    program has run and ASE_CMDS_HOLD (ASE_CMDS_HOLD_IR after the IR program, ASE_CMDS_HOLD_SEMI in SEMI) has passed.
 
 Parameters:
     _heli    - The helicopter
@@ -66,7 +66,8 @@ private _queue = createHashMap;
 
 _heli setVariable ["fza_ah64_ase_cmdsBusy", CBA_missionTime + _end + ASE_CMDS_SHOT_GAP];
 
-private _hold = CBA_missionTime + _end + ASE_CMDS_HOLD;
+private _semi = (_heli getVariable ["fza_ah64_ase_cmdsMode", ASE_CMDS_MAN]) == ASE_CMDS_SEMI;
+private _hold = CBA_missionTime + _end + ([ASE_CMDS_HOLD_FOR(_program), ASE_CMDS_HOLD_SEMI] select _semi);
 if (_hold > (_heli getVariable ["fza_ah64_ase_cmdsHold", -1])) then {
     _heli setVariable ["fza_ah64_ase_cmdsHold", _hold, true];
 };

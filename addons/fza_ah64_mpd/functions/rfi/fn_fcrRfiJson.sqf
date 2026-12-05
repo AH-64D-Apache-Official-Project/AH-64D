@@ -3,9 +3,10 @@ Function: fza_mpd_fnc_fcrRfiJson
 
 Description:
     The RFI threat symbols round the FCR format for scope.js, as the points the MPD pages' shared point layer draws
-    (ui\shared\mpd_points.js), their idents defined on the browser control (fza_mpd_fnc_htmlDefsJson). GTM: along the
-    wide sector's outline, the arc at the true bearing from the centerline, down each edge from 45 deg at its corner
-    through 90 deg at the RFI tic to 180 deg at the ownship. ATM: outside the 8 km ring, at the bearing from the nose.
+    (ui\shared\mpd_points.js), their idents defined on the browser control (fza_mpd_fnc_htmlDefsJson). An emitter the FCR
+    has merged with a target leaves only its No. 1 or selected homeplate there. GTM: along the wide sector's outline,
+    the arc at the true bearing from the centerline, down each edge from 45 deg at its corner through 90 deg at the RFI
+    tic to 180 deg at the ownship. ATM: outside the 8 km ring, at the bearing from the nose.
     Symbols at the same bearing overlap.
 
 Parameters:
@@ -51,7 +52,7 @@ private _points = [];
 private _picks  = [];
 {
     private _obj = _x # ASE_RFI_OBJ;
-    if (!isNull _obj && {_obj in _merged}) then {continue;};
+    private _frameOnly = !isNull _obj && {_obj in _merged};
     private _bearing = [_heli, _x] call fza_ase_fnc_rfiBearing;
     if (_bearing isEqualTo []) then {continue;};
     private _rel = [(_bearing # 0) - _ref] call CBA_fnc_simplifyAngle180;
@@ -73,7 +74,9 @@ private _picks  = [];
     _px = 0.07 max _px min 0.93;
     _py = 0.17 max _py min 0.93;
 
-    _points append ([_x, _forEachIndex, !isNull _selected && {_obj isEqualTo _selected}, _blink, [_px, _py]] call fza_mpd_fnc_rfiSymbolPoints);
+    private _symbol = [_x, _forEachIndex, !isNull _selected && {_obj isEqualTo _selected}, _blink, [_px, _py], _frameOnly] call fza_mpd_fnc_rfiSymbolPoints;
+    if (_symbol isEqualTo []) then {continue;};
+    _points append _symbol;
     _picks pushBack [_px, _py, _forEachIndex];
 } forEach _emitters;
 

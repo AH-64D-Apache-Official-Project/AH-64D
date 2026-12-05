@@ -38,5 +38,6 @@ if (_mode in [FCR_DISP_MODE_RMAP, FCR_DISP_MODE_TPM]) then {
 _heli setVariable ["fza_ah64_fcrAzBias", 0, true];
 _heli setVariable ["fza_ah64_fcrCenterlineWorld", -1, true];
 [_heli, "fza_ah64_fcrTargets", []] call fza_fnc_updateNetworkGlobal;
+[_heli, "fza_ah64_fcrRfiMerged", []] call fza_fnc_updateNetworkGlobal;
 [_heli, "fza_ah64_fcrNts", [objNull, [0,0,0], []]] call fza_fnc_updateNetworkGlobal;
 [_heli] call fza_fcr_fnc_stopScan;

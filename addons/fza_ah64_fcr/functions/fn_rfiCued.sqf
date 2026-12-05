@@ -22,9 +22,9 @@ Author:
 ---------------------------------------------------------------------------- */
 #include "\fza_ah64_controls\headers\systemConstants.h"
 #include "\fza_ah64_ase\headers\ase.h"
-// Cued scan sizes: wide for a coarse bearing, narrow for a fine one
+// Cued scan sizes: wide for a coarse bearing, zoom for a fine one
 #define RFI_CUED_SIZE_COARSE 0
-#define RFI_CUED_SIZE_FINE   2
+#define RFI_CUED_SIZE_FINE   3
 params ["_heli", ["_index", -1]];
 private _picked = _index >= 0;
 

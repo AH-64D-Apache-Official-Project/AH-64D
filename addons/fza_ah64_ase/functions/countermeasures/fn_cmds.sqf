@@ -3,8 +3,8 @@ Function: fza_ase_fnc_cmds
 
 Description:
     HIDAS countermeasure dispensing on munitions the MWS declares. Any program holds off
-    the next until it has run and ASE_CMDS_HOLD has passed, then whatever is still
-    incoming is reassessed.
+    the next until it has run and ASE_CMDS_HOLD (ASE_CMDS_HOLD_IR after the IR program, ASE_CMDS_HOLD_SEMI in SEMI) has
+    passed, then whatever is still incoming is reassessed.
     AUTO dispenses after the reaction time, one program for every threat incoming.
     SEMI asks for consent (fza_ase_fnc_cmdsConsent) while anything is incoming.
     MAN does nothing.
@@ -63,7 +63,7 @@ switch (_mode) do {
         // Held from now, fza_ase_fnc_cmdsDispense extends it to the program's end
         private _length = 0;
         {_length = _length + (_x # 0);} forEach _program;
-        _heli setVariable ["fza_ah64_ase_cmdsHold", CBA_missionTime + _delay + _length + ASE_CMDS_SHOT_GAP + ASE_CMDS_HOLD, true];
+        _heli setVariable ["fza_ah64_ase_cmdsHold", CBA_missionTime + _delay + _length + ASE_CMDS_SHOT_GAP + ASE_CMDS_HOLD_FOR(_program), true];
     };
     case ASE_CMDS_SEMI: {
         if (_declared isEqualTo [] || {_pending isEqualTo [] && _holding}) exitWith {};

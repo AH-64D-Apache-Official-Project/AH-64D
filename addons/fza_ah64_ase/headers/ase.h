@@ -109,14 +109,17 @@
 #define ASE_CMDS_REACT_MAX     0.9
 #define ASE_CMDS_BOTH_DEG      30  //threats this close to the nose or tail dispense from both sides
 #define ASE_CMDS_SHOT_GAP      0.175 //sec between cartridges from one dispenser
-#define ASE_CMDS_HOLD          1.5 //sec after a program ends before AUTO dispenses again, or SEMI asks again, for anything still incoming
+#define ASE_CMDS_HOLD          1.5 //sec after a program ends before AUTO dispenses again for anything still incoming
+#define ASE_CMDS_HOLD_IR       2.5 //sec, the same after ASE_CMDS_PGM_IR
+#define ASE_CMDS_HOLD_SEMI     2   //sec after a program ends before SEMI asks again
 // Programs: steps of [sec after the previous step, flares, chaff]. Flares come from the side given, or are split
 // between both sides. Radar threats get mostly chaff, so they don't use up the flares.
 #define ASE_CMDS_PGM_CHAFF_US  [[0, 0, 1]]
 #define ASE_CMDS_PGM_MAN_CHAFF [[0, 0, 1], [0.5, 0, 1]]
 #define ASE_CMDS_PGM_MAN_FLARE [[0, 2, 0]]
-#define ASE_CMDS_PGM_IR        [[0, 2, 0], [0.45, 2, 0], [0.45, 2, 0]]
+#define ASE_CMDS_PGM_IR        [[0, 3, 0], [0.45, 3, 0], [0.45, 3, 0]]
 #define ASE_CMDS_PGM_RF        [[0, 0, 2], [0.45, 2, 1], [0.45, 0, 2]]
 #define ASE_CMDS_PGM_EMERGENCY [[0, 4, 1], [0.525, 4, 1], [0.525, 4, 1], [0.525, 4, 1]]
+#define ASE_CMDS_HOLD_FOR(PGM) ([ASE_CMDS_HOLD, ASE_CMDS_HOLD_IR] select ((PGM) isEqualTo ASE_CMDS_PGM_IR))
 
 #endif
