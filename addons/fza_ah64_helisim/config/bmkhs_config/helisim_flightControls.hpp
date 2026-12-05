@@ -30,7 +30,9 @@
         class AltitudeHold {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
             rad[]       = {0.015, 0.00003, 0.0015, 0.05};
-            bar[]       = {0.015, 0.00003, 0.0015, 0.05};
+            //Vertical speed damped and an integral that works: holds through a turn, where the attitude hold
+            //sits at its authority and the collective is free to pitch the nose
+            bar[]       = {0.015, 0.006, 0.015, 0.15};
         };
         class HeadingHold {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
