@@ -95,17 +95,15 @@ private _sectors = switch (_menu) do {
         private _sensor = _heli getVariable ["fza_ah64_tadsSelectedSensor", "FLIR"];
         private _fov    = _heli getVariable ["fza_ah64_tadsSelectedFov", 0];
         private _can    = _isCpg && {!_tadsNvs};
-        // The sensor keys do nothing under A3TI's own FLIR
-        private _canSel = _can && {([_heli] call fza_ihadss_fnc_getVisionMode) != 1};
         private _dtvOk  = _heli getHitPointDamage "hit_msnEquip_tads_dtv" < SYS_SIGHT_DMG_THRESH;
         private _flirOk = _heli getHitPointDamage "hit_msnEquip_tads_flir" < SYS_SIGHT_DMG_THRESH;
         _hub = format ["%1 %2", _sensor, _fovLetters param [_fov, ""]];
         private _modes = [
-            ["DVO",  _canSel && _dtvOk,  _sensor == "DVO",  "fza_ah64_SensorSelect_DVO"],
-            ["DTV",  _canSel && _dtvOk,  _sensor == "DTV",  "fza_ah64_SensorSelect_DTV"],
-            ["FLIR", _canSel && _flirOk, _sensor == "FLIR", "fza_ah64_SensorSelect_FLIR"],
+            ["DVO",  _can && _dtvOk,  _sensor == "DVO",  "fza_ah64_SensorSelect_DVO"],
+            ["DTV",  _can && _dtvOk,  _sensor == "DTV",  "fza_ah64_SensorSelect_DTV"],
+            ["FLIR", _can && _flirOk, _sensor == "FLIR", "fza_ah64_SensorSelect_FLIR"],
             // The LST's own menu
-            ["LST",  _isCpg,             false,             ">lst", "lst"]
+            ["LST",  _isCpg,          false,             ">lst", "lst"]
         ];
         if (_linked) then {_modes pushBack ["FCR", _hasFcr, false, ">fcr", "menu"]};
         ([_modes, true, true, 216] call _split) + ([[

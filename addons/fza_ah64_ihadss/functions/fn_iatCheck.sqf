@@ -32,9 +32,7 @@ params ["_heli", "_obj", "_pos", "_half", "_vision"];
 
 if (isNull _obj || {_pos isEqualTo []}) exitWith {false};
 
-([_heli] call fza_ihadss_fnc_tadsLos) params ["_losPos", "_losDir"];
-private _tadsPos = _heli modelToWorldVisualWorld _losPos;
-private _dir     = _heli vectorModelToWorldVisual _losDir;
+([_heli] call fza_ihadss_fnc_tadsLos) params ["_tadsPos", "_dir"];
 private _fov     = fza_ah64_tadsFOVs select (_heli getVariable ["fza_ihadss_tadsOpticsMode", _heli getTurretOpticsMode [0]]);
 
 private _v = _pos vectorDiff _tadsPos;

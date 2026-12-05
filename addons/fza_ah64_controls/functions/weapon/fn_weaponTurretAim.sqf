@@ -3,8 +3,9 @@ Function: fza_fnc_weaponTurretAim
 
 Description:
     Points the TADS according to the CPG's sight and acquisition source, or
-    the pilot's without a player CPG, and propagates its angles. The weapons
-    are aimed by the crew station driving them (fza_fnc_weaponAim).
+    the pilot's without a player CPG. The weapons are aimed by the crew station
+    driving them (fza_fnc_weaponAim), and where the TADS is aimed is sent to
+    the other crew station by fza_ihadss_fnc_tadsLosSend.
 
 Parameters:
     _heli - the heli to fix the turret for.
@@ -32,16 +33,6 @@ private _azimuth = -deg ((_heli animationPhase "tads_tur") + (_heli animationPha
 private _elevation = deg ((_heli animationPhase "tads") + (_heli animationPhase "tads_nvs"));
 _heli setVariable ["fza_ah64_tadsAzimuth",   _azimuth];
 _heli setVariable ["fza_ah64_tadsElevation", _elevation];
-
-if (isMultiplayer && (_heli getVariable "fza_ah64_lastTimePropagated") + 0.1 < time) then {
-{
-    _heli setVariable [_x, _heli getVariable _x, true];
-} forEach [
-    "fza_ah64_tadsAzimuth",
-    "fza_ah64_tadsElevation"
-];
-_heli setVariable ["fza_ah64_lastTimePropagated", time, true];
-};
 
 private _sight  = [_heli, "fza_ah64_sight"] call fza_fnc_getSeatVariable;
 private _nts    = (_heli getVariable "fza_ah64_fcrNts") # 0;
