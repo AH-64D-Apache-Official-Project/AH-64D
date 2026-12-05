@@ -8,9 +8,22 @@ fza_hydra_dudsWaiting    = [];
 fza_hydra_dudsReadyAt    = -1;
 fza_hydra_duds           = [];
 fza_hydra_dudGroup       = grpNull;
+fza_hydra_debugBursts    = [];
+fza_hydra_debugUnits     = [];
+fza_hydra_debugJobs      = [];
+fza_hydra_debugPfh       = -1;
+fza_hydra_debugDraw      = -1;
 
 ["fza_hydra_frag", {
     _this call fza_hydra_fnc_fragField;
+}] call CBA_fnc_addEventHandler;
+
+// Testing only, while fza_hydra_fragDebug is on
+["fza_hydra_fragDebugBurst", {
+    _this call fza_hydra_fnc_fragDebugBurst;
+}] call CBA_fnc_addEventHandler;
+["fza_hydra_fragDebugUnit", {
+    _this call fza_hydra_fnc_fragDebugUnit;
 }] call CBA_fnc_addEventHandler;
 
 ["fza_hydra_impact", {

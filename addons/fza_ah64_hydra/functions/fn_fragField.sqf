@@ -5,7 +5,8 @@ Description: Server side. Works out who the fragments of a batch of bursts hit,
     glass of vehicles; everything else has a blast of its own.
 Parameters: _ammo     - CfgAmmo class of what burst
             _emitters - array of [burst position ASL, cone direction,
-                        fragments per steradian, reach]
+                        fragments per steradian, reach, and for a cone with
+                        its rocket's speed their release speed and drag]
             _parents  - getShotParents of the rocket
             _duds     - duds to leave
             _scale    - share of the damage to people, default 1

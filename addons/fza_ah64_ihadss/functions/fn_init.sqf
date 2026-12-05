@@ -55,68 +55,24 @@ if (!(_heli getVariable ["fza_ah64_ihadssInitialised", false]) && local _heli) t
     //Once per machine, for every Apache
     if (!isNil "fza_ah64_ihadssEffects") exitWith {};
     fza_ah64_ihadssEffects = true;
-    ["colorCorrections", 400, [0.95, 0.75, -0.05, [0.25, 0.25, 0.25, 0.0], [1, 1, 1, 0], [0.33, 0.33, 0.33, 0], [0, 0, 0, 0, 0, 0, 4]]] call
+    // In this order, each at the first free priority above the one before, so one taken by another effect costs one
+    // try (the engine logs each), not one for each effect after it. 400 and 410 are already taken in a game with CBA and ACE.
+    private _priority = 401;
     {
-        params ["_name", "_priority", "_effect", "_handle"];
-        while {
-            fza_ah64_monoChromeEffect = ppEffectCreate [_name, _priority];
-            fza_ah64_monoChromeEffect < 0
-        } do {
+        _x params ["_var", "_name", "_effect"];
+        private _handle = -1;
+        while {_handle < 0 && {_priority < 510}} do {
+            _handle = ppEffectCreate [_name, _priority];
             _priority = _priority + 1;
         };
-        fza_ah64_monoChromeEffect ppEffectAdjust _effect;
-        fza_ah64_monoChromeEffect ppEffectCommit 0;
-    };
-
-    ["Resolution", 401, [360]] call
-    {
-        params ["_name", "_priority", "_effect", "_handle"];
-        while {
-            fza_ah64_flirResolutionEffect = ppEffectCreate [_name, _priority];
-            fza_ah64_flirResolutionEffect < 0
-        } do {
-            _priority = _priority + 1;
-        };
-        fza_ah64_flirResolutionEffect ppEffectAdjust _effect;
-        fza_ah64_flirResolutionEffect ppEffectCommit 0;
-    };
-
-    ["colorCorrections", 402, [1.00, 0.95, -0.05, [0.0, 0.0, 0.0, 0.0], [1.0, 1.0, 1.0, 1.0], [0.55, 0.55, 0.55, 0], [0, 0, 0, 0, 0, 0, 4]]] call
-    {
-        params ["_name", "_priority", "_effect", "_handle"];
-        while {
-            fza_ah64_dvoEffect = ppEffectCreate [_name, _priority];
-            fza_ah64_dvoEffect < 0
-        } do {
-            _priority = _priority + 1;
-        };
-        fza_ah64_dvoEffect ppEffectAdjust _effect;
-        fza_ah64_dvoEffect ppEffectCommit 0;
-    };
-
-    ["ChromAberration", 403, [0.0075, 0.0075, false]] call
-    {
-        params ["_name", "_priority", "_effect", "_handle"];
-        while {
-            fza_ah64_chromAberrationEffect = ppEffectCreate [_name, _priority];
-            fza_ah64_chromAberrationEffect < 0
-        } do {
-            _priority = _priority + 1;
-        };
-        fza_ah64_chromAberrationEffect ppEffectAdjust _effect;
-        fza_ah64_chromAberrationEffect ppEffectCommit 0;
-    };
-
-    ["colorCorrections", 405, [0, 0, 0, [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]] call
-    {
-        params ["_name", "_priority", "_effect", "_handle"];
-        while {
-            fza_ah64_blackScreenEffect = ppEffectCreate [_name, _priority];
-            fza_ah64_blackScreenEffect < 0
-        } do {
-            _priority = _priority + 1;
-        };
-        fza_ah64_blackScreenEffect ppEffectAdjust _effect;
-        fza_ah64_blackScreenEffect ppEffectCommit 0;
-    };
+        _handle ppEffectAdjust _effect;
+        _handle ppEffectCommit 0;
+        missionNamespace setVariable [_var, _handle];
+    } forEach [
+        ["fza_ah64_monoChromeEffect",      "colorCorrections", [0.95, 0.75, -0.05, [0.25, 0.25, 0.25, 0.0], [1, 1, 1, 0], [0.33, 0.33, 0.33, 0], [0, 0, 0, 0, 0, 0, 4]]],
+        ["fza_ah64_flirResolutionEffect",  "Resolution",       [360]],
+        ["fza_ah64_dvoEffect",             "colorCorrections", [1.00, 0.95, -0.05, [0.0, 0.0, 0.0, 0.0], [1.0, 1.0, 1.0, 1.0], [0.55, 0.55, 0.55, 0], [0, 0, 0, 0, 0, 0, 4]]],
+        ["fza_ah64_chromAberrationEffect", "ChromAberration",  [0.0075, 0.0075, false]],
+        ["fza_ah64_blackScreenEffect",     "colorCorrections", [0, 0, 0, [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]]
+    ];
 };

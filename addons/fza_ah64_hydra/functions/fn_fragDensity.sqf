@@ -13,14 +13,17 @@ params ["_point", "_emitters", "_cone"];
 
 private _bursts = [];
 {
-    _x params ["_pos", "_axis", "_density", "_reach"];
+    _x params ["_pos", "_axis", "_density", "_reach", ["_speed", 0], ["_drag", 0]];
     private _to   = _point vectorDiff _pos;
     private _dist = (vectorMagnitude _to) max 1;
     if (_dist >= _reach) then {continue};
     private _weight = 1;
     if (_cone > 0) then {
+        // Those reaching the point left aimed above it by as far as they fall on the way
+        private _aim = _to;
+        if (_speed > 0) then {_aim = _to vectorAdd [0, 0, HYDRA_FRAG_DROP(_dist,_speed,_drag)]};
         // Thicker towards the middle of the cone
-        private _angle = acos ((((_to vectorDotProduct _axis) / _dist) min 1) max -1);
+        private _angle = acos ((((_aim vectorDotProduct _axis) / vectorMagnitude _aim) min 1) max -1);
         _weight = 2 * (1 - (_angle / _cone) ^ 2);
     };
     if (_weight <= 0) then {continue};

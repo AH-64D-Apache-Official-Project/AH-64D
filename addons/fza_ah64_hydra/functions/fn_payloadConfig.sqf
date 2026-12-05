@@ -11,7 +11,9 @@ Returns: [fuze, fragments, pattern]
                 for selectRandomWeighted, [] with none, cone half-angle (deg),
                 0 for all round, damage per hit, ACE damage type,
                 [range it starts to fall at, range it stops at (m), share of
-                it left there], whether body armour reduces it]
+                it left there], whether body armour reduces it,
+                [speed added at release (m/s), drag (-airFriction)] of a cone's
+                submunition]
     pattern   - rows of [range, length, width] (m), [] for the engine's own
 Author: Snow(Dryden)
 ---------------------------------------------------------------------------- */
@@ -49,7 +51,8 @@ fza_hydra_payloadConfigs getOrDefaultCall [_ammo, {
             getNumber (_cfg >> "fza_fragDamage"),
             getText (_cfg >> "fza_fragType"),
             [[0, 1, 1], _falloff] select (_falloff isNotEqualTo []),
-            getNumber (_cfg >> "fza_fragArmour") > 0
+            getNumber (_cfg >> "fza_fragArmour") > 0,
+            [getNumber (_cfg >> "submunitionInitSpeed"), (-getNumber (configFile >> "CfgAmmo" >> getText (_cfg >> "submunitionAmmo") >> "airFriction")) max 0]
         ],
         getArray (_cfg >> "fza_pattern")
     ]

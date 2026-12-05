@@ -18,7 +18,13 @@ if ((_frag # 0) isNotEqualTo []) exitWith {
     _rocket setVariable ["fza_hydra_released", true];
     (_frag # 4) params ["_from", "_to", "_least"];
     private _scale = linearConversion [_from, _to, _rocket getVariable ["fza_hydra_range", 0], 1, _least, true];
-    [typeOf _rocket, _pos, vectorNormalized velocity _rocket, _parents, 0, _scale] call fza_hydra_fnc_fragQueue;
+    private _axis  = vectorNormalized velocity _rocket;
+    private _speed = vectorMagnitude velocity _rocket;
+    [typeOf _rocket, _pos, _axis, _parents, 0, _scale, _speed] call fza_hydra_fnc_fragQueue;
+    if ((_frag # 1) > 0 && {missionNamespace getVariable ["fza_hydra_fragDebug", false]}) then {
+        (_frag # 6) params ["_added", "_drag"];
+        ["fza_hydra_fragDebugBurst", [_pos, _axis, _frag # 1, _frag # 0 # 0 # 1, getNumber (configOf _rocket >> "fza_fragCount"), _speed + _added, _drag]] call CBA_fnc_globalEvent;
+    };
 };
 
 [_rocket] call fza_hydra_fnc_patternNext;

@@ -120,7 +120,8 @@ class CfgAmmo {
 
         submunitionDirectionType    ="SubmunitionModelDirection";
         submunitionAmmo             = "fza_flec_cluster";
-        submunitionConeType[]       = {"randomcenter",30};
+        // Spaced evenly over the cone, so their impacts show the whole pattern
+        submunitionConeType[]       = {"poissondisccenter",30};
         submunitionConeAngle        = 3;
         // Any more bursts it at the pod from a hover: it falls before its motor fires, towards the ground below
         triggerDistance             = 0;

@@ -25,10 +25,14 @@ class CfgFunctions
             class fragField {RECOMPILE_FLAG;};
             class fragDensity {RECOMPILE_FLAG;};
             class fragCover {RECOMPILE_FLAG;};
+            class coverShare {RECOMPILE_FLAG;};
             class fragHits {RECOMPILE_FLAG;};
             class fragArmour {RECOMPILE_FLAG;};
             class fragUnit {RECOMPILE_FLAG;};
             class fragVehicle {RECOMPILE_FLAG;};
+            class fragDebugBurst {RECOMPILE_FLAG;};
+            class fragDebugUnit {RECOMPILE_FLAG;};
+            class fragDebugDraw {RECOMPILE_FLAG;};
             class carArmoured {RECOMPILE_FLAG;};
             class impactDust {RECOMPILE_FLAG;};
             class dudPlace {RECOMPILE_FLAG;};

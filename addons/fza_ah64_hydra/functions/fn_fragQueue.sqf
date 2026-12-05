@@ -9,15 +9,22 @@ Parameters: _ammo    - CfgAmmo class of what burst
             _duds    - duds to leave, default none
             _scale   - share of its damage to people, default 1; a batch uses
                        that of its first burst
+            _speed   - (optional) the rocket's speed at a cone's release, so
+                       the fragments fall on their way
 Returns: Nothing
 Author: Snow(Dryden)
 ---------------------------------------------------------------------------- */
 #include "\fza_ah64_controls\headers\systemConstants.h"
-params ["_ammo", "_pos", "_axis", "_parents", ["_duds", 0], ["_scale", 1]];
+params ["_ammo", "_pos", "_axis", "_parents", ["_duds", 0], ["_scale", 1], ["_speed", 0]];
 
-private _sources = ([_ammo] call fza_hydra_fnc_payloadConfig) # 1 # 0;
+private _frag    = ([_ammo] call fza_hydra_fnc_payloadConfig) # 1;
+private _sources = _frag # 0;
 if (_sources isEqualTo []) exitWith {};
 private _emitter = [_pos, _axis] + (selectRandomWeighted _sources);
+if (_speed > 0) then {
+    (_frag # 6) params ["_added", "_drag"];
+    _emitter append [_speed + _added, _drag];
+};
 
 private _index = fza_hydra_fragBatches findIf {
     _x params ["_batchAmmo", "_emitters", "_batchParents"];

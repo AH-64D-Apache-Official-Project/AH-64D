@@ -45,6 +45,8 @@ if (_total < 0.02) exitWith {[]};
 
 private _suppression = [(0.3 + _total) min 1, 0] select (isPlayer _unit);
 
+private _debug   = _cone > 0 && {missionNamespace getVariable ["fza_hydra_fragDebug", false]};
+private _traces  = [];
 private _through = _zones apply {0};
 private _traced  = 0;
 {
@@ -55,6 +57,7 @@ private _traced  = 0;
         _x params ["_point", "_share"];
         private _pass = [_pos, _point, _unit, _veh] call fza_hydra_fnc_fragCover;
         _through set [_forEachIndex, (_through # _forEachIndex) + _density * _outline * _share * _pass];
+        if (_debug) then {_traces pushBack [_pos, _point, _pass]};
     } forEach _zones;
 } forEach (_bursts select [0, HYDRA_FRAG_EMITTERS]);
 
@@ -63,6 +66,7 @@ _through = _through apply {_x * _total / _traced};
 private _mean = 0;
 {_mean = _mean + _x} forEach _through;
 private _hits = [_mean] call fza_hydra_fnc_fragHits;
+if (_debug) then {["fza_hydra_fragDebugUnit", [_unit, _traces, _mean, _hits]] call CBA_fnc_globalEvent};
 if (_hits == 0) exitWith {[[], [_unit, [], 0, _suppression]] select (_suppression > 0)};
 
 private _wounds  = createHashMap;
