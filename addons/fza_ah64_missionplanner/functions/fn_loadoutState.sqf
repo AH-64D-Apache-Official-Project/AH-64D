@@ -8,7 +8,8 @@ Parameters:
     _heli - The aircraft
 
 Returns:
-    Array: pylon magazines, rounds on each pylon, gun rounds and the gunner's weapons
+    Array: pylon magazines, rounds on each pylon, gun rounds, the gunner's weapons and
+    how many pylon magazines are on the pilot's turret
 
 Examples:
     [_heli] call fza_mplanner_fnc_loadoutState
@@ -25,4 +26,7 @@ for "_i" from 1 to 16 do {
 private _weapons = (_heli weaponsTurret [0]) apply {toLower _x};
 _weapons sort true;
 
-[(getPylonMagazines _heli) apply {toLower _x}, _rounds, _heli ammo "fza_m230", _weapons]
+// getAllPylonsInfo shows a pylon's turret as changed only on the machine that changed it
+private _onPilot = {(_x # 1) in [[-1], []] && {getText (configFile >> "CfgMagazines" >> (_x # 0) >> "fza_pylonType") != ""}} count magazinesAllTurrets _heli;
+
+[(getPylonMagazines _heli) apply {toLower _x}, _rounds, _heli ammo "fza_m230", _weapons, _onPilot]

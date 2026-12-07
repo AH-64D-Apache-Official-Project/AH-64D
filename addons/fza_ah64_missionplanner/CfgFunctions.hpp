@@ -19,9 +19,11 @@ class CfgFunctions
             class fuelSync {};
             class fuelTanks {};
             class jsText {};
+            class loadoutShown {};
             class loadoutState {};
             class missionSave {};
             class pageEvent {};
+            class pylonLock {};
             class pylonTurrets {};
             class pylonWeapons {};
             class savesChanged {};

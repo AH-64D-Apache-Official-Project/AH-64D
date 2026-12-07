@@ -61,15 +61,31 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
     fza_mplanner_ownerReady = _ready;
 }] call CBA_fnc_addEventHandler;
 
-// What another machine shows on the aircraft (fza_mplanner_fnc_applyRun)
+// What another machine shows on the aircraft (fza_mplanner_fnc_loadoutShown), sent back to the asking machine through
+// an object local to it
 ["fza_mplanner_askState", {
-    params ["_heli", "_player"];
-    ["fza_mplanner_state", [[_heli] call fza_mplanner_fnc_loadoutState], _player] call CBA_fnc_targetEvent;
+    params ["_heli", "_replyTo"];
+    ["fza_mplanner_state", [_heli, [_heli] call fza_mplanner_fnc_loadoutState], _replyTo] call CBA_fnc_targetEvent;
 }] call CBA_fnc_addEventHandler;
 ["fza_mplanner_state", {
-    params ["_state"];
-    fza_mplanner_otherState = _state;
+    params ["_heli", "_state"];
+    _heli setVariable ["fza_mplanner_otherState", _state];
 }] call CBA_fnc_addEventHandler;
+
+// Any pylon change made where the aircraft and the gunner's turret are local (Zeus, a script, the pylon check) locks
+// the seats until it shows on another machine (fza_mplanner_fnc_pylonLock). Syncs of changes made elsewhere also fire
+// the event, but never where both are local.
+["fza_ah64base", "InitPost", {
+    params ["_heli"];
+    if (is3DEN || {_heli getVariable ["fza_mplanner_pylonHandler", false]}) exitWith {};
+    _heli setVariable ["fza_mplanner_pylonHandler", true];
+    // An engine event HEMTT 1.23 doesn't list
+    private _event = "PylonChanged";
+    _heli addEventHandler [_event, {
+        params ["_heli"];
+        if (local _heli && {_heli turretLocal [0]}) then {[_heli] call fza_mplanner_fnc_pylonLock};
+    }];
+}, true, [], true] call CBA_fnc_addClassEventHandler;
 
 // The planner can be used from outside the aircraft, so everything that changes it runs where it is local
 

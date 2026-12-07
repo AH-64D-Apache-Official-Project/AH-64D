@@ -172,38 +172,38 @@
             <Dutch>Liter per seconde waarmee de missieplanner in de modus Per Item tankt of brandstof aftapt.</Dutch>
         </Key>
         <Key ID="STR_FZA_AH64_MPLANNER_LOCK_SEATS">
-            <Original>Lock Seats While Applying</Original>
-            <English>Lock Seats While Applying</English>
-            <Czech>Zamknout sedadla během použití</Czech>
-            <French>Verrouiller les sièges pendant l'application</French>
-            <Spanish>Bloquear asientos al aplicar</Spanish>
-            <Italian>Blocca i posti durante l'applicazione</Italian>
-            <Polish>Blokuj miejsca podczas stosowania</Polish>
-            <Portuguese>Travar assentos ao aplicar</Portuguese>
-            <Russian>Блокировать места при применении</Russian>
-            <German>Sitze beim Anwenden sperren</German>
-            <Korean>적용 중 좌석 잠금</Korean>
-            <Japanese>適用中は座席をロック</Japanese>
-            <Chinesesimp>应用时锁定座位</Chinesesimp>
-            <Turkish>Uygularken Koltukları Kilitle</Turkish>
-            <Dutch>Stoelen vergrendelen tijdens toepassen</Dutch>
+            <Original>Lock Seats During Pylon Changes</Original>
+            <English>Lock Seats During Pylon Changes</English>
+            <Czech>Zamknout sedadla při změnách pylonů</Czech>
+            <French>Verrouiller les sièges pendant les changements de pylônes</French>
+            <Spanish>Bloquear asientos durante cambios de pilones</Spanish>
+            <Italian>Blocca i posti durante le modifiche ai piloni</Italian>
+            <Polish>Blokuj miejsca podczas zmian pylonów</Polish>
+            <Portuguese>Travar assentos durante mudanças nos pilones</Portuguese>
+            <Russian>Блокировать места при смене пилонов</Russian>
+            <German>Sitze bei Pylonenänderungen sperren</German>
+            <Korean>파일런 변경 중 좌석 잠금</Korean>
+            <Japanese>パイロン変更中は座席をロック</Japanese>
+            <Chinesesimp>挂架更改时锁定座位</Chinesesimp>
+            <Turkish>Pilon Değişikliklerinde Koltukları Kilitle</Turkish>
+            <Dutch>Stoelen vergrendelen bij pylonwijzigingen</Dutch>
         </Key>
         <Key ID="STR_FZA_AH64_MPLANNER_LOCK_SEATS_DESC">
-            <Original>Locks every seat while the Mission Planner applies a loadout, so nobody can get in and undo its changes. When off, someone getting in stops the apply instead.</Original>
-            <English>Locks every seat while the Mission Planner applies a loadout, so nobody can get in and undo its changes. When off, someone getting in stops the apply instead.</English>
-            <Czech>Během použití výzbroje plánovačem mise zamkne všechna sedadla, aby nikdo nemohl nastoupit a zrušit jeho změny. Když je vypnuto, nástup jiného hráče použití zastaví.</Czech>
-            <French>Verrouille tous les sièges pendant que le planificateur de mission applique un chargement, pour que personne ne puisse monter et annuler ses changements. Désactivé, quelqu'un qui monte arrête l'application.</French>
-            <Spanish>Bloquea todos los asientos mientras el planificador de misión aplica una carga, para que nadie pueda subir y deshacer sus cambios. Si está desactivado, quien suba detiene la aplicación.</Spanish>
-            <Italian>Blocca tutti i posti mentre il pianificatore di missione applica un carico, così nessuno può salire e annullarne le modifiche. Se disattivato, chi sale interrompe l'applicazione.</Italian>
-            <Polish>Blokuje wszystkie miejsca, gdy planer misji stosuje uzbrojenie, aby nikt nie mógł wsiąść i cofnąć jego zmian. Gdy wyłączone, wejście kogoś zatrzymuje stosowanie.</Polish>
-            <Portuguese>Trava todos os assentos enquanto o planejador de missão aplica um carregamento, para que ninguém possa entrar e desfazer suas alterações. Desativado, alguém que entrar interrompe a aplicação.</Portuguese>
-            <Russian>Блокирует все места, пока планировщик миссии применяет загрузку, чтобы никто не мог сесть и отменить изменения. Если выключено, посадка другого игрока останавливает применение.</Russian>
-            <German>Sperrt alle Sitze, während der Missionsplaner eine Beladung anwendet, damit niemand einsteigen und die Änderungen rückgängig machen kann. Wenn aus, stoppt ein Einsteigender das Anwenden.</German>
-            <Korean>임무 계획기가 무장을 적용하는 동안 모든 좌석을 잠가 아무도 탑승해 변경 사항을 되돌릴 수 없게 합니다. 끄면 누군가 탑승할 때 적용이 중지됩니다.</Korean>
-            <Japanese>ミッションプランナーが搭載を適用している間、すべての座席をロックし、誰も搭乗して変更を取り消せないようにします。オフの場合、誰かが搭乗すると適用が停止します。</Japanese>
-            <Chinesesimp>任务规划器应用挂载时锁定所有座位，以免有人上机撤销更改。关闭时，有人上机会停止应用。</Chinesesimp>
-            <Turkish>Görev Planlayıcı bir yükleme uygularken tüm koltukları kilitler, böylece kimse binip değişiklikleri geri alamaz. Kapalıyken biri binerse uygulama durur.</Turkish>
-            <Dutch>Vergrendelt alle stoelen terwijl de missieplanner een bewapening toepast, zodat niemand kan instappen en de wijzigingen ongedaan kan maken. Uit: wie instapt, stopt het toepassen.</Dutch>
+            <Original>Locks every seat while a Mission Planner apply or any other pylon change, as from Zeus or a script, reaches every machine, so nobody can get in and undo it. When off, someone getting in stops an apply instead.</Original>
+            <English>Locks every seat while a Mission Planner apply or any other pylon change, as from Zeus or a script, reaches every machine, so nobody can get in and undo it. When off, someone getting in stops an apply instead.</English>
+            <Czech>Zamkne všechna sedadla, dokud se použití plánovače mise nebo jiná změna pylonů, například ze Zeuse nebo skriptu, nedostane ke všem počítačům, aby nikdo nemohl nastoupit a změnu zrušit. Když je vypnuto, nástup jiného hráče použití zastaví.</Czech>
+            <French>Verrouille tous les sièges jusqu'à ce qu'une application du planificateur de mission ou tout autre changement de pylônes, par exemple depuis Zeus ou un script, parvienne à toutes les machines, pour que personne ne puisse monter et l'annuler. Désactivé, quelqu'un qui monte arrête l'application.</French>
+            <Spanish>Bloquea todos los asientos hasta que una aplicación del planificador de misión o cualquier otro cambio de pilones, como desde Zeus o un script, llegue a todos los equipos, para que nadie pueda subir y deshacerlo. Si está desactivado, quien suba detiene la aplicación.</Spanish>
+            <Italian>Blocca tutti i posti finché un'applicazione del pianificatore di missione o qualsiasi altra modifica ai piloni, ad esempio da Zeus o da uno script, non raggiunge tutte le macchine, così nessuno può salire e annullarla. Se disattivato, chi sale interrompe l'applicazione.</Italian>
+            <Polish>Blokuje wszystkie miejsca, dopóki zastosowanie planera misji lub inna zmiana pylonów, np. z Zeusa lub skryptu, nie dotrze do wszystkich komputerów, aby nikt nie mógł wsiąść i jej cofnąć. Gdy wyłączone, wejście kogoś zatrzymuje stosowanie.</Polish>
+            <Portuguese>Trava todos os assentos até que uma aplicação do planejador de missão ou qualquer outra mudança nos pilones, como do Zeus ou de um script, chegue a todas as máquinas, para que ninguém possa entrar e desfazê-la. Desativado, alguém que entrar interrompe a aplicação.</Portuguese>
+            <Russian>Блокирует все места, пока применение планировщика миссии или любая другая смена пилонов, например из Zeus или скрипта, не дойдёт до всех компьютеров, чтобы никто не мог сесть и отменить её. Если выключено, посадка другого игрока останавливает применение.</Russian>
+            <German>Sperrt alle Sitze, bis eine Anwendung des Missionsplaners oder eine andere Pylonenänderung, etwa durch Zeus oder ein Skript, alle Rechner erreicht hat, damit niemand einsteigen und sie rückgängig machen kann. Wenn aus, stoppt ein Einsteigender das Anwenden.</German>
+            <Korean>임무 계획기 적용이나 Zeus, 스크립트 등 다른 파일런 변경이 모든 컴퓨터에 전달될 때까지 모든 좌석을 잠가 아무도 탑승해 되돌릴 수 없게 합니다. 끄면 누군가 탑승할 때 적용이 중지됩니다.</Korean>
+            <Japanese>ミッションプランナーの適用や、Zeusやスクリプトなどによるその他のパイロン変更がすべてのマシンに届くまで、すべての座席をロックし、誰も搭乗して取り消せないようにします。オフの場合、誰かが搭乗すると適用が停止します。</Japanese>
+            <Chinesesimp>在任务规划器的应用或其他挂架更改（如来自 Zeus 或脚本）传到所有机器之前锁定所有座位，以免有人上机撤销更改。关闭时，有人上机会停止应用。</Chinesesimp>
+            <Turkish>Görev Planlayıcı uygulaması veya Zeus ya da bir betik gibi başka bir pilon değişikliği tüm makinelere ulaşana kadar tüm koltukları kilitler, böylece kimse binip geri alamaz. Kapalıyken biri binerse uygulama durur.</Turkish>
+            <Dutch>Vergrendelt alle stoelen tot een toepassing van de missieplanner of een andere pylonwijziging, zoals via Zeus of een script, alle computers heeft bereikt, zodat niemand kan instappen en die ongedaan kan maken. Uit: wie instapt, stopt het toepassen.</Dutch>
         </Key>
         <Key ID="STR_FZA_AH64_MPLANNER_REARM_NEW_PYLONS">
             <Original>Rearm New Pylons</Original>

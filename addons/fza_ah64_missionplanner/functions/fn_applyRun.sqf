@@ -643,24 +643,7 @@ private _notShown = {
 };
 // Pylon and gun changes can take seconds to reach other machines. Whoever takes the turret before then brings what
 // their machine has, and the rest are lost. This compares the owner with another machine.
-private _settled = {
-    fza_mplanner_otherState = nil;
-    switch (true) do {
-        case (!local _heli): {["fza_mplanner_askState", [_heli, player], _heli] call CBA_fnc_targetEvent};
-        case (!isServer): {["fza_mplanner_askState", [_heli, player]] call CBA_fnc_serverEvent};
-        default {
-            private _other = (allPlayers select {_x != player && {!(_x isKindOf "HeadlessClient_F")}}) param [0, objNull];
-            if (isNull _other) then {
-                fza_mplanner_otherState = [_heli] call fza_mplanner_fnc_loadoutState;
-            } else {
-                ["fza_mplanner_askState", [_heli, player], _other] call CBA_fnc_targetEvent;
-            };
-        };
-    };
-    private _asked = diag_tickTime;
-    waitUntil {uiSleep 0.05; !isNil "fza_mplanner_otherState" || {diag_tickTime - _asked > 2}};
-    (missionNamespace getVariable ["fza_mplanner_otherState", []]) isEqualTo ([_heli] call fza_mplanner_fnc_loadoutState)
-};
+private _settled = {[_heli, player] call fza_mplanner_fnc_loadoutShown};
 if (_gunSent || {_slotsSent isNotEqualTo []}) then {
     private _from = diag_tickTime;
     private _told = false;
