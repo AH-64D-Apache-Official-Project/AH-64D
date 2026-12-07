@@ -19,9 +19,24 @@ fza_weapons_executeHandler = addMissionEventHandler ["EachFrame", {call fza_fnc_
 // here is checked the frame after (fza_weapons_fnc_init); this also covers changes from elsewhere.
 fza_weapons_pylonStuck = [objNull, 0, false];
 fza_weapons_pylonCheckHandler = [{
+    private _helis = entities [["fza_ah64base"], [], false, true];
     {
         if (local _x) then {[_x] call fza_fnc_weaponPylonCheckValid};
-    } forEach (entities [["fza_ah64base"], [], false, true]);
+    } forEach _helis;
+
+    // A player CPG with nobody in the pilot's seat is given the aircraft once he has the CPG's turret, as when he takes
+    // the flight controls. Arma leaves it with the server or the last pilot, and pylons only change where it and the
+    // CPG's turret are local.
+    if (isServer) then {
+        {
+            private _cpg = gunner _x;
+            private _to = owner _cpg;
+            if (isPlayer _cpg && {alive _cpg} && {!alive driver _x} && {owner _x != _to} && {(_x turretOwner [0]) == _to}) then {
+                private _done = _x setOwner _to;
+                [1, format ["aircraft handed to the CPG %1: %2", name _cpg, _done]] call fza_fnc_weaponLog;
+            };
+        } forEach _helis;
+    };
 
     // Pylons still on the pilot's turret after three checks can't be moved (the aircraft and the CPG's turret are on two
     // machines): the crew is told once

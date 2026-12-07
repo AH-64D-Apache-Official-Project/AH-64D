@@ -12,7 +12,9 @@ Description:
 
     Run every second for each aircraft by the machine it is local to. Pylons only change where
     the aircraft and the CPG's turret are local to one machine: with them on two, a change is
-    undone, or the pylon magazines are lost on every machine.
+    undone, or the pylon magazines are lost on every machine. Nothing is changed while the crew's
+    machines are still taking their seats at mission start, or in the first second after this
+    machine got the aircraft.
 
 Parameters:
     _heli - The helicopter to validate
@@ -26,11 +28,17 @@ Author:
 ---------------------------------------------------------------------------- */
 #define ANY(_arr, _pred) (( _arr ) findIf ( _pred ) != -1)
 #define WEP_TYPE(_mag) (if ((_mag) == "") then {""} else {getText (configFile >> "cfgMagazines" >> (_mag) >> "fza_pylonType")})
-params["_heli"];
+params [["_heli", objNull, [objNull]]];
 
-if (_heli getVariable ["fza_mplanner_rearming", false]) exitWith {};
+if (isNull _heli || {is3DEN} || {_heli getVariable ["fza_mplanner_rearming", false]}) exitWith {};
 
 if !(local _heli && {_heli turretLocal [0]}) exitWith {};
+// At mission start the players' machines take their seats a moment after the server, and a pylon change made before
+// then reaches them as they do: every pylon loses its rounds
+if (isMultiplayer && {time < 5} && {[driver _heli, gunner _heli] findIf {isPlayer _x || {_x in playableUnits}} != -1}) exitWith {};
+// The aircraft can go straight back, as when a pilot gets in while the server hands it to a lone CPG; a change made in
+// that moment leaves the pylon magazines on both turrets
+if (diag_tickTime - (_heli getVariable ["fza_weapons_localSince", -1e6]) < 1) exitWith {};
 
 // Seen in the magazines: getAllPylonsInfo shows a pylon's turret as changed only on the machine that changed it
 if ((magazinesAllTurrets _heli) findIf {(_x # 1) in [[-1], []] && {WEP_TYPE(_x # 0) != ""}} != -1) then {

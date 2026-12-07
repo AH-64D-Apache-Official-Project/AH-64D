@@ -52,6 +52,14 @@ if (!(_heli getVariable ["fza_ah64_weaponsInitialised", false]) && local _heli) 
     _heli setVariable ["fza_ah64_wasRec_cpg", [WAS_WEAPON_NONE, 0, objNull], true];
 };
 
+// In Eden the pylons are kept on the gunner's turret in the mission itself
+if (is3DEN) exitWith {
+    if !(_heli getVariable ["fza_weapons_edenHandler", false]) then {
+        _heli setVariable ["fza_weapons_edenHandler", true];
+        _heli addEventHandler ["AttributesChanged3DEN", {[_this # 0] call fza_weapons_fnc_edenPylonTurrets}];
+    };
+};
+
 // Pylons set to the pilot in Eden, moved while one machine still has the aircraft and the CPG's turret
 [_heli] call fza_fnc_weaponPylonCheckValid;
 
@@ -69,5 +77,9 @@ if !(_heli getVariable ["fza_weapons_pylonChangedHandler", false]) then {
             _this setVariable ["fza_weapons_pylonCheckDue", false];
             [_this] call fza_fnc_weaponPylonCheckValid;
         }, _heli] call CBA_fnc_execNextFrame;
+    }];
+    _heli addEventHandler ["Local", {
+        params ["_heli", "_isLocal"];
+        if (_isLocal) then {_heli setVariable ["fza_weapons_localSince", diag_tickTime]};
     }];
 };

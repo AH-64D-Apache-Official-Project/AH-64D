@@ -15,6 +15,7 @@ class CfgFunctions
         tag = "fza_weapons";
         class functions {
             file = "\fza_ah64_weapons\functions";
+            class edenPylonTurrets {R;};
             class init {R;};
             class jettisonAll {R;};
         };
