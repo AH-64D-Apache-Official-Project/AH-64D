@@ -22,6 +22,7 @@ class CfgFunctions
             class loadoutState {};
             class missionSave {};
             class pageEvent {};
+            class pylonTurrets {};
             class pylonWeapons {};
             class savesChanged {};
             class sources {};

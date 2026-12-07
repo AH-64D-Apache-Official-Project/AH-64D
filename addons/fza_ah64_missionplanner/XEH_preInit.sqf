@@ -145,6 +145,8 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
     _heli setVariable ["fza_mplanner_rearming", false];
     // With the turret elsewhere, a change here would be undone
     if (_heli turretLocal [0]) then {
+        // Pylons the plan kept as they were are still on the pilot's turret if they were set there
+        [_heli] call fza_mplanner_fnc_pylonTurrets;
         [_heli] call fza_fnc_weaponPylonCheckValid;
         // The check can change pylons too
         [_heli] call fza_mplanner_fnc_pylonWeapons;

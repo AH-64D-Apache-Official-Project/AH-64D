@@ -435,7 +435,15 @@ private _ownerReady = {
     waitUntil {uiSleep 0.05; !isNil "fza_mplanner_ownerReady" || {diag_tickTime - _asked > 2}};
     missionNamespace getVariable ["fza_mplanner_ownerReady", false]
 };
-if ((_steps findIf {(_x # 0) in ["gunEmpty", "iafs", "gun", "pylon"]}) != -1 && {!(call _ownerReady)}) then {
+// Pylons set to the pilot's station (Eden, Zeus, a script) are put on the gunner's at the end (fza_mplanner_fnc_pylonTurrets),
+// which also needs the gunner's turret where the aircraft is
+private _onPilot = (magazinesAllTurrets _heli) findIf {
+    (_x # 1) in [[-1], []] && {getText (configFile >> "CfgMagazines" >> (_x # 0) >> "fza_pylonType") != ""}
+} != -1;
+if (_onPilot) then {
+    ["log", [["level", "info"], ["text", "Pylons set to the pilot's station are moved to the gunner's."]]] call _send;
+};
+if ((_onPilot || {(_steps findIf {(_x # 0) in ["gunEmpty", "iafs", "gun", "pylon"]}) != -1}) && {!(call _ownerReady)}) then {
     ["log", [["level", "info"], ["text", "Waiting for the gunner's station to be ready."]]] call _send;
     private _from = diag_tickTime;
     private _ready = false;
