@@ -684,6 +684,23 @@
             <Turkish>ANA SILAH GÜVENLİK</Turkish>
             <Dutch>MASTER ARM VEILIG</Dutch>
         </Key>
+        <Key ID="STR_FZA_AH64_PYLONS_ON_PILOT">
+            <Original>The pylons are set to the pilot's station: rockets and missiles can't fire until one crew member gets out. They then move to the gunner's station.</Original>
+            <English>The pylons are set to the pilot's station: rockets and missiles can't fire until one crew member gets out. They then move to the gunner's station.</English>
+            <Czech>Pylony jsou nastaveny na stanoviště pilota: rakety a střely nelze odpálit, dokud jeden člen posádky nevystoupí. Poté se přesunou na stanoviště střelce.</Czech>
+            <French>Les pylônes sont attribués au poste du pilote : roquettes et missiles ne peuvent pas tirer tant qu'un membre d'équipage n'est pas descendu. Ils passent ensuite au poste du tireur.</French>
+            <Spanish>Los pilones están asignados al puesto del piloto: los cohetes y misiles no pueden disparar hasta que un tripulante baje. Después pasan al puesto del artillero.</Spanish>
+            <Italian>I piloni sono assegnati alla postazione del pilota: razzi e missili non possono sparare finché un membro dell'equipaggio non scende. Poi passano alla postazione del cannoniere.</Italian>
+            <Polish>Pylony są przypisane do stanowiska pilota: rakiety i pociski nie mogą zostać odpalone, dopóki jeden członek załogi nie wysiądzie. Potem przechodzą na stanowisko strzelca.</Polish>
+            <Portuguese>Os pilones estão atribuídos ao posto do piloto: foguetes e mísseis não podem disparar até que um tripulante saia. Depois passam para o posto do artilheiro.</Portuguese>
+            <Russian>Пилоны назначены на место пилота: НАР и ракеты не могут быть запущены, пока один из членов экипажа не выйдет. Затем они переходят на место оператора.</Russian>
+            <German>Die Pylonen sind dem Pilotenplatz zugewiesen: Raketen und Flugkörper können erst feuern, wenn ein Besatzungsmitglied aussteigt. Dann wechseln sie zum Schützenplatz.</German>
+            <Korean>파일런이 조종사석에 지정되어 있습니다: 승무원 한 명이 내릴 때까지 로켓과 미사일을 발사할 수 없습니다. 그 후 사수석으로 옮겨집니다.</Korean>
+            <Japanese>パイロンが操縦士席に割り当てられています：乗員の一人が降りるまでロケットとミサイルは発射できません。その後、射手席に移ります。</Japanese>
+            <Chinesesimp>挂架被分配给驾驶员座位：在一名机组人员下机之前，火箭弹和导弹无法发射。之后将转移到射手座位。</Chinesesimp>
+            <Turkish>Pilonlar pilot istasyonuna atanmış: bir mürettebat inene kadar roket ve füzeler ateşlenemez. Ardından nişancı istasyonuna geçerler.</Turkish>
+            <Dutch>De pylonen zijn toegewezen aan de pilotenplaats: raketten en geleide wapens kunnen pas vuren als een bemanningslid uitstapt. Daarna gaan ze naar de schuttersplaats.</Dutch>
+        </Key>
         <Key ID="STR_FZA_AH64_PYLON_INHIBIT">
             <Original>Pylon Inhibit</Original>
             <English>Pylon Inhibit</English>

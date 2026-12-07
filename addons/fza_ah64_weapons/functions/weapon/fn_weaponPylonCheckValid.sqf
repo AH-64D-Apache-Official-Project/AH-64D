@@ -6,8 +6,13 @@ Description:
 
     The following checks are done:
 
+    * Pylons on the pilot's turret (set in Eden, Zeus or a script) are moved to the CPG's
     * On any pylon, either rockets, hellfires or none are selected. If both, remove rockets
     * Ensure all rocket zones have consistent munitions types.
+
+    Run every second for each aircraft by the machine it is local to. Pylons only change where
+    the aircraft and the CPG's turret are local to one machine: with them on two, a change is
+    undone, or the pylon magazines are lost on every machine.
 
 Parameters:
     _heli - The helicopter to validate
@@ -25,25 +30,36 @@ params["_heli"];
 
 if (_heli getVariable ["fza_mplanner_rearming", false]) exitWith {};
 
-if !(local _heli) exitWith {};
+if !(local _heli && {_heli turretLocal [0]}) exitWith {};
 
-{ 
-    _x params ["_pylId", "", "_pylTurr", "_pylMag", "_pylAmmo"]; 
-    if (_pylTurr isNotEqualTo [0]) then { 
-        systemChat "Apache Pylon Issue: The pylons must be loaded from the gunner position, not the pilot. Attempting to move pylons to gunner...";
-        [[_heli, _pylId, _pylMag, _pylAmmo], { 
-            params["_heli", "_pylId", "_pylMag", "_pylAmmo"]; 
-
-            _heli setPylonLoadout [_pylId, _pylMag, true, [0]]; 
-            _heli setAmmoOnPylon [_pylId, _pylAmmo]; 
-        }] remoteExec ["call", crew _heli];
-    }; 
-} forEach getAllPylonsInfo _heli;
+// Seen in the magazines: getAllPylonsInfo shows a pylon's turret as changed only on the machine that changed it
+if ((magazinesAllTurrets _heli) findIf {(_x # 1) in [[-1], []] && {WEP_TYPE(_x # 0) != ""}} != -1) then {
+    {
+        _x params ["_pylId", "", "", "_pylMag", "_pylAmmo"];
+        if (_pylMag != "") then {
+            _heli setPylonLoadout [_pylId, _pylMag, true, [0]];
+            _heli setAmmoOnPylon [_pylId, _pylAmmo];
+        };
+    } forEach getAllPylonsInfo _heli;
+    // A pylon moved by the pilot's machine with the CPG's turret elsewhere is also put back on the CPG's turret by its
+    // owner, so its magazine is on both; the one left on the pilot's turret is on no pylon
+    {
+        _x params ["_mag", "_path"];
+        if (_path in [[-1], []] && {WEP_TYPE(_mag) != ""}) then {_heli removeMagazinesTurret [_mag, [-1]]};
+    } forEach magazinesAllTurrets _heli;
+    {
+        if (_x isKindOf ["fza_hydra70", configFile >> "CfgWeapons"] || {_x isKindOf ["fza_hellfire", configFile >> "CfgWeapons"]}) then {
+            _heli removeWeaponTurret [_x, [-1]];
+        };
+    } forEach (_heli weaponsTurret [-1]);
+    _heli setVariable ["fza_ah64_pylonsLastCheckMags", nil];
+    [1, "pylons on the pilot's turret moved to the CPG's"] call fza_fnc_weaponLog;
+};
 
 _mags = getPylonMagazines _heli;
 _magTypes = _mags apply {WEP_TYPE(_x)};
 
-if (fza_ah64_pylonsLastCheckMags isEqualTo _mags) exitWith {};
+if ((_heli getVariable ["fza_ah64_pylonsLastCheckMags", []]) isEqualTo _mags) exitWith {};
 
 // On any pylon, either rockets, hellfires or none are selected. If both, remove rockets
 for "_i" from 0 to 15 step 4 do {
@@ -119,4 +135,4 @@ _rocketZones = [_zoneA, _zoneB, _zoneC, _zoneD, _zoneE];
     } forEach _indices;
 } forEach _rocketZones;
 
-fza_ah64_pylonsLastCheckMags = _mags;
+_heli setVariable ["fza_ah64_pylonsLastCheckMags", _mags];

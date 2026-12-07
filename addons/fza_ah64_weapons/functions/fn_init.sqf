@@ -51,3 +51,23 @@ if (!(_heli getVariable ["fza_ah64_weaponsInitialised", false]) && local _heli) 
     _heli setVariable ["fza_ah64_wasRec_plt", [WAS_WEAPON_NONE, 0, objNull], true];
     _heli setVariable ["fza_ah64_wasRec_cpg", [WAS_WEAPON_NONE, 0, objNull], true];
 };
+
+// Pylons set to the pilot in Eden, moved while one machine still has the aircraft and the CPG's turret
+[_heli] call fza_fnc_weaponPylonCheckValid;
+
+// Any pylon change made on this machine (Zeus Enhanced, ACE, a script) is checked the frame after, once a frame. Other
+// machines' changes, and their syncs here, also fire it; the check only acts where the aircraft is local.
+if !(_heli getVariable ["fza_weapons_pylonChangedHandler", false]) then {
+    _heli setVariable ["fza_weapons_pylonChangedHandler", true];
+    // An engine event HEMTT 1.23 doesn't list
+    private _event = "PylonChanged";
+    _heli addEventHandler [_event, {
+        params ["_heli"];
+        if (!local _heli || {_heli getVariable ["fza_weapons_pylonCheckDue", false]}) exitWith {};
+        _heli setVariable ["fza_weapons_pylonCheckDue", true];
+        [{
+            _this setVariable ["fza_weapons_pylonCheckDue", false];
+            [_this] call fza_fnc_weaponPylonCheckValid;
+        }, _heli] call CBA_fnc_execNextFrame;
+    }];
+};
