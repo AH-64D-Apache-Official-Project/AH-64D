@@ -381,7 +381,7 @@ private _main = missionNamespace getVariable ["fza_mplanner_applyScript", script
     _heli setVariable ["fza_mplanner_applyUntil", CBA_missionTime + 20, true];
 }, 5, [_heli, _main, !isNull _main, player]] call CBA_fnc_addPerFrameHandler;
 ["fza_mplanner_watchApply", [_heli]] call CBA_fnc_serverEvent;
-if (["fza_mplanner_lockSeatsOnApply", true] call _setting) then {
+if (["fza_mplanner_lockSeatsOnPylonChange", true] call _setting) then {
     ["fza_mplanner_lockSeats", [_heli, true], _heli] call CBA_fnc_targetEvent;
 };
 

@@ -28,7 +28,7 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
     _cat, [1, 50, 8, 0], 1
 ] call CBA_fnc_addSetting;
 
-["fza_mplanner_lockSeatsOnApply", "CHECKBOX",
+["fza_mplanner_lockSeatsOnPylonChange", "CHECKBOX",
     [(localize "STR_FZA_AH64_MPLANNER_LOCK_SEATS"), (localize "STR_FZA_AH64_MPLANNER_LOCK_SEATS_DESC")],
     _cat, true, 1
 ] call CBA_fnc_addSetting;
@@ -62,14 +62,15 @@ private _cat = ["AH-64D Official Project", "Mission Planner"];
 }] call CBA_fnc_addEventHandler;
 
 // What another machine shows on the aircraft (fza_mplanner_fnc_loadoutShown), sent back to the asking machine through
-// an object local to it
+// an object local to it, with the ask's number and the target's place in it
 ["fza_mplanner_askState", {
-    params ["_heli", "_replyTo"];
-    ["fza_mplanner_state", [_heli, [_heli] call fza_mplanner_fnc_loadoutState], _replyTo] call CBA_fnc_targetEvent;
+    params ["_heli", "_replyTo", "_id", "_index"];
+    ["fza_mplanner_state", [_heli, _id, _index, [_heli] call fza_mplanner_fnc_loadoutState], _replyTo] call CBA_fnc_targetEvent;
 }] call CBA_fnc_addEventHandler;
 ["fza_mplanner_state", {
-    params ["_heli", "_state"];
-    _heli setVariable ["fza_mplanner_otherState", _state];
+    params ["_heli", "_id", "_index", "_state"];
+    (_heli getVariable ["fza_mplanner_answers", []]) params [["_want", -1], ["_answers", []]];
+    if (_id isEqualTo _want && {_index isEqualType 0} && {_index >= 0} && {_index < count _answers}) then {_answers set [_index, _state]};
 }] call CBA_fnc_addEventHandler;
 
 // Any pylon change made where the aircraft and the gunner's turret are local (Zeus, a script, the pylon check) locks
