@@ -140,6 +140,7 @@ class Controls {
         rest         = 1;
         wraps        = 1;
         networked    = 1;
+        crew[]       = {"pilot"};    //the CPG cannot reach it
         class Positions {
             class Off { displayName = "Parking Brake - Release"; value = 0; };
             class On  { displayName = "Parking Brake - Set";     value = 1; };
@@ -153,6 +154,7 @@ class Controls {
         rest         = 1;
         wraps        = 1;
         networked    = 1;
+        crew[]       = {"pilot", "copilot"};
         class Positions {
             class Unlock { displayName = "Tail Wheel Lock - Unlock"; value = 0; };
             class Lock   { displayName = "Tail Wheel Lock - Lock";   value = 1; };
