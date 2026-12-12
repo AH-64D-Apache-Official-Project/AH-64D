@@ -26,7 +26,8 @@ _ticker = 2;
 if !(alive _heli && (player == driver _heli || player == gunner _heli) && (vehicle player) isKindOf "fza_ah64base" && _heli getVariable ["fza_ah64_aircraftInitialised",false]) exitWith {};
 
 // Draw3D also fires for each render-to-texture pass (PNVS, TADS), where the camera commands describe that camera, not the
-// player's view. Skipped by the camera points in the RenderTargets config, except heads down where the player's camera is at the TADS
+// player's view. Skipped by the camera points in the RenderTargets config and the TADS cameras (fza_ihadss_fnc_tadsCamera),
+// except heads down where the player's camera is at the TADS
 private _rtPass = false;
 if (cameraView != "GUNNER") then {
     private _rtPoints = missionNamespace getVariable ("fza_ah64_rtPoints_" + typeOf _heli);
@@ -35,9 +36,16 @@ if (cameraView != "GUNNER") then {
         missionNamespace setVariable ["fza_ah64_rtPoints_" + typeOf _heli, _rtPoints];
     };
     private _camPos = positionCameraToWorld [0, 0, 0];
-    _rtPass = _rtPoints findIf {_camPos distance (_heli modelToWorldVisual (_heli selectionPosition [_x, "Memory"])) < 0.25} != -1;
+    private _camASL = AGLToASL _camPos;
+    _rtPass = _rtPoints findIf {_camPos distance (_heli modelToWorldVisual (_heli selectionPosition [_x, "Memory"])) < 0.25} != -1
+        || {(values (missionNamespace getVariable ["fza_ihadss_tadsCameras", createHashMap])) findIf {
+            !isNull _x && {(getPosASLVisual _x) vectorDistance _camASL < 0.25}
+        } != -1};
 };
 if _rtPass exitWith {};
+
+// From here on the camera commands describe this frame, not the last (fza_ihadss_fnc_tadsLos)
+fza_ah64_drawnFrame = diag_frameNo;
 
 {
     [_heli] call _x;

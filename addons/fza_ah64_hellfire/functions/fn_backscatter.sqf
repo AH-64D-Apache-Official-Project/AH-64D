@@ -44,9 +44,7 @@ _result = call {
     private _spot = [_heli] call fza_hellfire_fnc_salFindLaserDesignation;
     if (isNil "_spot") exitWith {false};
 
-    ([_heli] call fza_ihadss_fnc_tadsLos) params ["_losPos", "_losDir"];
-    private _tadsPos = _heli modelToWorldVisualWorld _losPos;
-    private _tadsDir = _heli vectorModelToWorldVisual _losDir;
+    ([_heli] call fza_ihadss_fnc_tadsLos) params ["_tadsPos", "_tadsDir"];
     private _toSpot  = _tadsPos vectorFromTo _spot;
     if (acos ((_toSpot vectorDotProduct _tadsDir) min 1) > BACKSCATTER_OFF_LOS) exitWith {true};
 

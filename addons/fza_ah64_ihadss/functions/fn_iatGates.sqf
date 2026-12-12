@@ -42,7 +42,7 @@ if (_state == IAT_SIZING) then {
 if (_state in [IAT_STOP, IAT_SIZING]) exitWith {
     if (_stopGate isEqualTo []) then {_stopGate = [IAT_GATE_MAX, IAT_GATE_MAX]};
     [
-        _heli modelToWorldVisualWorld (_losPos vectorAdd (_losDir vectorMultiply 1000)),
+        _losPos vectorAdd (_losDir vectorMultiply 1000),
         _stopGate apply {_x * _fov * 1000}
     ]
 };
@@ -55,7 +55,7 @@ private _fit = {
     params ["_at", "_size"];
     private _t = (CBA_missionTime - _started) / IAT_GATE_TIME;
     if (_t >= 1) exitWith {[_at, _size]};
-    private _from = _gate0 * _fov * (_at vectorDistance (_heli modelToWorldVisualWorld _losPos));
+    private _from = _gate0 * _fov * (_at vectorDistance _losPos);
     [_at, _size apply {_from + (_x - _from) * (_t max 0)}]
 };
 if (isNull _obj) exitWith {[_pos, _half] call _fit};

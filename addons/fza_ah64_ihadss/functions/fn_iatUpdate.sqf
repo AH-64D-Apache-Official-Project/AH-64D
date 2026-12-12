@@ -92,6 +92,7 @@ if (_pos isEqualTo [] || {_now - _checkedAt >= IAT_CHECK_EVERY}) then {
         if (_state == IAT_TRACK) then {
             if (_lastPos isEqualTo []) then {_lastPos = _pos};
             _state = IAT_COAST;
+            _vel   = _lastVel;
             [_heli, "fza_ah64_iat", [IAT_COAST, _gate0, _obj, _trackPoint, _lastPos, _lastVel, _lastSeen, _half, _startedAt, [], _ofs]] call fza_fnc_updateNetworkGlobal;
         } else {
             if (_now - _lastSeen > IAT_REACQUIRE || {_lastPos isEqualTo []}) then {_state = IAT_STOP};
@@ -123,12 +124,13 @@ if (_state == IAT_STOP || {_pos isEqualTo []}) exitWith {
     []
 };
 
-// The turret trails a moving point, so it is commanded ahead of the target by the target's motion relative to the
-// aircraft over the lead time (fza_ihadss_iatLead overrides it to tune)
+// The turret trails its command, so it is commanded ahead of the target by the target's motion and the aircraft's, each
+// over its own lead time (fza_ihadss_iatLead overrides the aircraft's to tune)
 private _targetVel = if (_state == IAT_COAST) then {_vel} else {
     if (isNull _obj || {_trackPoint isNotEqualTo []}) then {[0, 0, 0]} else {velocity _obj}
 };
-_pos = _pos vectorAdd ((_targetVel vectorDiff velocity _heli) vectorMultiply (missionNamespace getVariable ["fza_ihadss_iatLead", IAT_LEAD]));
+_pos = _pos vectorAdd (_targetVel vectorMultiply IAT_LEAD_TARGET)
+    vectorDiff ((velocity _heli) vectorMultiply (missionNamespace getVariable ["fza_ihadss_iatLead", IAT_LEAD]));
 private _rel = _heli vectorWorldToModelVisual (_pos vectorDiff _tadsPos);
 _rel params ["_rx", "_ry", "_rz"];
 private _az = _rx atan2 _ry;
@@ -169,8 +171,7 @@ if (_ofs) then {
         };
     };
     // Held to half of where the gates would reach the edge of the field of view (fza_ihadss_fnc_iatGates)
-    ([_heli] call fza_ihadss_fnc_tadsLos) params ["", "_losDir"];
-    private _los   = _heli vectorModelToWorldVisual _losDir;
+    ([_heli] call fza_ihadss_fnc_tadsLos) params ["", "_los"];
     private _right = vectorNormalized (_los vectorCrossProduct (_heli vectorModelToWorldVisual [0, 0, 1]));
     (([_heli, _right, _right vectorCrossProduct _los] call fza_ihadss_fnc_iatGates) param [1, [0, 0]]) params ["_gateAz", "_gateEl"];
     private _dist  = (vectorMagnitude _rel) max 1;
