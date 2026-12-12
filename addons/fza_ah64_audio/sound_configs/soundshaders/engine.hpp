@@ -182,7 +182,7 @@ class fza_ah64_Starter_Ext_SoundShader
 	{
 
 		{
-			"\fza_ah64_audio\audio\Engine\Env\share\Engine_Starter.wss",
+			"\fza_ah64_audio\audio\Engine\Env\share\Engine_Starter_Int.ogg",
 			1
 		}
 	};
@@ -203,7 +203,19 @@ class fza_ah64_Turbine_Starter_Ext_SoundShader: fza_ah64_Starter_Ext_SoundShader
 	{
 
 		{
-			"\fza_ah64_audio\audio\Engine\Env\share\Engine_Turbine_Starter.ogg",
+			"\fza_ah64_audio\audio\Engine\Env\share\Engine_Turbine_Starter_Int.ogg",
+			1
+		}
+	};
+	volume=QUOTE(camext*EXT_VOL_CONTROLLER);
+};
+class fza_ah64_Startup_Ext_SoundShader: fza_ah64_Starter_Ext_SoundShader
+{
+	samples[]=
+	{
+
+		{
+			"\fza_ah64_audio\audio\Engine\Env\share\Engine_Start_Int.ogg",
 			1
 		}
 	};
@@ -215,7 +227,7 @@ class fza_ah64_Shutdown_Ext_SoundShader: fza_ah64_Starter_Ext_SoundShader
 	{
 
 		{
-			"\fza_ah64_audio\audio\Engine\Env\share\Engine_Shutdown.ogg",
+			"\fza_ah64_audio\audio\Engine\Env\share\Engine_Shutdown_Int.ogg",
 			1
 		}
 	};

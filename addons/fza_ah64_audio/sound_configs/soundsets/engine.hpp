@@ -1,7 +1,7 @@
 // -APU
 class fza_APUStartUp_Ext_SoundSet: fza_Standard_External_Base
 {
-	soundshaders[] = 
+	soundshaders[] =
 	{
 		"fza_APUStartUp_Ext_SoundShader"
 	};
@@ -11,7 +11,7 @@ class fza_APUStartUp_Ext_SoundSet: fza_Standard_External_Base
 };
 class fza_APUShutdown_Ext_SoundSet: fza_Standard_External_Base
 {
-	soundshaders[] = 
+	soundshaders[] =
 	{
 		"fza_APUShutdown_Ext_SoundShader"
 	};
@@ -21,7 +21,7 @@ class fza_APUShutdown_Ext_SoundSet: fza_Standard_External_Base
 };
 class fza_APUSoundLoop_Ext_SoundSet: fza_Standard_External_Base
 {
-	soundshaders[] = 
+	soundshaders[] =
 	{
 		"fza_APUSoundLoop_Ext_SoundShader"
 	};
@@ -126,6 +126,19 @@ class fza_ah64_Turbine_Starter_Ext_Right_SoundSet: fza_ah64_Turbine_Starter_Ext_
 {
 	playTrigger="(-CustomSoundController6) max 0";
 };
+class fza_ah64_Startup_Ext_Left_SoundSet: fza_ah64_Trigger_Ext_SoundSet_Base
+{
+	soundshaders[]=
+	{
+		"fza_ah64_Startup_Ext_SoundShader"
+	};
+	volumeFactor=1;
+	playTrigger="CustomSoundController10";
+};
+class fza_ah64_Startup_Ext_Right_SoundSet: fza_ah64_Startup_Ext_Left_SoundSet
+{
+	playTrigger="CustomSoundController12";
+};
 class fza_ah64_Shutdown_Ext_Left_SoundSet: fza_ah64_Trigger_Ext_SoundSet_Base
 {
 	soundshaders[]=
@@ -220,7 +233,7 @@ class fza_ah64_Shutdown_Int_Right_SoundSet: fza_ah64_Shutdown_Int_Left_SoundSet
 // -APU
 class fza_APUStartUp_Int_SoundSet: fza_Internal_Base
 {
-	soundshaders[] = 
+	soundshaders[] =
 	{
 		"fza_APUStartUp_Int_SoundShader"
 	};
@@ -230,7 +243,7 @@ class fza_APUStartUp_Int_SoundSet: fza_Internal_Base
 };
 class fza_APUShutdown_Int_SoundSet: fza_Internal_Base
 {
-	soundshaders[] = 
+	soundshaders[] =
 	{
 		"fza_APUShutdown_Int_SoundShader"
 	};
@@ -240,7 +253,7 @@ class fza_APUShutdown_Int_SoundSet: fza_Internal_Base
 };
 class fza_ApuSoundLoop_Int_SoundSet: fza_Internal_Base
 {
-	soundshaders[] = 
+	soundshaders[] =
 	{
 		"fza_ApuSoundLoop_Int_SoundShader"
 	};
@@ -248,7 +261,7 @@ class fza_ApuSoundLoop_Int_SoundSet: fza_Internal_Base
 };
 class fza_BattLoop_Int_SoundSet: fza_Internal_Base
 {
-	soundshaders[] = 
+	soundshaders[] =
 	{
 		"fza_BattLoop_Int_SoundShader"
 	};
