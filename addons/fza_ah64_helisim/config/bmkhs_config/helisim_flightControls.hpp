@@ -53,9 +53,6 @@
     pidAutoPedalHdg[]   = {0.0400, 0.0080, 0.0400, 1.00};
     pidAutoPedalNtt[]   = {0.1200, 0.0320, 0.0400, 1.00};
     pidAutoPedalAero[]  = {2.4000, 8.0000, 0.0300, 0.50};
-    pidAutoPedalTaxi[]  = {0.0400, 0.0080, 0.0080, 1.00};
-    //Heading hold on the wheels under 10 kt: pedal per deg of heading error
-    pidAutoPedalTaxiHdg[] = {0.2000, 0.1200, 0.0400, 1.00};
     //Keyboard auto taxi: cyclic per kt of taxi speed error
     pidAutoTaxi[]       = {0.05144, 0.01029, 0.0000, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic
