@@ -1,5 +1,5 @@
-// Inline the CSS, the MPD font, the icon atlas, the shared point layer and the script into the HTML TSD and ASE pages -
-// the browser control cannot resolve relative paths inside a PBO
+// Inline the CSS, the MPD font, the icon atlas, the FCR picture scripts, the shared point layer and the script into the
+// HTML TSD and ASE pages - the browser control cannot resolve relative paths inside a PBO
 
 fn inline_tag(html, tag, replacement, page) {
     if !html.contains(tag) {
@@ -11,6 +11,7 @@ fn inline_tag(html, tag, replacement, page) {
 
 let addons = HEMTT_VFS.join("addons");
 let ui = addons.join("fza_ah64_mpd").join("ui");
+let fcr_shared = addons.join("fza_ah64_fcr").join("ui").join("shared");
 
 let font = addons.join("fza_ah64_ihadss").join("ui").join("font").join("BMKApacheFont.b64").open_file().read();
 font.trim();
@@ -19,14 +20,17 @@ let font_face = "@font-face { font-family: BMKApacheFont; src: url(data:font/ttf
 // [folder and page name, the CSS's font tag, [[a script tag's src, its folder, its file], ...]]
 let pages = [
     ["tsd", "/*@TSD_FONT@*/", [
-        ["tsd_icon_data.js", "tsd", "tsd_icon_data.js"],
-        ["../shared/mpd_points.js", "shared", "mpd_points.js"],
-        ["tsd.js", "tsd", "tsd.js"]
+        ["fcr/fcr_rmap_view.js", fcr_shared, "fcr_rmap_view.js"],
+        ["fcr/fcr_tpm_view.js", fcr_shared, "fcr_tpm_view.js"],
+        ["fcr/fcr_video_layer.js", fcr_shared, "fcr_video_layer.js"],
+        ["tsd_icon_data.js", ui.join("tsd"), "tsd_icon_data.js"],
+        ["../shared/mpd_points.js", ui.join("shared"), "mpd_points.js"],
+        ["tsd.js", ui.join("tsd"), "tsd.js"]
     ]],
     ["ase", "/*@MPD_FONT@*/", [
-        ["../tsd/tsd_icon_data.js", "tsd", "tsd_icon_data.js"],
-        ["../shared/mpd_points.js", "shared", "mpd_points.js"],
-        ["ase.js", "ase", "ase.js"]
+        ["../tsd/tsd_icon_data.js", ui.join("tsd"), "tsd_icon_data.js"],
+        ["../shared/mpd_points.js", ui.join("shared"), "mpd_points.js"],
+        ["ase.js", ui.join("ase"), "ase.js"]
     ]]
 ];
 
@@ -43,7 +47,7 @@ for page in pages {
     html = inline_tag(html, "<link rel=\"stylesheet\" href=\"" + name + ".css\">", "<style>\n" + css + "\n</style>", name);
 
     for script in page[2] {
-        let js = ui.join(script[1]).join(script[2]).open_file().read();
+        let js = script[1].join(script[2]).open_file().read();
         html = inline_tag(html, "<script src=\"" + script[0] + "\"></script>", "<script>\n" + js + "\n</script>", name);
     }
 

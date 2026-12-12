@@ -35,24 +35,7 @@ private _building = objNull;
     + lineIntersectsSurfaces [_origin, _origin vectorAdd [0, 0, 20], objNull, objNull, true, 1, "GEOM", "FIRE"]
 );
 
-private _units = [];
-{
-    if (_x isKindOf "CAManBase") then {
-        _units pushBack [_x, 1];
-    } else {
-        private _veh      = _x;
-        private _armoured = _veh isKindOf "Tank" || {_veh isKindOf "Wheeled_APC_F"};
-        private _open     = _veh isKindOf "StaticWeapon";
-        {
-            private _gain = [0.5, 1] select _open;
-            if (_armoured) then {_gain = [0, 0.5] select (isTurnedOut _x)};
-            if (_gain > 0) then {_units pushBack [_x, _gain]};
-        } forEach crew _veh;
-    };
-} forEach ((ASLToAGL _origin) nearEntities [["CAManBase", "LandVehicle", "Air", "Ship"], _radius * _confine + 5]);
-
-private _local   = [];
-private _byOwner = createHashMap;
+private _victims = [];
 {
     _x params ["_unit", "_gain"];
     private _target = aimPos _unit;
@@ -74,16 +57,10 @@ private _byOwner = createHashMap;
     };
     if (_damage < 0.05) then {continue};
 
-    if (local _unit) then {
-        _local pushBack [_unit, _damage];
-    } else {
-        (_byOwner getOrDefault [owner _unit, [], true]) pushBack [_unit, _damage];
+    private _wounds = [["Body", 8], ["Head", 8], ["LeftArm", 3], ["RightArm", 3], ["LeftLeg", 3], ["RightLeg", 3]] apply {
+        [_x # 0, _damage * (_x # 1)]
     };
-} forEach _units;
+    _victims pushBack [_unit, _wounds, _damage];
+} forEach ([_origin, _radius * _confine + 5] call fza_weapons_fnc_damageTargets);
 
-if (_local isNotEqualTo []) then {
-    [_local, _source, _instigator] call fza_hellfire_fnc_blastApply;
-};
-{
-    ["fza_hellfire_blastApply", [_y, _source, _instigator], _x] call CBA_fnc_ownerEvent;
-} forEach _byOwner;
+[_victims, _source, _instigator, "explosive"] call fza_weapons_fnc_damageSend;
