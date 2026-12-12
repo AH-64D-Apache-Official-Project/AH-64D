@@ -35,7 +35,6 @@ class CfgFunctions
             class rfState                 {RECOMPILE_FLAG;};
             class blastFired              {RECOMPILE_FLAG;};
             class blastDetonate           {RECOMPILE_FLAG;};
-            class blastApply              {RECOMPILE_FLAG;};
         };
     };
 };
