@@ -2,7 +2,7 @@
 Function: fza_fnc_wasSeat
 
 Description:
-    Whether a crew station holds a weapon (fza_fnc_wasUpdate).
+    Whether a crew station holds a weapon (fza_fnc_wasState).
 
 Parameters:
     _heli   - The helicopter
@@ -18,12 +18,9 @@ Examples:
     ---
 
 Author:
-    BradMick
+    BradMick, Snow(Dryden)
 ---------------------------------------------------------------------------- */
 #include "\fza_ah64_controls\headers\systemConstants.h"
 params ["_heli", "_weapon", ["_seat", player]];
 
-_seat = [_heli, _seat] call fza_fnc_getSeat;
-!isNil "_seat"
-    && {(_heli getVariable ["fza_ah64_was", WAS_WEAPON_NONE]) == _weapon}
-    && {_seat in (_heli getVariable ["fza_ah64_wasSeats", []])}
+_weapon != WAS_WEAPON_NONE && {([_heli, _seat] call fza_fnc_wasHeld) == _weapon}

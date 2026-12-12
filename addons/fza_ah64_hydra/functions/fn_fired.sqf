@@ -26,21 +26,3 @@ if (time - (_heli getVariable ["fza_hydra_lastFired", -1]) > 0.3) then {
     _heli setVariable ["fza_ah64_rocketLaunchAt", CBA_missionTime, true];
 };
 _heli setVariable ["fza_hydra_lastFired", time];
-
-private _salvofired = (_heli getVariable "fza_ah64_salvofired") + 1;
-private _rocketsalvo = _heli getVariable "fza_ah64_rocketsalvo";
-
-if (_rocketsalvo != 99) then {
-    if (_salvofired >= _rocketsalvo) then {
-        [_heli,_weapon] spawn {
-            params["_heli","_weapon"];
-            waitUntil {
-                _heli selectWeaponTurret ["fza_hydra_limit", [0], "fza_hydra_limit"];
-                inputAction "defaultAction" < 0.5
-            };
-            if (currentWeapon _heli != "fza_hydra_limit") exitWith {};
-            _heli selectWeaponTurret [_weapon, [0], _weapon];;
-        };
-    };
-    _heli setVariable ["fza_ah64_salvofired", _salvofired];
-};

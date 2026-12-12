@@ -29,7 +29,10 @@ private _seekerAngle = getNumber (configFile >> "CfgAmmo" >> "fza_agm114l" >> "a
 _heli getVariable "fza_ah64_fcrNts" params ["_targObj", "_targPos", "_fcrData"];
 
 private _handoffSource = "FCR";
-private _sight = [_heli, "fza_ah64_sight"] call fza_fnc_getSeatVariable;
+// The sight of the crew station firing the missiles, which may not be this machine's
+private _mslSeat = [_heli, WAS_WEAPON_MSL] call fza_fnc_wasHolder;
+if (_mslSeat == "") then {_mslSeat = "cpg"};
+private _sight = [_heli, "fza_ah64_sight", _mslSeat] call fza_fnc_getSeatVariable;
 
 if (_sight == SIGHT_TADS) then {
     _handoffSource = "TADS";

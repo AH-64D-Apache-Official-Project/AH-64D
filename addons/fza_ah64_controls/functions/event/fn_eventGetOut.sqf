@@ -21,6 +21,8 @@ Author:
 params["_heli","_role","_unit"];
 
 if (player != _unit) exitWith {};
+// A trigger still held stops now rather than when its lease runs out
+[_heli, false] call fza_fnc_weaponTrigger;
 // Leaving the seat that owns the FCR, its scan stops; the radar goes off where the aircraft is local
 // (fza_fcr_fnc_stateControl, with no owner)
 private _seat = ["", "plt", "cpg"] select ((["driver", "gunner"] find _role) + 1);

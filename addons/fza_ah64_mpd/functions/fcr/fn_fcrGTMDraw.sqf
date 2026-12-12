@@ -8,7 +8,7 @@ params ["_heli", "_mpdIndex", "_state"];
 _heli getVariable "fza_ah64_fcrState"    params ["_fcrScanState", "_fcrScanStartTime"];
 _heli getVariable "fza_ah64_fcrLastScan" params ["_dir", "_scanPos"];
 private _displayTargets = _heli getVariable "fza_ah64_fcrDisplayTargets";
-private _systemWas = _heli getVariable "fza_ah64_was";
+private _systemWas = [_heli] call fza_fnc_wasHeld;
 
 //FCR wiper
 private _fcrScanDeltaTime = CBA_missionTime - _fcrScanStartTime;

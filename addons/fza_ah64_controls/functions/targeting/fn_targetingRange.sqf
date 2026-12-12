@@ -17,7 +17,7 @@ Description:
 
     Manual and auto range with every sight; TADS also with laser and nav, FCR
     with radar, HMD with nav. In COOP rockets
-    the pilot uses the CPG's range (fza_fnc_wasUpdate).
+    the pilot uses the CPG's range (fza_fnc_wasState).
 
 Parameters:
     _heli - The helicopter
@@ -40,8 +40,8 @@ params ["_heli", "_seat"];
 _seat = [_heli, _seat] call fza_fnc_getSeat;
 if (isNil "_seat") exitWith {[RANGE_DEFAULT_CPG, "3.0", RANGE_SRC_DEFAULT]};
 
-// COOP rockets: the pilot's range and range source are the CPG's (fza_fnc_wasUpdate)
-if (_seat == "plt" && {_heli getVariable ["fza_ah64_wasCoop", false]}) then {
+// COOP rockets: the pilot's range and range source are the CPG's (fza_fnc_wasState)
+if (_seat == "plt" && {([_heli] call fza_fnc_wasState) # 2}) then {
     _seat = "cpg";
 };
 
