@@ -1,7 +1,9 @@
 #include "\fza_ah64_controls\headers\systemConstants.h"
 params ["_heli", "_mpdIndex", "_control", "_state"];
 
-if ([_heli, _mpdIndex, _control] call fza_mpd_fnc_acqHandleControl) exitWith {};
+// The rocket quantity list covers ACQ at R6 (pages\wpn\rkt.hpp), so R6 is its 24 while it is open
+private _acqShown = (_state get "selectedWeapon") != WAS_WEAPON_RKT || {(_state getOrDefault ["popOutMenu", 0]) == 0};
+if ([_heli, _mpdIndex, _control, _acqShown] call fza_mpd_fnc_acqHandleControl) exitWith {};
 
 private _selectedWeapon = _state get "selectedWeapon";
 

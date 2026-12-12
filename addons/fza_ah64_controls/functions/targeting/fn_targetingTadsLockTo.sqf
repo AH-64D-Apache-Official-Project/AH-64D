@@ -9,6 +9,9 @@ Description:
     a point 90 deg round towards it, through the nose, is commanded instead,
     so the TADS comes round the front until the point itself is in reach.
 
+    Keeps the command as fza_ihadss_tadsCommand: [frame, point commanded,
+    point asked for].
+
 Parameters:
     _heli      - The helicopter
     _target    - Position (ASL) to point at, or objNull to unlock
@@ -28,9 +31,11 @@ Author:
 params ["_heli", "_target", ["_temporary", false]];
 
 if (_target isEqualType objNull) exitWith {
+    _heli setVariable ["fza_ihadss_tadsCommand", nil];
     _heli lockCameraTo [_target, [0], _temporary];
 };
 
+private _asked   = _target;
 private _tadsPos = _heli modelToWorldVisualWorld (_heli selectionPosition "laserEnd");
 (_heli vectorWorldToModelVisual (_target vectorDiff _tadsPos)) params ["_x", "_y", "_z"];
 private _wantAz = _x atan2 _y;
@@ -43,4 +48,5 @@ if (abs (_wantAz - _az) > 90) then {
     _target = _tadsPos vectorAdd (_heli vectorModelToWorldVisual ([1000, _az + ([-90, 90] select (_wantAz > _az)), _el] call CBA_fnc_polar2vect));
 };
 
+_heli setVariable ["fza_ihadss_tadsCommand", [diag_frameNo, _target, _asked]];
 _heli lockCameraTo [_target, [0], _temporary];

@@ -131,28 +131,54 @@ if (_driveGun || _driveRkt || _driveMsl) then {
     _range = ([_heli, player] call fza_fnc_targetingRange) # 0;
 };
 
+private _rktFuze = ["", 0, 0];
 if (_driveRkt) then {
     private _inhibit = _losInhibit;
     private _block   = 0;
-    if (!_sightFixed) then {
-        // Aimed along the sight line at the crew station's range source range, not the true range to what it looks at
-        private _rktTarget = _origin vectorAdd (_losDir vectorMultiply _range);
+    // Aimed along the sight line at the crew station's range source range, not the true range to what it looks at. The
+    // payload fuzes are set from the same range, with the sights fixed forward too.
+    private _rktDir    = [_losDir, _heli vectorModelToWorldVisual [0, 1, 0]] select _sightFixed;
+    private _rktTarget = _origin vectorAdd (_rktDir vectorMultiply _range);
 
-        // The rocket's own solution through its flight, leading a moving radar target (fza_hydra_fnc_aimSolve). Solved 20
-        // times a second for its correction, which is applied to the aim point every frame. The pylons are commanded to its
-        // elevation and the steering cursor to its azimuth from the nose; the pylons still take their time to get there.
-        private _rktIndex = _firstPylonMags findIf {WEP_TYPE(_x) == "rocket"};
-        private _rktMag   = "";
-        if (_rktIndex != -1) then {_rktMag = _firstPylonMags # _rktIndex};
-        private _solution = _heli getVariable ["fza_hydra_solution", [-1, [0, 0, 0]]];
-        if (time - (_solution # 0) > 0.05) then {
-            ([_heli, _rktTarget, _targVel, _solution # 1, _rktMag] call fza_hydra_fnc_aimSolve) params ["", "_rktTof", "_correction"];
-            _solution = [time, _correction];
-            _heli setVariable ["fza_hydra_solution", _solution];
-            // The time of flight a volley is launched with (RKT TOF, fza_hydra_fnc_fired), to the tenth of a second
+    // A payload that falls onto the target is aimed at its burst, above and short of it
+    private _launchPos = _heli modelToWorldVisualWorld HYDRA_LAUNCH_POS(_heli);
+    private _rktAmmo   = getText (configFile >> "CfgWeapons" >> (_heli getVariable ["fza_ah64_selectedRocket", ""]) >> "fza_ammoType");
+    (([_rktAmmo] call fza_hydra_fnc_payloadConfig) # 0) params ["_fuzeShort", "_fuzeHeight", "_fuzeFall", "_fuzeMin", "_fuzeMax"];
+    private _airburst = !_sightFixed && {_fuzeHeight > 0} && {_range >= _fuzeMin} && {_range <= _fuzeMax};
+    private _burstAt  = [-1, ((_range max _fuzeMin) min _fuzeMax) - _fuzeShort] select (_fuzeShort > 0);
+    private _aimPos   = _rktTarget;
+    if _airburst then {
+        private _back = _launchPos vectorDiff _rktTarget;
+        _back set [2, 0];
+        _aimPos = (_rktTarget vectorAdd (_targVel vectorMultiply _fuzeFall)) vectorAdd ((vectorNormalized _back) vectorMultiply _fuzeShort);
+        _aimPos = _aimPos vectorAdd [0, 0, _fuzeHeight];
+    };
+
+    // The rocket's own solution through its flight, leading a moving radar target (fza_hydra_fnc_aimSolve). Solved 20 times
+    // a second for its correction, which is applied to the aim point every frame. The pylons are commanded to its
+    // elevation and the steering cursor to its azimuth from the nose; the pylons still take their time to get there.
+    private _rktIndex = _firstPylonMags findIf {WEP_TYPE(_x) == "rocket"};
+    private _rktMag   = "";
+    if (_rktIndex != -1) then {_rktMag = _firstPylonMags # _rktIndex};
+    private _solution = _heli getVariable ["fza_hydra_solution", [-1, [0, 0, 0], 0, "", 0]];
+    if (time - (_solution # 0) > 0.05) then {
+        ([_heli, _aimPos, _targVel, _solution # 1, _rktMag, _burstAt] call fza_hydra_fnc_aimSolve) params ["", "_rktTof", "_correction", "_burst"];
+        private _fuze = 0;
+        if (_fuzeShort > 0) then {_fuze = [_burst, _rktTof] select _airburst};
+        if _airburst then {_burstAt = _launchPos vectorDistance (_aimPos vectorAdd (_targVel vectorMultiply _rktTof))};
+        _solution = [time, _correction, _fuze, _rktAmmo, _burstAt];
+        _heli setVariable ["fza_hydra_solution", _solution];
+        // The time of flight a volley is launched with (RKT TOF, fza_hydra_fnc_fired), to the tenth of a second
+        if (!_sightFixed) then {
             [_heli, "fza_ah64_rocketSolutionTof", (round (_rktTof * 10)) / 10] call fza_fnc_updateNetworkGlobal;
         };
-        (_heli vectorWorldToModelVisual ((_heli modelToWorldVisualWorld HYDRA_LAUNCH_POS(_heli)) vectorFromTo (_rktTarget vectorAdd (_solution # 1)))) params ["_solX", "_solY", "_solZ"];
+    };
+    // To the tenth of a second and 10 m, so a moving aircraft does not send them every time
+    if ((_solution # 2) > 0) then {
+        _rktFuze = [_solution # 3, (round ((_solution # 2) * 10)) / 10, 10 * round ((_solution # 4) / 10), player];
+    };
+    if (!_sightFixed) then {
+        (_heli vectorWorldToModelVisual (_launchPos vectorFromTo (_aimPos vectorAdd (_solution # 1)))) params ["_solX", "_solY", "_solZ"];
         _rktAdjustment = _solZ atan2 (sqrt (_solX * _solX + _solY * _solY));
         [_heli, "fza_ah64_rocketSteerAz", round ((_solX atan2 _solY) * 10) / 10] call fza_fnc_updateNetworkGlobal;
 
@@ -171,6 +197,12 @@ if (_driveRkt) then {
     };
     if (!_armed) then {_inhibit = "SAFE"};
     [_heli, "fza_ah64_weaponInhibit_rkt", [_inhibit, _block, _seat]] call fza_fnc_updateNetworkGlobal;
+};
+
+// For rockets launched by another machine, with who aimed it (fza_hydra_fnc_payloadFired): from the rockets' driver,
+// cleared by the crew station stowing them
+if (_driveRkt || _stowRkt) then {
+    [_heli, "fza_ah64_rocketFuze", _rktFuze] call fza_fnc_updateNetworkGlobal;
 };
 
 if (_driveMsl) then {

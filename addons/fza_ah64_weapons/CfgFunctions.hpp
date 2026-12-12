@@ -18,6 +18,11 @@ class CfgFunctions
             class edenPylonTurrets {R;};
             class init {R;};
             class jettisonAll {R;};
+            class damageTargets {R;};
+            class damageSend {R;};
+            class damageApply {R;};
+            class damageUnit {R;};
+            class damageVehicle {R;};
         };
     };
     // The weapon action and fire functions keep the FZA tag they had in fza_ah64_controls

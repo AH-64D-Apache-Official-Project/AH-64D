@@ -38,12 +38,13 @@
     rotorDelta3[]        = {0.5,    0.5};      //pitch-flap coupling
 
     //Blade pitch ranges - min / mid / max, deg
-    rotorPitchMin[]      = {-10,    0};
+    //Main cyclic: a full stick gives the tuned simple rotor's hover moment, at ~46 kNm per deg in game
+    rotorPitchMin[]      = {-7.00,  0};
     rotorPitchMid[]      = {0,      0};
-    rotorPitchMax[]      = {20,     0};
-    rotorRollMin[]       = {-10.5,  0};
+    rotorPitchMax[]      = {7.80,   0};
+    rotorRollMin[]       = {-3.09,  0};
     rotorRollMid[]       = {0,      0};
-    rotorRollMax[]       = {7,      0};
+    rotorRollMax[]       = {2.83,   0};
     rotorCollMin[]       = {1,      -15};
     rotorCollMid[]       = {0,      0};
     rotorCollMax[]       = {19,     27};

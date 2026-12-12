@@ -51,14 +51,15 @@ switch (true) do {
         _fwd    = vectorNormalized ((_heli selectionPosition "driverview_dir") vectorDiff _camPos);
     };
     case (_target != "" || {_symbology == "TADS"}): {
-        ([_heli] call fza_ihadss_fnc_tadsLos) params ["_tadsPos", "_tadsDir"];
-        _camASL = _heli modelToWorldVisualWorld _tadsPos;
-        _fwd    = _tadsDir;
+        ([_heli] call fza_ihadss_fnc_tadsLos) params ["_tadsPos", "_tadsDir", "", "_turretDir"];
+        _camASL = _tadsPos;
+        // The NVS picture is the game's render target, on the turret
+        _fwd    = _heli vectorWorldToModelVisual ([_tadsDir, _turretDir] select (_target == "fza_ah64_tadscam_nvs"));
         _fov    = if (_target == "fza_ah64_tadscam_nvs") then {
             getNumber (configOf _heli >> "RenderTargets" >> "gunnertads_nvs" >> "View01" >> "fov")
         } else {
             (fza_ah64_tadsFOVs select (_heli getVariable ["fza_ihadss_tadsOpticsMode", _heli getTurretOpticsMode [0]]))
-                max ([0, DTV_CAMERA_MIN_FOV] select (_target == "fza_ah64_tadscam_dtv"))
+                max ([0, TADS_CAMERA_MIN_FOV] select (_target in ["fza_ah64_tadscam_dtv", "fza_ah64_tadscam_flir"]))
         };
     };
     default {
@@ -128,7 +129,7 @@ private _was  = [_heli, _symSeat] call fza_fnc_wasHeld;
 if (_flight) then {
     ["headtracker" call _ihTex, [[0, 1, 0], true] call _project, 64] call _place;
     if (_mode in ["trans", "cruise"]) then {
-        private _velWorld = _heli getVariable ["bmkhs_velWorldSpaceNoWind", [0, 0, 0]];
+        private _velWorld = _heli getVariable ["bmkhs_velWorldSpaceNoWindFiltered", [0, 0, 0]];
         if (vectorMagnitude _velWorld * MPS_TO_KNOTS > 5) then {
             ["fpv" call _ihTex, (vectorNormalized _velWorld) call _dir, 64, true] call _place;
         };

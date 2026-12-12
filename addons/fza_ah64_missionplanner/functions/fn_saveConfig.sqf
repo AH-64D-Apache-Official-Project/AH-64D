@@ -8,13 +8,15 @@ private _trimmedName = trim _name;
 if (_trimmedName isEqualTo "") exitWith {false};
 if (_stateJson isEqualTo "") exitWith {false};
 
-private _isMissionScope = toLower _scope isEqualTo "mission";
-private _key = ["fza_mplanner_saves_own", "fza_mplanner_saves_mission"] select _isMissionScope;
-private _namespace = [profileNamespace, missionNamespace] select _isMissionScope;
+if (toLower _scope isEqualTo "mission") exitWith {
+    ["fza_mplanner_missionSave", ["fza_mplanner_saves_mission", "save", _trimmedName, _stateJson, player]] call CBA_fnc_serverEvent;
+    true
+};
+
 private _ownerUid = getPlayerUID player;
 private _ownerName = name player;
 
-private _entries = +(_namespace getVariable [_key, []]);
+private _entries = +(profileNamespace getVariable ["fza_mplanner_saves_own", []]);
 if !(_entries isEqualType []) then {
     _entries = [];
 };
@@ -37,12 +39,10 @@ if (_idx >= 0) then {
     _entries pushBack _newEntry;
 };
 
-_namespace setVariable [_key, _entries, _isMissionScope];
-if (!_isMissionScope) then {
-    saveProfileNamespace;
-    systemChat format ["Mission Planner: saved '%1' to profile (%2 total saves).", _trimmedName, count _entries];
-} else {
-    systemChat format ["Mission Planner: saved '%1' to mission namespace.", _trimmedName];
-};
+profileNamespace setVariable ["fza_mplanner_saves_own", _entries];
+saveProfileNamespace;
+["fza_mplanner_saves_own"] call fza_mplanner_fnc_savesChanged;
+private _notice = format ["Saved '%1' to your profile (%2 saves).", _trimmedName, count _entries];
+[createHashMapFromArray [["type", "notice"], ["text", _notice]]] call fza_mplanner_fnc_pageEvent;
 
 true;

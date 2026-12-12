@@ -36,8 +36,7 @@ if (!_native) exitWith {
     if (_prev isNotEqualTo []) then {_heli setVariable ["fza_ihadss_nativeGainDir", []]};
 };
 
-([_heli] call fza_ihadss_fnc_tadsLos) params ["", "_losDir"];
-private _dir = _heli vectorModelToWorldVisual _losDir;
+([_heli] call fza_ihadss_fnc_tadsLos) params ["", "", "", "_dir"];
 _heli setVariable ["fza_ihadss_nativeGainDir", _dir];
 if (_prev isEqualTo []) exitWith {};
 

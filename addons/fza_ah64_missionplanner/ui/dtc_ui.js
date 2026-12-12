@@ -1163,8 +1163,16 @@
         openDtcObject(payload.dtc, 'Downloaded what the aircraft holds.');
         uploaded();
         return;
+      } else if (mode === 'saves') {
+        // Only the list of saves, as a full redraw would lose what is being typed
+        renderModal();
+        return;
       }
       changed();
+    },
+    // Mission DTCs changed while their window is open
+    savesChanged: function (key) {
+      if (key === 'fza_mplanner_dtc_mission' && modalOpen()) callSQF('["saves"] call fza_mplanner_fnc_dtcSeed;');
     },
     // ESC: the DTC dialog, then the map's menu, a row being dragged, a drawing in progress, go before anything else
     escape: function () {

@@ -13,6 +13,7 @@ class UserActionsConflictGroups {
             "fza_ah64_symbologySelectPress",
             "fza_ah64_laserDesig",
             "fza_ah64_fcrSingleScan",
+            "fza_ah64_fcrContinuousScan",
             "fza_ah64_cpgStoreUpdate",
             "fza_ah64_missileAdvance",
             "fza_ah64_wasGun",
@@ -26,7 +27,9 @@ class UserActionsConflictGroups {
             "fza_ah64_fcrScanSize_M",
             "fza_ah64_fcrScanSize_N",
             "fza_ah64_fcrScanSize_Z",
+            "fza_ah64_fcrCued",
             "fza_ah64_flare",
+            "fza_ah64_chaffConsent",
             "fza_ah64_tadsLHGFov_W",
             "fza_ah64_tadsLHGFov_M",
             "fza_ah64_tadsLHGFov_N",
@@ -56,7 +59,7 @@ class UserActionsConflictGroups {
             "fza_ah64_mpdCursorEnter",
             "fza_ah64_mpdCursorDisplaySelect"
         };
-        // Vanilla actions the aircraft uses (fza_fnc_coreControlHandle), ActiveSensorsToggle being the FCR scan
+        // Vanilla actions the aircraft uses (fza_fnc_coreControlHandle)
         fza_ah64_vanilla[] = {
             "defaultAction",
             "SwitchWeaponGrp1",
@@ -65,13 +68,10 @@ class UserActionsConflictGroups {
             "SwitchWeaponGrp4",
             "nextWeapon",
             "prevWeapon",
-            "launchCM",
-            "vehLockTargets",
             "zoomIn",
             "zoomOut",
             "NightVision",
-            "Headlights",
-            "ActiveSensorsToggle"
+            "Headlights"
         };
     };
     class CollisionGroups {

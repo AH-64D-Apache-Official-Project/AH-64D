@@ -18,8 +18,8 @@ class CfgPatches
 #include "CfgMagazines.hpp"
 
 class Extended_PreInit_EventHandlers {
-    class fza_ah64_weapons_preInit {
-        init = "call compile preprocessFileLineNumbers '\fza_ah64_weapons\XEH_preInit.sqf';";
+    class fza_weapons_PreInits {
+        init = "call compile preprocessFileLineNumbers 'fza_ah64_weapons\XEH_preInit.sqf';";
     };
 };
 /*

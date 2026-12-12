@@ -7,8 +7,8 @@ params["_name", "_value"];
 if !(vehicle player isKindOf "fza_ah64base") exitWith {};
 private _heli = vehicle player;
 
-private _onGnd      = [_heli] call bmkhs_fnc_stateOnGround;
-private _gndOrideOn = _heli getVariable "fza_ah64_gndOrideOn";
+private _onGnd        = [_heli] call bmkhs_fnc_stateOnGround;
+private _gndOrideOn   = _heli getVariable "fza_ah64_gndOrideOn";
 
 // While the TADS is an NVS sensor it is not a sight, and is the FLIR in wide
 private _tadsNvsMode = ([_heli] call fza_ihadss_fnc_tadsNvs) # 0;
@@ -129,14 +129,21 @@ if (_value) then {
         case "fza_ah64_fcrSingleScan": {
             // The scan switch only works for the crew station that owns the FCR, by selecting it as its sight
             if (FCR_OWNER(_heli) != ([_heli] call fza_fnc_getSeat)) exitWith {};
+            // Pressed again during the scanburst, it stops
+            if (((_heli getVariable ["fza_ah64_fcrState", [FCR_MODE_OFF]]) # 0) == FCR_MODE_ON_SINGLE) exitWith {[_heli] call fza_fcr_fnc_stopScan};
+            [_heli] call fza_fcr_fnc_singleScan;
+        };
+        case "fza_ah64_fcrContinuousScan": {
+            if (FCR_OWNER(_heli) != ([_heli] call fza_fnc_getSeat)) exitWith {};
             private _fcrState = _heli getVariable "fza_ah64_fcrState";
             private _onGnd = [_heli] call bmkhs_fnc_stateOnGround;
             private _gndOrideOn  = _heli getVariable "fza_ah64_gndOrideOn";
             if (!_gndOrideOn && _onGnd || _fcrState#0 == FCR_MODE_FAULT) exitWith {};
-            if (_fcrState#0 != FCR_MODE_ON_SINGLE) exitWith {
-                [_heli, true] call fza_fcr_fnc_radarSet;
-                [_heli, FCR_MODE_ON_SINGLE] call fza_fcr_fnc_armScanStart;
+            if (_fcrState#0 != FCR_MODE_ON_CONTINUOUS) exitWith {
+                [_heli, FCR_MODE_ON_CONTINUOUS] call fza_fcr_fnc_armScanStart;
+                [_heli, false, true] call fza_fcr_fnc_videoClear;
                 _heli setVariable ["fza_ah64_fcrTargets", [], true];
+                [_heli, true] call fza_fcr_fnc_radarSet;
             };
             [_heli] call fza_fcr_fnc_stopScan;
         };
@@ -162,10 +169,6 @@ if (_value) then {
             if (!_gndOrideOn && _onGnd) exitWith {[_heli, WAS_WEAPON_NONE] call fza_fnc_weaponActionSwitch;};
             private _weapon = [WAS_WEAPON_GUN, WAS_WEAPON_RKT, WAS_WEAPON_MSL] select (["fza_ah64_wasGun", "fza_ah64_wasRkt", "fza_ah64_wasMsl"] find _name);
             [_heli, [_weapon, WAS_WEAPON_NONE] select ([_heli, _weapon] call fza_fnc_wasSeat)] call fza_fnc_weaponActionSwitch;
-        };
-        case "vehLockTargets": {
-            if (FCR_OWNER(_heli) != ([_heli] call fza_fnc_getSeat)) exitWith {};
-            [_heli] call fza_fcr_fnc_cycleNTS;
         };
         // A new mode cancels the scan; re-selecting the active mode is ignored, except RMAP where it toggles the video
         // (see fza_fcr_fnc_setMode)
@@ -193,11 +196,16 @@ if (_value) then {
             if (FCR_OWNER(_heli) != ([_heli] call fza_fnc_getSeat)) exitWith {};
             private _size = ["fza_ah64_fcrScanSize_W", "fza_ah64_fcrScanSize_M", "fza_ah64_fcrScanSize_N", "fza_ah64_fcrScanSize_Z"] find _name;
             if (_size == (_heli getVariable ["fza_ah64_fcrScanSize", 0])) exitWith {};
+            [_heli] call fza_fcr_fnc_rfiCuedExit;
             [_heli] call fza_fcr_fnc_stopScan;
             _heli setVariable ["fza_ah64_fcrScanSize", _size, true];
         };
-        case "launchCM": {
-            [_heli] call fza_ase_fnc_Chaff;
+        // CUED: the FCR's cued search on the RFI emitters, by the crew station owning the FCR
+        case "fza_ah64_fcrCued": {
+            [_heli] call fza_fcr_fnc_rfiCued;
+        };
+        case "fza_ah64_chaffConsent": {
+            [_heli] call fza_ase_fnc_chaff;
         };
         case "fza_ah64_flare": {
             [_heli] call fza_ase_fnc_Flare;
@@ -299,22 +307,16 @@ if (_value) then {
         };
         case "fza_ah64_SensorSelect_FLIR": {
             if (player != gunner _heli || {(_heli getVariable "fza_ah64_tadsSelectedSensor") == "FLIR"}) exitWith {};
-            private _Visionmode = [_heli] call fza_ihadss_fnc_getVisionMode;
-            if (_Visionmode == 1) exitWith {};
             _heli setVariable ["fza_ah64_tadsSelectedSensor", "FLIR", true];
         };
         case "fza_ah64_SensorSelect_DTV": {
             if (player != gunner _heli || {(_heli getVariable "fza_ah64_tadsSelectedSensor") == "DTV"}) exitWith {};
-            private _Visionmode = [_heli] call fza_ihadss_fnc_getVisionMode;
-            if (_Visionmode == 1) exitWith {};
             private _inputindex = _heli getVariable "fza_ah64_tadsSelectedFov";
             if (_inputindex == 1) then {_heli setVariable ["fza_ah64_tadsSelectedFov", 0, true];};
             _heli setVariable ["fza_ah64_tadsSelectedSensor", "DTV", true];
         };
         case "fza_ah64_SensorSelect_DVO": {
             if (player != gunner _heli || {(_heli getVariable "fza_ah64_tadsSelectedSensor") == "DVO"}) exitWith {};
-            private _Visionmode = [_heli] call fza_ihadss_fnc_getVisionMode;
-            if (_Visionmode == 1) exitWith {};
             private _inputindex = _heli getVariable "fza_ah64_tadsSelectedFov";
             if (_inputindex > 1) then {_heli setVariable ["fza_ah64_tadsSelectedFov", 1, true];};
             _heli setVariable ["fza_ah64_tadsSelectedSensor", "DVO", true];
