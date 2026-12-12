@@ -42,44 +42,10 @@ _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_FCR_RRS), ([_heli, player] c
 // NTS, TGT and RF HO are shown with FCR as this crew station's sight
 _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_FCR_SIGHT_FCR), parseNumber (_sight == SIGHT_FCR)];
 
-// TGT is barriered until there is an NTS to store
-_heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_FCR_TGT_BARRIER), parseNumber (([_heli, "FCR"] call fza_fnc_targetingAcqPoint) isEqualTo [])];
-
 _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_FCR_SS), ""];
 
-private _wasState = _heli getVariable "fza_ah64_was";
-private _mslTraj  = _heli getVariable "fza_ah64_hellfireTrajectory";
-private _wpnCtrl  = "";
-private _wpnStat  = "";
-// The crew station driving the weapon (fza_fnc_wasUpdate)
-private _pltDrives = (_heli getVariable ["fza_ah64_wasDriver", ""]) == "plt";
-switch (_wasState) do {
-    case WAS_WEAPON_GUN: {
-        if (_pltDrives) then {
-            _wpnStat = format["ROUNDS %1", _heli ammo "fza_m230"];
-        } else {
-            _wpnCtrl = "CGUN";
-        };
-    };
-    case WAS_WEAPON_MSL: {
-        if (_pltDrives) then {
-            // The trajectory and this crew station's missile MODE
-            _wpnStat = _mslTraj + " " + ([_heli, "fza_ah64_mslMode"] call fza_fnc_getSeatVariable);
-        } else {
-            _wpnCtrl = "CMSL";
-        };
-    };
-    case WAS_WEAPON_RKT: {
-        if (_pltDrives) then {
-            private _rktAmmo = getText (configFile >> "CfgWeapons" >> (_heli getVariable "fza_ah64_selectedRocket") >> "fza_ammoType");
-            private _rktCode = getText (configFile >> "CfgAmmo" >> _rktAmmo >> "fza_shortCode");
-            _wpnStat = format["%1 NORM %2", _rktCode, _heli ammo(_heli getVariable "fza_ah64_selectedRocket")];
-        } else {
-            _wpnCtrl = "CRKT";
-        };
-        if (_heli getVariable ["fza_ah64_wasCoop", false]) then {_wpnCtrl = "COOP"};
-    };
-};
+// The High Action Display's weapon fields, as on the IHADSS
+([_heli, ["cpg", "plt"] select _isPilot] call fza_ihadss_fnc_hadWeapon) params ["_wpnCtrl", "_wpnStat"];
 _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_FCR_WC), _wpnCtrl];
 _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_FCR_WS), _wpnStat];
 

@@ -33,7 +33,8 @@ Parameters:
                       targets, instead of relative to the scan centerline
 
 Returns:
-    [_targetsJson, _shotsJson] - comma-joined fragment strings (no brackets)
+    [_targetsJson, _shotsJson, _symbols] - comma-joined fragment strings (no brackets), and each target symbol
+    drawn as [azimuth, range / max range, target, position]
 
 Author:
     Snow(Dryden)
@@ -63,7 +64,10 @@ private _texToKey = {
     toLower (_base select [0, (count _base) - 7])
 };
 
+
 private _tgtParts = [];
+// Each symbol drawn, for the MPD cursor: azimuth and range as sent, the target and its position
+private _tgtSymbols = [];
 {
     _x params ["_tgtPos", "_type", "_moving", "_target", "_aziAngle", "_range", "_dim"];
 
@@ -83,16 +87,22 @@ private _tgtParts = [];
         _iconKeys set [_ident, _keys];
     };
 
+    // Merged with an RFI emitter: its type characters (fza_fcr_fnc_update)
+    private _rfiChars = [_heli, _target] call fza_ase_fnc_rfiMergedChars;
+
     // ATM's PPI wedge rotates to the slewed bearing, so symbols sit at nose-relative
     // azimuth (centerline-relative angle + bias); GTM/RMAP pass 0 and stay centerline-referenced
-    _tgtParts pushBack format ['{"a":%1,"r":%2,"icon":"%3","ov":"%4","stale":%5}',
+    _tgtParts pushBack format ['{"a":%1,"r":%2,"icon":"%3","ov":"%4","stale":%5,"ml":%6,"mr":%7}',
         ((_aziAngle + _aziOffset) / _aziDivisor) toFixed 3,
         (_range / _maxRange) toFixed 4,
         _keys # 0,
         _keys # 1,
         // Dim below the scan-to-scan correlation for a bright symbol (fza_fcr_fnc_mergeTargets)
-        [0, 1] select _dim
+        [0, 1] select _dim,
+        str (_rfiChars param [0, ""]),
+        str (_rfiChars param [1, ""])
     ];
+    _tgtSymbols pushBack [(_aziAngle + _aziOffset) / _aziDivisor, _range / _maxRange, _target, _tgtPos];
 } forEach (_displayTargets select [0, FCR_PAGE_NAV_PHASE_DISPLAY_TARGETS]);
 
 private _shotParts = [];
@@ -113,6 +123,6 @@ private _shotParts = [];
     ];
 } forEach (_heli getVariable ["fza_dms_shotAt", []]);
 
-private _result = [_tgtParts joinString ",", _shotParts joinString ","];
+private _result = [_tgtParts joinString ",", _shotParts joinString ",", _tgtSymbols];
 _heli setVariable ["fza_mpd_fcrTargetsJsonCache", [diag_frameNo, _this, _result]];
 _result

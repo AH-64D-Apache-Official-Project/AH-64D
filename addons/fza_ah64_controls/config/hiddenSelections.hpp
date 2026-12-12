@@ -1,8 +1,9 @@
-hiddenselections[]={ 
+hiddenselections[]={
     "skin",
     "skin_fcr",
-    "mr_blades",
-    "tr_blades",
+    "skin_tailboom",
+    "skin_vtail",
+    "hstab",
     "ufd_back",
     "in_lt_apu",
     "mpd_brt",
@@ -29,4 +30,9 @@ hiddenselections[]={
     "tailDigit_05",
     "tailDigit_06",
     "tailDigit_07",
+    "blade1",
+    "blade2",
+    "blade3",
+    "blade4",
+    "skin_tailrotor"
 };

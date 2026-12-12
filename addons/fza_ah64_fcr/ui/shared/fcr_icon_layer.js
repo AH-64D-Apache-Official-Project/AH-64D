@@ -33,18 +33,19 @@
         return entry;
     }
 
-    // Draw sprite centered at (x, y); returns false while still decoding (caller retries)
-    function draw(ctx, key, x, y, sizePx, alpha, color) {
+    // Draw sprite centered at (x, y), dimmed to brightness (1 full); returns false while still decoding (caller retries).
+    // Dimmed by brightness, not transparency, so a dim symbol looks the same over the page, the video or a black circle.
+    function draw(ctx, key, x, y, sizePx, brightness, color) {
         if (!key) { return true; } // empty overlay key — nothing to draw
         var tint = color || DEFAULT_TINT;
         var cacheKey = key + "|" + tint;
         var s = sprites[cacheKey] || makeSprite(cacheKey, key, tint);
         if (s.failed) { return true; }
         if (!s.ready) { return false; }
-        var prev = ctx.globalAlpha;
-        ctx.globalAlpha = (alpha === undefined) ? 1 : alpha;
+        var dim = brightness !== undefined && brightness < 1;
+        if (dim) { ctx.filter = "brightness(" + Math.round(brightness * 100) + "%)"; }
         ctx.drawImage(s.canvas, x - sizePx / 2, y - sizePx / 2, sizePx, sizePx);
-        ctx.globalAlpha = prev;
+        if (dim) { ctx.filter = "none"; }
         return true;
     }
 
@@ -70,10 +71,22 @@
             if (!t) { continue; }
             p = toXY(t);
             if (!p) { continue; }
-            var alpha = t.stale ? 0.5 : 1;
-            if (!draw(ctx, t.icon, p[0], p[1], sizePx, alpha)) { allDrawn = false; }
+            var brightness = t.stale ? 0.5 : 1;
+            if (!draw(ctx, t.icon, p[0], p[1], sizePx, brightness)) { allDrawn = false; }
             if (t.ov) {
-                if (!draw(ctx, t.ov, p[0], p[1], sizePx, alpha)) { allDrawn = false; }
+                if (!draw(ctx, t.ov, p[0], p[1], sizePx, brightness)) { allDrawn = false; }
+            }
+            // Merged with an RFI emitter: its type characters over the ADU symbol's apex
+            if (t.ml || t.mr) {
+                ctx.save();
+                ctx.font = (sizePx * 0.26).toFixed(1) + "px BMKApacheFont, monospace";
+                ctx.textBaseline = "middle";
+                ctx.fillStyle = brightness < 1 ? "#808000" : DEFAULT_TINT;
+                ctx.textAlign = "right";
+                if (t.ml) { ctx.fillText(t.ml, p[0] + (0.45 - 0.5) * sizePx, p[1] + (0.28 - 0.5) * sizePx); }
+                ctx.textAlign = "left";
+                if (t.mr) { ctx.fillText(t.mr, p[0] + (0.55 - 0.5) * sizePx, p[1] + (0.28 - 0.5) * sizePx); }
+                ctx.restore();
             }
         }
         drawShots(true);

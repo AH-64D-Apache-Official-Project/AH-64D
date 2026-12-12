@@ -12,9 +12,16 @@ class CfgPatches
 };
 #include "\fza_ah64_controls\config\defines.hpp"
 
+#include "Cfg3DEN.hpp"
 #include "CfgAmmo.hpp"
 #include "CfgFunctions.hpp"
 #include "CfgMagazines.hpp"
+
+class Extended_PreInit_EventHandlers {
+    class fza_weapons_PreInits {
+        init = "call compile preprocessFileLineNumbers 'fza_ah64_weapons\XEH_preInit.sqf';";
+    };
+};
 /*
 class CfgVehicles {
     class LandVehicle;

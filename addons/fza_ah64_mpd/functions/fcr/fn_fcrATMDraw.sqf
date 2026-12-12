@@ -2,12 +2,12 @@
 #include "\fza_ah64_controls\headers\wcaConstants.h"
 #include "\fza_ah64_dms\headers\constants.h"
 #include "\fza_ah64_controls\headers\systemConstants.h"
-params ["_heli", "_mpdIndex"];
+params ["_heli", "_mpdIndex", "_state"];
 
 _heli getVariable "fza_ah64_fcrState"    params ["_fcrScanState", "_fcrScanStartTime"];
 _heli getVariable "fza_ah64_fcrLastScan" params ["_dir", "_scanPos", "", ["_noseDir", -1]];
 private _displayTargets = _heli getVariable "fza_ah64_fcrDisplayTargets";
-private _systemWas = _heli getVariable "fza_ah64_was";
+private _systemWas = [_heli] call fza_fnc_wasHeld;
 
 private _atmHalfFov = _heli getVariable ["fza_ah64_fcrAtmHalfFov", 168];
 private _atmWide    = _atmHalfFov >= 168;
@@ -60,10 +60,7 @@ if (_fcrScanState != FCR_MODE_OFF && !_cueing) then {
 //FCR page draw — symbols on the scope HTML canvas (browser occludes native siblings), rest stays native MFD
 private _nts  = (_heli getVariable "fza_ah64_fcrNts") # 0;
 private _ntsIndex  = _displayTargets findIf {_x # 3 == _nts};
-private _antsIndex = -1;
-if (count _displayTargets > 1 && _ntsIndex != -1) then {
-    _antsIndex = (_ntsIndex + 1) mod (count _displayTargets min FCR_PAGE_NAV_PHASE_DISPLAY_TARGETS);
-};
+private _antsIndex = [_displayTargets, _ntsIndex] call fza_fcr_fnc_antsIndex;
 
 private _ctrl = [_heli, _mpdIndex] call fza_mpd_fnc_htmlCtrl;
 if (!isNull _ctrl) then {
@@ -73,9 +70,23 @@ if (!isNull _ctrl) then {
     // Shot-at markers get the same frame from the scan-time nose heading.
     ([_heli, _displayTargets, _scanPos, _ntsIndex, _antsIndex, _systemWas,
         _atmHalfFov, 8000, _dir, 1, true, 0, _noseDir
-    ] call fza_mpd_fnc_buildFCRTargetsJson) params ["_tgtJson", "_shotJson"];
+    ] call fza_mpd_fnc_buildFCRTargetsJson) params ["_tgtJson", "_shotJson", "_symbols"];
 
-    [_ctrl, "fzaFCRScope.update", format ['{"mode":2,"targets":[%1],"shots":[%2]}', _tgtJson, _shotJson]] call fza_mpd_fnc_htmlPush;
+    // Where scope.js draws each symbol, for the MPD cursor (fza_mpd_fnc_cursorEnter)
+    private _cursorTargets = [];
+    {
+        _x params ["_a", "_r", "_target", "_pos"];
+        _cursorTargets pushBack [0.5 + sin _a * _r * 0.325, 0.5 - cos _a * _r * 0.325, _target, _pos, _forEachIndex];
+    } forEach _symbols;
+    _state set ["cursorTargets", _cursorTargets];
+    private _hover = [_heli, _mpdIndex, _state, _cursorTargets] call fza_mpd_fnc_fcrCursorHover;
+
+    private _zonesJson = [_heli, _scanPos, [_noseDir, _dir] select (_noseDir < 0), 0.325 / 8000, [0.5, 0.5]] call fza_mpd_fnc_fcrZonesJson;
+    private _seat = ["plt", "cpg"] select (([_heli] call fza_fnc_currentTurret) isEqualTo [0]);
+    ([_heli, 2, _seat, _ctrl] call fza_mpd_fnc_fcrRfiJson) params ["_rfiJson", "_rfiPicks"];
+    _state set ["cursorRfi", _rfiPicks];
+    [_ctrl, "fzaFCRScope.defs", [_ctrl] call fza_mpd_fnc_htmlDefsJson, "d"] call fza_mpd_fnc_htmlPush;
+    [_ctrl, "fzaFCRScope.update", format ['{"mode":2,"zoom":null,"hover":%3,"targets":[%1],"shots":[%2],"zones":%4,"rfi":%5}', _tgtJson, _shotJson, _hover, _zonesJson, _rfiJson]] call fza_mpd_fnc_htmlPush;
 };
 
 _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_FCR_COUNT), str (_heli getVariable "fza_ah64_fcrDisplayCount")];

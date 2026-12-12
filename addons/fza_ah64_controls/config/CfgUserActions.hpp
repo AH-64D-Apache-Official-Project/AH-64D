@@ -28,6 +28,7 @@ class CfgUserActions {
     CfgUserActionDef(fza_ah64_symbologySelectPress,"$STR_FZA_AH64_SYMBOLOGY_SELECT_PRESS","$STR_FZA_AH64_SYMBOLOGY_SELECT_PRESS_INFO");
     CfgUserActionDef(fza_ah64_laserDesig,"$STR_FZA_AH64_LASER_DESIG","$STR_FZA_AH64_LASER_DESIG_INFO");
     CfgUserActionDef(fza_ah64_fcrSingleScan,"$STR_FZA_AH64_FCR_SINGLE_SCAN","$STR_FZA_AH64_FCR_SINGLE_SCAN_INFO");
+    CfgUserActionDef(fza_ah64_fcrContinuousScan,"$STR_FZA_AH64_FCR_CONTINUOUS_SCAN","$STR_FZA_AH64_FCR_CONTINUOUS_SCAN_INFO");
     CfgUserActionDef(fza_ah64_cpgStoreUpdate,"$STR_FZA_AH64_CPG_STORE_UPDATE","$STR_FZA_AH64_CPG_STORE_UPDATE_INFO");
     CfgUserActionDef(fza_ah64_missileAdvance,"$STR_FZA_AH64_MISSILE_ADVANCE","$STR_FZA_AH64_MISSILE_ADVANCE_INFO");
     CfgUserActionDef(fza_ah64_wasGun,"$STR_FZA_AH64_WAS_GUN","$STR_FZA_AH64_WAS_GUN_INFO");
@@ -41,7 +42,9 @@ class CfgUserActions {
     CfgUserActionDef(fza_ah64_fcrScanSize_M,"$STR_FZA_AH64_FCR_SCAN_SIZE_M","$STR_FZA_AH64_FCR_SCAN_SIZE_M_INFO");
     CfgUserActionDef(fza_ah64_fcrScanSize_N,"$STR_FZA_AH64_FCR_SCAN_SIZE_N","$STR_FZA_AH64_FCR_SCAN_SIZE_N_INFO");
     CfgUserActionDef(fza_ah64_fcrScanSize_Z,"$STR_FZA_AH64_FCR_SCAN_SIZE_Z","$STR_FZA_AH64_FCR_SCAN_SIZE_Z_INFO");
+    CfgUserActionDef(fza_ah64_fcrCued,"$STR_FZA_AH64_FCR_CUED","$STR_FZA_AH64_FCR_CUED_INFO");
     CfgUserActionDef(fza_ah64_flare,"$STR_FZA_AH64_FLARE","$STR_FZA_AH64_FLARE_INFO");
+    CfgUserActionDef(fza_ah64_chaffConsent,"$STR_FZA_AH64_CHAFF_CONSENT","$STR_FZA_AH64_CHAFF_CONSENT_INFO");
     CfgUserActionDef(fza_ah64_tadsLHGFov_W,"$STR_FZA_AH64_TADS_LHG_FOV_W","$STR_FZA_AH64_TADS_LHG_FOV_W_INFO");
     CfgUserActionDef(fza_ah64_tadsLHGFov_M,"$STR_FZA_AH64_TADS_LHG_FOV_M","$STR_FZA_AH64_TADS_LHG_FOV_M_INFO");
     CfgUserActionDef(fza_ah64_tadsLHGFov_N,"$STR_FZA_AH64_TADS_LHG_FOV_N","$STR_FZA_AH64_TADS_LHG_FOV_N_INFO");
@@ -54,12 +57,24 @@ class CfgUserActions {
     CfgUserActionDef(fza_ah64_lstAuto,"$STR_FZA_AH64_LST_AUTO","$STR_FZA_AH64_LST_AUTO_INFO");
     CfgUserActionDef(fza_ah64_lstOff,"$STR_FZA_AH64_LST_OFF","$STR_FZA_AH64_LST_OFF_INFO");
     CfgUserActionDef(fza_ah64_lstManual,"$STR_FZA_AH64_LST_MANUAL","$STR_FZA_AH64_LST_MANUAL_INFO");
+    CfgUserActionDef(fza_ah64_iatEngage,"$STR_FZA_AH64_IATENGAGE","$STR_FZA_AH64_IATENGAGE_INFO");
+    CfgUserActionDef(fza_ah64_iatOffset,"$STR_FZA_AH64_IATOFFSET","$STR_FZA_AH64_IATOFFSET_INFO");
+    CfgUserActionDef(fza_ah64_iatPolarityWhite,"$STR_FZA_AH64_IATPOLARITYWHITE","$STR_FZA_AH64_IATPOLARITYWHITE_INFO");
+    CfgUserActionDef(fza_ah64_iatPolarityAuto,"$STR_FZA_AH64_IATPOLARITYAUTO","$STR_FZA_AH64_IATPOLARITYAUTO_INFO");
+    CfgUserActionDef(fza_ah64_iatPolarityBlack,"$STR_FZA_AH64_IATPOLARITYBLACK","$STR_FZA_AH64_IATPOLARITYBLACK_INFO");
     CfgUserActionDef(fza_ah64_radialMenu,"$STR_FZA_AH64_RADIAL_MENU","$STR_FZA_AH64_RADIAL_MENU_INFO");
     // Read by the open radial menu as the only direction that selects by dwell (fza_fnc_radialUpdate)
     CfgUserActionDef(fza_ah64_radialUp,"$STR_FZA_AH64_RADIAL_UP","$STR_FZA_AH64_RADIAL_DIRECTION_INFO");
     CfgUserActionDef(fza_ah64_radialDown,"$STR_FZA_AH64_RADIAL_DOWN","$STR_FZA_AH64_RADIAL_DIRECTION_INFO");
     CfgUserActionDef(fza_ah64_radialLeft,"$STR_FZA_AH64_RADIAL_LEFT","$STR_FZA_AH64_RADIAL_DIRECTION_INFO");
     CfgUserActionDef(fza_ah64_radialRight,"$STR_FZA_AH64_RADIAL_RIGHT","$STR_FZA_AH64_RADIAL_DIRECTION_INFO");
+    // Read each frame by fza_mpd_fnc_cursorUpdate, so a stick's axes move the cursor at a speed that follows them
+    CfgUserActionDef(fza_ah64_mpdCursorUp,"$STR_FZA_AH64_MPD_CURSOR_UP","$STR_FZA_AH64_MPD_CURSOR_DIRECTION_INFO");
+    CfgUserActionDef(fza_ah64_mpdCursorDown,"$STR_FZA_AH64_MPD_CURSOR_DOWN","$STR_FZA_AH64_MPD_CURSOR_DIRECTION_INFO");
+    CfgUserActionDef(fza_ah64_mpdCursorLeft,"$STR_FZA_AH64_MPD_CURSOR_LEFT","$STR_FZA_AH64_MPD_CURSOR_DIRECTION_INFO");
+    CfgUserActionDef(fza_ah64_mpdCursorRight,"$STR_FZA_AH64_MPD_CURSOR_RIGHT","$STR_FZA_AH64_MPD_CURSOR_DIRECTION_INFO");
+    CfgUserActionDef(fza_ah64_mpdCursorEnter,"$STR_FZA_AH64_MPD_CURSOR_ENTER","$STR_FZA_AH64_MPD_CURSOR_ENTER_INFO");
+    CfgUserActionDef(fza_ah64_mpdCursorDisplaySelect,"$STR_FZA_AH64_MPD_CURSOR_DISPLAY_SELECT","$STR_FZA_AH64_MPD_CURSOR_DISPLAY_SELECT_INFO");
 
     // MPD minigame input - generic up/down/left/right/fire, forwarded to fza_mg_fnc_minigameHandleInput.
     CfgUserActionDef(fza_minigame_up,"$STR_FZA_AH64_MINIGAME_UP","$STR_FZA_AH64_MINIGAME_UP_INFO");

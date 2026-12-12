@@ -9,7 +9,7 @@
     //            it exactly, so a name that matches nothing is a config error.
     //  table[] - {AoA deg, CL, CD}, interpolated. The +/-90 and +/-180 rows anchor the curve
     //            through the reversed-flow regions and must not be edited.
-    numAirfoils = 2;
+    numAirfoils = 3;
     class Airfoils {
         class Airfoil01 {
             name = "NACA 0012";
@@ -54,6 +54,32 @@
             {   15.75,         1.60280,       0.04913    },  //11 -
             {   17.5,          1.58700,       0.07067    },  //12 -
             {   19.0,          1.55500,       0.09291    },  //13 -
+            {   90.0,          0.0,           0.0        },  //14 - DO NOT CHANGE!!
+            {   135.0,         -0.5,          -0.5       },  //15 - DO NOT CHANGE!!
+            {   180.0,         0.0,           0.0        }   //16 - DO NOT CHANGE!!
+        };
+        };
+        class Airfoil03 {
+            //The NACA 4418 moved 3 deg: the fin shares the main rotor torque with the tail rotor at speed (rig,
+            //18,000 lb, sideslip 6 / 2 / 2.5 / 4 / 5 at 40 / 70 / 90 / 120 / 140 kt)
+            name = "AH-64D Vertical Fin";
+            table[] =
+        {
+        //------AoA-{0}----------CL-{1}--------CD-{2}-------------
+            {   -180.0,        0.0,           0.0        },  //0  - DO NOT CHANGE!!
+            {   -135.0,        0.5,           0.5        },  //1  - DO NOT CHANGE!!
+            {   -90.0,         0.0,           0.0        },  //2  - DO NOT CHANGE!!
+            {   -22.25,        -0.96520,      0.08741    },  //3  -
+            {   -20.5,         -1.09540,      0.04857    },  //4  -
+            {   -18.75,        -1.16470,      0.02577    },  //5  -
+            {   -13.0,         -0.61210,      0.01214    },  //6  -
+            {   -8.0,          -0.06780,      0.00889    },  //7  -
+            {   -3.0,          0.47990,       0.00817    },  //8  -
+            {   2.0,           1.02960,       0.00899    },  //9  -
+            {   7.0,           1.41910,       0.01546    },  //10 -
+            {   12.75,         1.60280,       0.04913    },  //11 -
+            {   14.5,          1.58700,       0.07067    },  //12 -
+            {   16.0,          1.55500,       0.09291    },  //13 -
             {   90.0,          0.0,           0.0        },  //14 - DO NOT CHANGE!!
             {   135.0,         -0.5,          -0.5       },  //15 - DO NOT CHANGE!!
             {   180.0,         0.0,           0.0        }   //16 - DO NOT CHANGE!!

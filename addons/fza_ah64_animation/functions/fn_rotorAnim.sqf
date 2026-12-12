@@ -13,7 +13,7 @@ Description:
 
     Main rotor blades:
       • Blade pitch  (blade1-4_pitch) ← collective always, plus per-blade cyclic
-        contribution when RPM < blur threshold (mr_blades selection visible):
+        contribution when RPM < blur threshold (the blades shown, not the blur):
           blade_pitch = collective ± cyclicBladePct × effPitch/effRoll
         Assumed model azimuths: blade1=0°, blade2=90°, blade3=180°, blade4=270°
 

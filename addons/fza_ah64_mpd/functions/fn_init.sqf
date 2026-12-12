@@ -14,10 +14,15 @@ _heli setVariable ["fza_mpd_tsdShowAtkCurrRoute", false];
 _heli setVariable ["fza_mpd_tsdShowEnemy", [false, false]];
 _heli setVariable ["fza_mpd_tsdShowFriendly", [false, true]];
 _heli setVariable ["fza_mpd_tsdShowRlwr", [true, true]];
+_heli setVariable ["fza_mpd_tsdShowRfi", [true, true]];
 _heli setVariable ["fza_mpd_tsdShowPlanTgts", [false, true]];
 _heli setVariable ["fza_mpd_tsdShowCtrlMeasures", [true, true]];
 _heli setVariable ["fza_mpd_tsdShowAtkShot", true];
 _heli setVariable ["fza_mpd_tsdShowAtkHazard", true];
+_heli setVariable ["fza_mpd_tsdShowInactiveZones", [false, true]];
+_heli setVariable ["fza_mpd_tsdShowAreas", [false, true]];
+_heli setVariable ["fza_mpd_tsdShowLines", [false, false]];
+_heli setVariable ["fza_mpd_tsdShowObstacles", [true, false]];
 
 _heli setVariable ["fza_mpd_tsdWptCurrentSel", []];
 _heli setVariable ["fza_mpd_tsdThrtCurrentSel", []];

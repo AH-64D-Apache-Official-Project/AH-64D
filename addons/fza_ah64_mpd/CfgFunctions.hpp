@@ -20,26 +20,45 @@ class CfgFunctions
             class drawIcons {RECOMPILE_FLAG;};
             class execJs {RECOMPILE_FLAG;};
             class handleControl {RECOMPILE_FLAG;};
+            class handleHold {RECOMPILE_FLAG;};
             class htmlCtrl {RECOMPILE_FLAG;};
+            class htmlDefsJson {RECOMPILE_FLAG;};
+            class htmlPoints {RECOMPILE_FLAG;};
+            class htmlPreload {RECOMPILE_FLAG;};
             class htmlPush {RECOMPILE_FLAG;};
+            class htmlReady {RECOMPILE_FLAG;};
+            class htmlTexture {RECOMPILE_FLAG;};
             class iconBlink {RECOMPILE_FLAG;};
             class init {RECOMPILE_FLAG;};
             class propagatePage {RECOMPILE_FLAG;};
+            class restoreValues {RECOMPILE_FLAG;};
             class setCurrentPage {RECOMPILE_FLAG;};
             class update {RECOMPILE_FLAG;};
         };
-        class canvas {
-            file = "\fza_ah64_mpd\functions\canvas";
-            class canvasAdjust {RECOMPILE_FLAG;};
-            class canvasDraw {RECOMPILE_FLAG;};
-            class canvasDrawLine {RECOMPILE_FLAG;};
-        }
+        class cursor {
+            file = "\fza_ah64_mpd\functions\cursor";
+            class cursorCompile {RECOMPILE_FLAG;};
+            class cursorDisplaySelect {RECOMPILE_FLAG;};
+            class cursorEnter {RECOMPILE_FLAG;};
+            class cursorInArea {RECOMPILE_FLAG;};
+            class cursorLabels {RECOMPILE_FLAG;};
+            class cursorNearest {RECOMPILE_FLAG;};
+            class cursorPick {RECOMPILE_FLAG;};
+            class cursorPoint {RECOMPILE_FLAG;};
+            class cursorToNts {RECOMPILE_FLAG;};
+            class cursorUpdate {RECOMPILE_FLAG;};
+        };
         class chan {
             file = "\fza_ah64_mpd\functions\chan";
             class chanShowFrequencies {RECOMPILE_FLAG;};
         };
         class fcr {
             file = "\fza_ah64_mpd\functions\fcr";
+            class fcrCursorHover {RECOMPILE_FLAG;};
+            class fcrTgtDraw {RECOMPILE_FLAG;};
+            class fcrTgtHandleControl {RECOMPILE_FLAG;};
+            class fcrTgtStore {RECOMPILE_FLAG;};
+            class fcrZonesJson {RECOMPILE_FLAG;};
             class buildFCRIdent {RECOMPILE_FLAG;};
             class buildFCRTargetsJson {RECOMPILE_FLAG;};
             class fcrATMDraw {RECOMPILE_FLAG;};
@@ -54,8 +73,18 @@ class CfgFunctions
         };
         class tsd {
             file = "\fza_ah64_mpd\functions\tsd";
+            class tsdFrame {RECOMPILE_FLAG;};
+            class tsdPanDraw {RECOMPILE_FLAG;};
+            class tsdPanHandleControl {RECOMPILE_FLAG;};
+            class tsdPanHold {RECOMPILE_FLAG;};
+            class tsdPanRoute {RECOMPILE_FLAG;};
+            class tsdScale {RECOMPILE_FLAG;};
+            class tsdScreenToWorld {RECOMPILE_FLAG;};
+            class tsdWorldToScreen {RECOMPILE_FLAG;};
             class tsdRTEDraw {RECOMPILE_FLAG;};
             class tsdRTEHandleControl {RECOMPILE_FLAG;};
+            class tsdRTMDraw {RECOMPILE_FLAG;};
+            class tsdRTMHandleControl {RECOMPILE_FLAG;};
             class tsdScaleDraw {RECOMPILE_FLAG;};
             class tsdScaleHandleControl {RECOMPILE_FLAG;};
             class tsdSHOWDraw {RECOMPILE_FLAG;};
@@ -66,6 +95,19 @@ class CfgFunctions
             class tsdWPTEnterDetails {RECOMPILE_FLAG;};
             class tsdWPTHandleControl {RECOMPILE_FLAG;};
             class tsdWaypointStatusText {RECOMPILE_FLAG;};
+            class wptBearingText {RECOMPILE_FLAG;};
+            class tsdZNAccept {RECOMPILE_FLAG;};
+            class tsdZNApply {RECOMPILE_FLAG;};
+            class tsdZNCursorEnter {RECOMPILE_FLAG;};
+            class tsdZNDraw {RECOMPILE_FLAG;};
+            class tsdZNHandleControl {RECOMPILE_FLAG;};
+            class tsdZNNeed {RECOMPILE_FLAG;};
+            class tsdZNQuad {RECOMPILE_FLAG;};
+            class tsdHtmlDraw {RECOMPILE_FLAG;};
+            class tsdSegments {RECOMPILE_FLAG;};
+            class tsdZoneDraft {RECOMPILE_FLAG;};
+            class tsdZoneItems {RECOMPILE_FLAG;};
+            class tsdZoneLabels {RECOMPILE_FLAG;};
         };
         class page {
             file = "\fza_ah64_mpd\functions\page";
@@ -75,6 +117,7 @@ class CfgFunctions
             class pageACUtilHandleControl {RECOMPILE_FLAG;};
             class pageASEDraw {RECOMPILE_FLAG;};
             class pageASEHandleControl {RECOMPILE_FLAG;};
+            class pageASEHtmlDraw {RECOMPILE_FLAG;};
             class pageCHANDraw {RECOMPILE_FLAG;};
             class pageCHANHandleControl {RECOMPILE_FLAG;};
             class pageCODEDraw {RECOMPILE_FLAG;};
@@ -102,7 +145,6 @@ class CfgFunctions
             class pageMinigamesDraw {RECOMPILE_FLAG;};
             class pageMinigamesHandleControl {RECOMPILE_FLAG;};
             class pageTSDDraw {RECOMPILE_FLAG;};
-            class pageTSDDrawCanvas {RECOMPILE_FLAG;};
             class pageTSDHandleControl {RECOMPILE_FLAG;};
             class pageVERDraw {RECOMPILE_FLAG;};
             class pageVERHandleControl {RECOMPILE_FLAG;};
@@ -115,14 +157,26 @@ class CfgFunctions
             class pagePERFDraw {RECOMPILE_FLAG;};
             class pagePERFHandleControl {RECOMPILE_FLAG;};
         };
+        class rfi {
+            file = "\fza_ah64_mpd\functions\rfi";
+            class rfiIdent {RECOMPILE_FLAG;};
+            class rfiMergedIdent {RECOMPILE_FLAG;};
+            class rfiPoints {RECOMPILE_FLAG;};
+            class rfiSymbol {RECOMPILE_FLAG;};
+            class rfiSymbolPoints {RECOMPILE_FLAG;};
+            class fcrRfiJson {RECOMPILE_FLAG;};
+        };
         class ui {
             file = "\fza_ah64_mpd\functions\ui";
             class uiInit {RECOMPILE_FLAG;};
             class uiDrawPoint {RECOMPILE_FLAG;};
+            class threatSymbolTune {RECOMPILE_FLAG;};
+            class ghostIdent {RECOMPILE_FLAG;};
         };
         class video {
             file = "\fza_ah64_mpd\functions\video";
             class videoApply {RECOMPILE_FLAG;};
+            class videoFcr {RECOMPILE_FLAG;};
             class videoKnob {RECOMPILE_FLAG;};
             class videoLinesDraw {RECOMPILE_FLAG;};
             class videoSource {RECOMPILE_FLAG;};

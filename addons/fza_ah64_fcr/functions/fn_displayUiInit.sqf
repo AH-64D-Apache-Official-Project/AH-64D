@@ -2,9 +2,11 @@
 Function: fza_fcr_fnc_displayUiInit
 
 Description:
-    onLoad handler for the FCR browser displays (scope, RMAP, TPM). Registers
-    the display in fza_mpd_htmlDisplay under its unique id and redraws it each
-    frame while it is the page shown on its MPD.
+    onLoad handler for the MPD browser displays (FCR scope, RMAP, TPM, VIDEO,
+    TSD). Registers the display in fza_mpd_htmlDisplay under its unique id and
+    redraws it each frame while it is the page shown on its MPD. A page that
+    sends "fza:ready" (A3API.SendAlert) once its script has run is sent its data
+    again at once (fza_mpd_fnc_htmlPush).
 
 Parameters:
     _mode   - "onLoad"
@@ -25,6 +27,8 @@ switch _mode do {
         uiNamespace setVariable ["fza_mpd_htmlDisplay", _m];
         _m set [_uniqueId, _display];
         _display setVariable ["fza_mpd_htmlUniqueId", _uniqueId];
+
+        [_display displayCtrl 369] call fza_mpd_fnc_htmlReady;
 
         // The engine keeps the display alive after its page is left, so only redraw it while it is on screen
         private _sideIdx = parseNumber ((_uniqueId find "right") == 0);

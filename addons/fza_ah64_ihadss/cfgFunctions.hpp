@@ -14,17 +14,27 @@ class CfgFunctions
         tag = "fza_ihadss";
         class functions {
             file = "\fza_ah64_ihadss\functions";
+            class aimInputBlocked {R;};
             class cscopeProfileDraw {R;};
             class fovControl {R;};
             class getVisionMode {R;};
             class controller {R;};
             class draw {R;};
-            class dtvCamera {R;};
             class handleControl {R;};
             class hasHelmet {R;};
             class hduCleanContainer {R;};
             class hduInit {R;};
             class hduUpdate {R;};
+            class iatGates {R;};
+            class iatGateStrips {R;};
+            class iatAcquire {R;};
+            class iatBounds {R;};
+            class iatCheck {R;};
+            class iatDisengage {R;};
+            class iatSizing {R;};
+            class iatSwitch {R;};
+            class iatTargetPos {R;};
+            class iatUpdate {R;};
             class init {R;};
             class linearMotionCompensator {R;};
             class lstUpdate {R;};
@@ -35,7 +45,11 @@ class CfgFunctions
             class nvsState {R;};
             class pnvsControl {R;};
             class r2tTexture {R;};
+            class tadsCamera {R;};
             class tadsLos {R;};
+            class tadsLosSend {R;};
+            class tadsLosSteady {R;};
+            class tadsNativeGain {R;};
             class tadsNvs {R;};
             class tadsNvsControl {R;};
             class tadsNvsReset {R;};
@@ -44,6 +58,7 @@ class CfgFunctions
         class html {
             file = "\fza_ah64_ihadss\functions\html";
             class formatRect {R;};
+            class hadWeapon {R;};
             class hduMonocle {R;};
             class hduPnvsMask {R;};
             class htmlConstraints {R;};

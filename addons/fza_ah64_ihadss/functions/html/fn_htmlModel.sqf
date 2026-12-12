@@ -28,6 +28,7 @@ Author:
 #include "\fza_ah64_dms\headers\constants.h"
 #include "\bmkhs_helisim\functions\core\core.hpp"
 #include "\bmkhs_helisim\functions\systems\systems.hpp"
+#include "\fza_ah64_ase\headers\ase.h"
 params ["_heli", "_headsDown", "_weaponFormat", ["_tadsVideo", false], ["_seat", ""], ["_mpd", false]];
 
 if (_seat == "") then {_seat = ["cpg", "plt"] select (player == driver _heli)};
@@ -37,7 +38,7 @@ private _unit     = [gunner _heli, driver _heli] select _isPilot;
 private _sight    = [_heli, "fza_ah64_sight", _seat] call fza_fnc_getSeatVariable;
 if (isNil "_sight") then {_sight = SIGHT_HMD};
 private _mode     = _heli getVariable ["fza_ah64_hmdfsmode", "trans"];
-private _was      = _heli getVariable ["fza_ah64_was", WAS_WEAPON_NONE];
+private _was      = [_heli, _seat] call fza_fnc_wasHeld;
 private _heliDir  = getDir _heli;
 private _tadsAz   = _heli getVariable ["fza_ah64_tadsAzimuth", 0];
 private _tadsEl   = _heli getVariable ["fza_ah64_tadsElevation", 0];
@@ -157,7 +158,7 @@ if (_radAlt <= 1428) then {
 _m set ["radAltHi", _heli getVariable ["fza_ah64_radAltHi", 200]];
 _m set ["radAltLo", _heli getVariable ["fza_ah64_radAltLo", 33]];
 _m set ["baroAlt", ((round ((_heli getVariable ["bmkhs_barAlt", 0]) / 10) * 10) max 0) min 20000];
-_m set ["vsi", ((_heli getVariable ["bmkhs_velWorldSpace", [0, 0, 0]]) # 2) * MPS_TO_FPM];
+_m set ["vsi", ((_heli getVariable ["bmkhs_velWorldSpaceFiltered", [0, 0, 0]]) # 2) * MPS_TO_FPM];
 _m set ["attHold", _heli getVariable ["bmkhs_attHoldActive", false]];
 _m set ["altHold", _heli getVariable ["bmkhs_altHoldActive", false]];
 _m set ["slip", fza_ah64_sideslip];
@@ -168,7 +169,7 @@ _m set ["roll", _bank];
 // Pitch bias of the HMD horizon line and pitch ladder, for a FLT SET page to set
 _m set ["pitchBias", _heli getVariable ["fza_ah64_pitchBias", 5]];
 
-private _velModel = _heli getVariable ["bmkhs_velModelSpaceNoWind", [0, 0, 0]];
+private _velModel = _heli getVariable ["bmkhs_velModelSpaceNoWindFiltered", [0, 0, 0]];
 _m set ["vel", [(_velModel # 0) * MPS_TO_KNOTS, (_velModel # 1) * MPS_TO_KNOTS]];
 _m set ["acc", [_heli getVariable ["bmkhs_accelX", 0], _heli getVariable ["bmkhs_accelY", 0]]];
 
@@ -285,66 +286,9 @@ private _sightSel = switch (_sight) do {
 
 private _range = ([_heli, _seat] call fza_fnc_targetingRange) # 1;
 
-private _wpnCtl  = "";
-private _wpnStat = "";
-// The crew station driving the weapon (fza_fnc_wasUpdate); COOP rockets show COOP
-private _manual  = ["C", "P"] select ((_heli getVariable ["fza_ah64_wasDriver", ""]) == "plt");
-switch (_was) do {
-    case WAS_WEAPON_GUN: {
-        _wpnCtl  = _manual + "GUN";
-        _wpnStat = format ["ROUNDS %1", _heli ammo "fza_m230"];
-        if (_gunFailed) then {_wpnStat = ["GUN FAIL", "GUN JAM"] select _gunJam};
-    };
-    case WAS_WEAPON_RKT: {
-        _wpnCtl = [_manual + "RKT", "COOP"] select (_heli getVariable ["fza_ah64_wasCoop", false]);
-        private _curAmmo   = getText (configFile >> "CfgWeapons" >> (_heli getVariable ["fza_ah64_selectedRocket", ""]) >> "fza_ammoType");
-        private _rktCode   = getText (configFile >> "CfgAmmo" >> _curAmmo >> "fza_shortCode");
-        private _inventory = [_heli] call fza_fnc_weaponRocketInventory;
-        private _invIndex  = _inventory findIf {_x isNotEqualTo [] && {_x # 0 == _curAmmo}};
-        private _qty       = 0;
-        if (_invIndex != -1) then {_qty = (_inventory # _invIndex) # 1};
-        _wpnStat = format ["%1 NORM %2", _rktCode, _qty];
-        private _total = 0;
-        {if (_x isNotEqualTo []) then {_total = _total + (_x # 1)}} forEach _inventory;
-        if (_total == 0) then {_wpnStat = "NO RKTS"};
-        // RTOF=NN until the last volley launched arrives
-        private _rtof = (_heli getVariable ["fza_ah64_rocketTofEnd", -1]) - CBA_missionTime;
-        if (_rtof > 0) then {
-            _wpnStat = "RTOF=" + ([str (ceil _rtof), "00"] call fza_fnc_padString);
-        };
-    };
-    case WAS_WEAPON_MSL: {
-        _wpnCtl  = _manual + "MSL";
-        // The trajectory and this crew station's missile MODE
-        _wpnStat = (_heli getVariable ["fza_ah64_hellfireTrajectory", "LO"]) + "-" + ([_heli, "fza_ah64_mslMode"] call fza_fnc_getSeatVariable);
-        // Shared by both crew stations (fza_hellfire_fnc_tofStart); each drops the missiles that have arrived from its own copy
-        private _tofList = _heli getVariable ["fza_ah64_tofCountDown", []];
-        private _pending = _tofList select {_x isEqualType [] && {(_x # 0) > CBA_missionTime}};
-        if (count _pending != count _tofList) then {
-            _heli setVariable ["fza_ah64_tofCountDown", _pending];
-        };
-        if (_pending isNotEqualTo []) then {
-            (_pending # 0) params ["_arrival", "_laseCue"];
-            private _left = ceil (_arrival - CBA_missionTime);
-            private _nn   = [str _left, "00"] call fza_fnc_padString;
-            _wpnStat = "HFTOF=" + _nn;
-            // Locked on after launch, the cue to lase the target for 4 s from 12 s to go (fza_hellfire_fnc_tofStart)
-            if (_laseCue && {_left <= 12} && {_left > 8}) then {_wpnStat = format ["LASE %1 TRGT", _nn]};
-        };
-        if (CBA_missionTime - (_heli getVariable ["fza_ah64_mslLaunchAt", -1e6]) < 2) then {_wpnStat = "MSL LAUNCH"};
-        // An RF missile that found no target (fza_hellfire_fnc_arhSeekerUpdate)
-        if (CBA_missionTime - (_heli getVariable ["fza_ah64_rfNoAcquireAt", -1e6]) < 4) then {_wpnStat = "NO ACQUIRE"};
-    };
-};
-
-// The trigger pulled by this crew station holding no weapon (fza_fnc_coreControlHandle)
-if (CBA_missionTime < ((_heli getVariable ["fza_ah64_trigger_" + _seat, [-1e6, -1]]) # 1)) then {_wpnStat = "WEAPON?"};
+([_heli, _seat, _m getOrDefault ["msl", []]] call fza_ihadss_fnc_hadWeapon) params ["_wpnCtl", "_wpnStat"];
 
 private _sightStat = "";
-if (_fcrOn && {_heli getVariable ["fza_ah64_fcrcscope", false]}) then {_sightStat = "CSCOPE"};
-// The pilot has the TADS as the night vision sensor
-([_heli] call fza_ihadss_fnc_tadsNvs) params ["_tadsNvsMode", "_tadsNvsSeat"];
-if (!_isPilot && {_tadsNvsMode != NVS_MODE_OFF} && {_tadsNvsSeat == "plt"}) then {_sightStat = "PLT TADS"};
 // REMOTE, the CPG's: with missiles actioned, the priority channel on a code other than the LRFD's, so a missile would
 // guide on someone else's laser
 private _priChannel = _heli getVariable ["fza_ah64_laserMissilePrimaryCode", -1];
@@ -356,34 +300,37 @@ private _fcrState  = (_heli getVariable ["fza_ah64_fcrState", [FCR_MODE_OFF]]) #
 if (_fcrOn && {_fcrState in [FCR_MODE_ON_SINGLE, FCR_MODE_ON_CONTINUOUS]}) then {_sightStat = "FCR XMIT"};
 // The LRFD code selected has no laser code behind it
 if (!_isPilot && {!(((_heli getVariable ["fza_ah64_laserChannelIndex", createHashMap]) getOrDefault [_heli getVariable ["fza_ah64_laserLRFDCode", ""], ""]) isEqualType 0)}) then {
-    _sightStat = "RFDCODE?";
+    _sightStat = "LRFD CODE ?";
 };
 if (!_isPilot && {!(((_heli getVariable ["fza_ah64_laserChannelIndex", createHashMap]) getOrDefault [_heli getVariable ["fza_ah64_laserLSTCode", ""], ""]) isEqualType 0)}) then {
-    _sightStat = "LSTCODE?";
+    _sightStat = "LST CODE ?";
 };
 if (_nvsMode == NVS_MODE_FIXED) then {_sightStat = "NVS FIXED"};
-if (_atLimit) then {_sightStat = "LIMITS"};
+if (_atLimit || {CBA_missionTime < (_heli getVariable ["fza_ah64_rfiLimitsUntil_" + _seat, -1])}) then {_sightStat = "LIMITS"};
+if (CBA_missionTime < (_heli getVariable ["fza_ah64_rfiDataUntil_" + _seat, -1])) then {_sightStat = "RFI DATA?"};
+if (_fcrOn && {_sight == SIGHT_FCR || {_curAcq == "RFI"}} && {(_heli getVariable ["fza_ah64_ase_rfiPwr", ASE_RFI_STATE_ON]) == ASE_RFI_STATE_ON}
+    && {_heli getHitPointDamage "hit_msnEquip_fcr" >= SYS_FCR_DMG_THRESH}) then {_sightStat = "RFI FAIL"};
 if (_fcrOn && {_fcrState == FCR_MODE_FAULT}) then {_sightStat = "FCR FAIL"};
 if (_isPilot && {_heli getHitPointDamage "hit_msnEquip_pnvs_flir" >= SYS_SIGHT_DMG_THRESH}) then {_sightStat = "NVS FAIL"};
-// The day TV failed leaves the DVO and FLIR
-if (!_isPilot && {_heli getHitPointDamage "hit_msnEquip_tads_dtv" >= SYS_SIGHT_DMG_THRESH}) then {_sightStat = "TV FAIL"};
 if (!_isPilot && {_heli getHitPointDamage "hit_msnEquip_tads_flir" >= SYS_SIGHT_DMG_THRESH && _heli getHitPointDamage "hit_msnEquip_tads_dtv" >= SYS_SIGHT_DMG_THRESH}) then {_sightStat = "TADS FAIL"};
 
 // A target just stored (fza_fnc_targetingStore) shows for 3 seconds in place of the inhibit message
-// The inhibits are the aiming crew station's, shown to it and to any crew station holding the weapon
-private _holdsWeapon = _was != WAS_WEAPON_NONE && {_seat in (_heli getVariable ["fza_ah64_wasSeats", []])};
-private _inhibit = ["", _heli getVariable ["fza_ah64_weaponInhibited", ""]]
-    select (_holdsWeapon || {(_heli getVariable ["fza_ah64_weaponInhibitedSeat", ""]) == _seat});
+// The inhibit of the weapon held, from its driver, or this crew station's own line of sight inhibit (fza_fnc_weaponInhibit)
+private _inhibit = [_heli, _seat] call fza_fnc_weaponInhibit;
+// TARGET DATA? stops the launch like an inhibit (fza_fnc_weaponAim) but is a sight status message
+if (_inhibit == "TARGET DATA?") then {
+    if !(_sightStat in ["FCR FAIL", "NVS FAIL", "TADS FAIL"]) then {_sightStat = _inhibit};
+    _inhibit = "";
+};
 (_heli getVariable ["fza_ah64_targetStoreMsg", ["", 0, ""]]) params ["_storeMsg", "_storeUntil", ["_storeSeat", _seat]];
 if (_storeSeat != _seat) then {_storeUntil = 0};
 if (CBA_missionTime < _storeUntil) then {_inhibit = _storeMsg};
 // This crew station's own trigger pressed with the gun straight after a rocket or missile launch
-if (_holdsWeapon && {_was == WAS_WEAPON_GUN} && {[_heli, _seat] call fza_fnc_weaponAltLaunch}) then {_inhibit = "ALT LAUNCH"};
+if (_was == WAS_WEAPON_GUN && {[_heli, _seat] call fza_fnc_weaponAltLaunch}) then {_inhibit = "ALT LAUNCH"};
+// A HIDAS SEMI dispense waiting for consent (fza_ase_fnc_cmds), to both crew stations, before anything else
+if ((_heli getVariable ["fza_ah64_ase_cmdsConsent", []]) isNotEqualTo []) then {_inhibit = "CMDS CONSENT"};
 
-// The CPG's tracker status (fza_ihadss_fnc_lstUpdate)
-private _tracker = ["", _heli getVariable ["fza_ah64_lstStatus", ""]] select !_isPilot;
-
-_m set ["had", [_sightSel, _range, _wpnCtl, _curAcq, _sightStat, _wpnStat, _inhibit, _tracker]];
+_m set ["had", [_sightSel, _range, _wpnCtl, _curAcq, _sightStat, _wpnStat, _inhibit]];
 
 if (_mpd) then {
     _m set ["hd", true];

@@ -1,7 +1,6 @@
-class UserActionsConflictGroups{
-    class CollisionGroups
-    {
-        fza_ah64_collisionGroups[] = {
+class UserActionsConflictGroups {
+    class ActionGroups {
+        fza_ah64[] = {
             "fza_ah64_v30_sightSelectHMD",
             "fza_ah64_v30_sightSelectTADS",
             "fza_ah64_v30_sightSelectFCR",
@@ -14,6 +13,7 @@ class UserActionsConflictGroups{
             "fza_ah64_symbologySelectPress",
             "fza_ah64_laserDesig",
             "fza_ah64_fcrSingleScan",
+            "fza_ah64_fcrContinuousScan",
             "fza_ah64_cpgStoreUpdate",
             "fza_ah64_missileAdvance",
             "fza_ah64_wasGun",
@@ -27,7 +27,9 @@ class UserActionsConflictGroups{
             "fza_ah64_fcrScanSize_M",
             "fza_ah64_fcrScanSize_N",
             "fza_ah64_fcrScanSize_Z",
+            "fza_ah64_fcrCued",
             "fza_ah64_flare",
+            "fza_ah64_chaffConsent",
             "fza_ah64_tadsLHGFov_W",
             "fza_ah64_tadsLHGFov_M",
             "fza_ah64_tadsLHGFov_N",
@@ -40,11 +42,44 @@ class UserActionsConflictGroups{
             "fza_ah64_lstAuto",
             "fza_ah64_lstOff",
             "fza_ah64_lstManual",
+            "fza_ah64_iatEngage",
+            "fza_ah64_iatOffset",
+            "fza_ah64_iatPolarityWhite",
+            "fza_ah64_iatPolarityAuto",
+            "fza_ah64_iatPolarityBlack",
             "fza_ah64_radialMenu",
             "fza_ah64_radialUp",
             "fza_ah64_radialDown",
             "fza_ah64_radialLeft",
-            "fza_ah64_radialRight"
+            "fza_ah64_radialRight",
+            "fza_ah64_mpdCursorUp",
+            "fza_ah64_mpdCursorDown",
+            "fza_ah64_mpdCursorLeft",
+            "fza_ah64_mpdCursorRight",
+            "fza_ah64_mpdCursorEnter",
+            "fza_ah64_mpdCursorDisplaySelect"
         };
+        // Vanilla actions the aircraft uses (fza_fnc_coreControlHandle)
+        fza_ah64_vanilla[] = {
+            "defaultAction",
+            "SwitchWeaponGrp1",
+            "SwitchWeaponGrp2",
+            "SwitchWeaponGrp3",
+            "SwitchWeaponGrp4",
+            "nextWeapon",
+            "prevWeapon",
+            "zoomIn",
+            "zoomOut",
+            "NightVision",
+            "Headlights"
+        };
+    };
+    class CollisionGroups {
+        fza_ah64[] = {"fza_ah64", "fza_ah64_vanilla"};
+    };
+    class Exceptions {
+        fza_ah64_wasGun[] = {"fza_ah64_wasGun", "SwitchWeaponGrp1"};
+        fza_ah64_wasRkt[] = {"fza_ah64_wasRkt", "SwitchWeaponGrp2"};
+        fza_ah64_wasMsl[] = {"fza_ah64_wasMsl", "SwitchWeaponGrp3"};
     };
 };

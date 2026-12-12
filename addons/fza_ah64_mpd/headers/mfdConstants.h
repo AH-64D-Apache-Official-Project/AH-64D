@@ -13,7 +13,10 @@
 #define MFD_IND_EMER_HYD 7
 #define MFD_IND_MSTR_CAUT 8
 #define MFD_IND_MSTR_WARN 9
-//14 to 18: ENG page timers and emergency title
+//14 to 17: ENG page timers
+//18, 19: MPD cursor
+//100: past both MPDs' ranges (mfdMaxUserValues is 101)
+#define MFD_IND_TW_UNLK 100
 
 #define MFD_TEXT_IND_UFDTEXT0 0
 #define MFD_TEXT_IND_KU 9
@@ -140,13 +143,7 @@
 #define MFD_IND_ENG_NG_RANGE_1 23
 #define MFD_IND_ENG_NG_RANGE_2 24
 
-//Where each timed range starts, 0 when unused
-#define MFD_IND_ENG_TORQUE_SUB_1 25
-#define MFD_IND_ENG_TORQUE_SUB_2 26
-#define MFD_IND_ENG_TGT_SUB_1 27
-#define MFD_IND_ENG_TGT_SUB_2 28
-#define MFD_IND_ENG_TGT_SUB_3 29
-#define MFD_IND_ENG_TGT_SUB_4 30
+#define MFD_IND_ENG_EMER_TITLE_LEN 25
 
 //Not offset, as 31 to 38 on the page are the ACQ list's; both MPDs show the same
 //Which engines' timers are running: 0 neither, 1 engine 1, 2 engine 2, 3 both
@@ -154,8 +151,6 @@
 #define MFD_IND_ENG_TGT_TIMER_AT 15
 #define MFD_IND_ENG_NG_TIMER_AT 16
 #define MFD_IND_ENG_NP_TIMER_AT 17
-
-#define MFD_IND_ENG_EMER_TITLE_LEN 18
 
 #define MFD_TEXT_IND_ENG_TORQUE_1 0
 #define MFD_TEXT_IND_ENG_TORQUE_2 1
@@ -244,6 +239,8 @@
 #define MFD_TEXT_IND_WPN_ACQ_SRC 0
 #define MFD_TEXT_IND_WPN_SIGHT 1
 #define MFD_TEXT_IND_WPN_CMS_QTY 2
+//HIDAS: the flare total, over the chaff total in MFD_TEXT_IND_WPN_CMS_QTY
+#define MFD_TEXT_IND_WPN_CMS_FL 23
 #define MFD_TEXT_IND_WPN_ROCKET_POD_1_4_TEXT 3
 #define MFD_TEXT_IND_WPN_ROCKET_POD_2_3_TEXT 4
 #define MFD_TEXT_IND_WPN_GUN_ROUNDS 5
@@ -280,6 +277,7 @@
 
 //TSD Root page indices
 #define MFD_IND_TSD_ROOT_SHOW_WPT_DATA_CURRTE 0
+#define MFD_IND_TSD_ROOT_RJAM 1
 
 #define MFD_TEXT_IND_TSD_ROOT_ENDR 0
 #define MFD_TEXT_IND_TSD_ROOT_WPDEST 1
@@ -301,6 +299,13 @@
 #define MFD_IND_TSD_SHOW_WIND 8
 #define MFD_IND_TSD_SHOW_ENDR 9
 #define MFD_IND_TSD_ASE_FOOTPRINT 10
+#define MFD_IND_TSD_SHOW_INACTIVE_ZONES 11
+#define MFD_IND_TSD_SHOW_AREAS 12
+#define MFD_IND_TSD_SHOW_LINES 29
+// Shares 30 with ZN, which is a different subpage
+#define MFD_IND_TSD_SHOW_OBST 30
+// The ACQ list's first slot: it is only drawn on the top level (fza_mpd_fnc_pageTSDDraw)
+#define MFD_IND_TSD_SHOW_RFI 31
 
 #define MFD_IND_TSD_OPEN_POPOUT 13
 #define MFD_IND_TSD_ACQ_BOX 14
@@ -309,8 +314,56 @@
 #define MFD_IND_TSD_SCALE_BOXES 17
 #define MFD_IND_TSD_PHASE 18
 #define MFD_IND_TSD_SUBPAGE 19
+// The map frozen (FRZ, CAQ, PAN): the flag, the heading the map is drawn at, CAQ choosing, and the live ownship's place and
+// turn over the frozen map
+#define MFD_IND_TSD_FROZEN       20
+#define MFD_IND_TSD_HSI_HDG      21
+#define MFD_IND_TSD_CAQ          22
+#define MFD_IND_TSD_OWNSHIP_X    23
+#define MFD_IND_TSD_OWNSHIP_Y    24
+#define MFD_IND_TSD_OWNSHIP_ROT  25
+// The MPD cursor is on a point it can choose, drawn over a black circle in the cursor's centre
+#define MFD_IND_TSD_CURSOR_POINT 26
+// ZOOM: the map 20 percent larger about the ownship
+#define MFD_IND_TSD_ZOOM         27
+// The MPD cursor is over the map, where it chooses points and pans
+#define MFD_IND_TSD_CURSOR_MAP   28
 
 #define MFD_TEXT_IND_TSD_ACQ_SRC 19
+//The bearing to the active waypoint, on every subpage: RTM's text runs to 37 and the ACQ list's is 38
+#define MFD_TEXT_IND_TSD_WPT_HDG 39
+
+// ZN, local to subpage 6
+#define MFD_IND_TSD_ZN_VARIANT    0
+#define MFD_IND_TSD_ZN_OPT        1
+#define MFD_IND_TSD_ZN_DRAW       2
+#define MFD_IND_TSD_ZN_NF_SINGLE  3
+#define MFD_IND_TSD_ZN_FCR_POWER  4
+#define MFD_IND_TSD_ZN_ANY        5
+#define MFD_IND_TSD_ZN_SEL        12
+#define MFD_IND_TSD_ZN_EDIT       29
+#define MFD_IND_TSD_ZN_TYPE       30
+// The eight zones' states on NF SEL and ASN: 0 empty, 1 drawn, 2 active
+#define MFD_IND_TSD_ZN_SLOTS      [1, 2, 3, 4, 5, 6, 7, 11]
+#define MFD_IND_TSD_ZN_SLOT_1     1
+#define MFD_IND_TSD_ZN_SLOT_2     2
+#define MFD_IND_TSD_ZN_SLOT_3     3
+#define MFD_IND_TSD_ZN_SLOT_4     4
+#define MFD_IND_TSD_ZN_SLOT_5     5
+#define MFD_IND_TSD_ZN_SLOT_6     6
+#define MFD_IND_TSD_ZN_SLOT_7     7
+#define MFD_IND_TSD_ZN_SLOT_8     11
+
+#define MFD_TEXT_IND_TSD_ZN_COUNT 0
+#define MFD_TEXT_IND_TSD_ZN_SEL   1
+#define MFD_TEXT_IND_TSD_ZN_DEL   2
+// The eight zones' labels on NF SEL and ASN, 0-7
+#define MFD_TEXT_IND_TSD_ZN_SLOT_1 0
+// The PAN page: the pan heading, the last POINT panned to, and the route's next and last waypoints from the pan location
+#define MFD_TEXT_IND_TSD_PAN_HDG      20
+#define MFD_TEXT_IND_TSD_PAN_POINT    21
+#define MFD_TEXT_IND_TSD_PAN_NEXT_WPT 22
+#define MFD_TEXT_IND_TSD_PAN_LAST_WPT 23
 
 //TSD WPT page indices
 #define MFD_IND_TSD_WPT_VARIANT 0
@@ -338,6 +391,22 @@
 #define MFD_TEXT_IND_TSD_RTE_RVW_DETAILS_1 16
 #define MFD_TEXT_IND_TSD_RTE_RVW_DETAILS_2 17
 #define MFD_TEXT_IND_TSD_RTE_RVW_DETAILS_3 18
+
+// The RTM page (RTE variant 7): five routes a page. Text 19 and 38 belong to ACQ.
+#define MFD_IND_TSD_RTM_PAGE            1
+#define MFD_IND_TSD_RTM_CURRENT         2
+#define MFD_IND_TSD_RTM_DELETE          3
+#define MFD_IND_TSD_RTM_CONFIRM         4
+
+#define MFD_TEXT_IND_TSD_RTM_COL_1      0
+#define MFD_TEXT_IND_TSD_RTM_COL_2      6
+#define MFD_TEXT_IND_TSD_RTM_COL_3      12
+#define MFD_TEXT_IND_TSD_RTM_COL_4      20
+#define MFD_TEXT_IND_TSD_RTM_COL_5      26
+#define MFD_TEXT_IND_TSD_RTM_COLS       [0, 6, 12, 20, 26]
+#define MFD_TEXT_IND_TSD_RTM_NAME_1     32
+#define MFD_TEXT_IND_TSD_RTM_PAGE       37
+#define MFD_TEXT_IND_TSD_RTM_CONFIRM    18
 
 #define MFD_TEXT_IND_TSD_WPT_CURRENT_POINT 0
 #define MFD_TEXT_IND_TSD_WPT_DETAILS_1 1
@@ -372,8 +441,17 @@
 #define MFD_IND_FCR_SCAN_SIZE        18
 #define MFD_IND_FCR_TPM_OBS_SHOW     20
 #define MFD_IND_FCR_ATM_SECTOR_ROT   21
-#define MFD_IND_FCR_TGT_BARRIER      22
+// TGT is shown: there are targets to store, or it is selected (fza_mpd_fnc_fcrTgtDraw)
+#define MFD_IND_FCR_TGT_AVAIL        22
 #define MFD_IND_FCR_SIGHT_FCR        23
+// Display zoom: 0 off, 1 choosing the area with the cursor, 2 zoomed
+#define MFD_IND_FCR_ZOOM             24
+// The MPD cursor is on a target symbol it can choose, drawn over a black circle in the cursor's centre
+#define MFD_IND_FCR_CURSOR_TARGET    25
+// The MPD cursor is over the FCR target area (fza_mpd_fnc_cursorInArea)
+#define MFD_IND_FCR_CURSOR_AREA      26
+// TGT: the cursor stores the FCR targets it picks, with the store status window (fza_mpd_fnc_fcrTgtDraw)
+#define MFD_IND_FCR_TGT_MODE         27
 
 #define MFD_IND_FCR_INSTALLED 19
 
@@ -384,6 +462,10 @@
 #define MFD_TEXT_IND_FCR_SS    3
 #define MFD_TEXT_IND_FCR_WC    4
 #define MFD_TEXT_IND_FCR_ACQ_SRC 5
+// TGT's store status window: the next target file address, and the ones stored since TGT was selected
+#define MFD_TEXT_IND_FCR_TGT_NEXT   12
+#define MFD_TEXT_IND_FCR_TGT_LIST_1 13
+#define MFD_FCR_TGT_LIST_LINES      17
 #define MFD_TEXT_IND_FCR_WS    6
 // TPM-specific text slots (slots 7-9, only used when MFD_IND_FCR_MODE == FCR_DISP_MODE_TPM)
 #define MFD_TEXT_IND_FCR_TPM_PROF  7
@@ -397,21 +479,55 @@
 #define MFD_IND_ASE_RLWR_PWR     1
 #define MFD_IND_ASE_IRJAM_PWR    2
 #define MFD_IND_ASE_IRJAM_STATE  3
+#define MFD_IND_ASE_RJAM_STATE   4
 #define MFD_IND_ASE_AUTOPAGE     5
 #define MFD_IND_ASE_BRITISH      6
 #define MFD_IND_ASE_AMERICAN     7
-//--Azimuth
-#define MFD_IND_ASE_01_AZ 13
-#define MFD_IND_ASE_02_AZ 14
-#define MFD_IND_ASE_03_AZ 15
-#define MFD_IND_ASE_04_AZ 16
-#define MFD_IND_ASE_05_AZ 17
-#define MFD_IND_ASE_06_AZ 18
-#define MFD_IND_ASE_07_AZ 19
+#define MFD_IND_ASE_RJAM_XMIT    8
+//--HIDAS
+#define MFD_IND_ASE_CMDS_MODE    9
+#define MFD_IND_ASE_VOICE        10
+//Cartridges left: 0 over half, 1 half or less, 2 empty
+#define MFD_IND_ASE_FLARE_L_QTY  11
+#define MFD_IND_ASE_FLARE_R_QTY  12
+#define MFD_IND_ASE_CHAFF_QTY    20
+//ASE count of 10 or more
+#define MFD_IND_ASE_COUNT_WIDE   21
+//--RFI
+//0 no FCR mast, 1 off, 2 on
+#define MFD_IND_ASE_RFI_PWR      22
+//0 barriered, 1 available, 2 choosing
+#define MFD_IND_ASE_CAQ          23
+//13-19 and 24-38 are free: the tracking lines are drawn by the page's browser (fza_mpd_fnc_pageASEHtmlDraw), and the
+//ASE page has no ACQ list
 
 //--Text
 #define MFD_TEXT_IND_ASE_CHAFF_COUNT 0
 #define MFD_TEXT_IND_ASE_RLWR_COUNT  1
+#define MFD_TEXT_IND_ASE_FLARE_L     3
+#define MFD_TEXT_IND_ASE_FLARE_R     4
+#define MFD_TEXT_IND_ASE_CHAFF       5
+#define MFD_TEXT_IND_ASE_FL_TOTAL    6
+#define MFD_TEXT_IND_ASE_CH_TOTAL    7
+#define MFD_TEXT_IND_ASE_COUNT       8
+#define MFD_TEXT_IND_ASE_RFI_COUNT   9
+#define MFD_TEXT_IND_ASE_WPT_HDG     10
+
+//--HIDAS threat rings, by threat state: search, then acquisition, track, launch
+#define MPD_ASE_RING_OUTER 0.325
+#define MPD_ASE_RING_3     0.255
+#define MPD_ASE_RING_2     0.185
+#define MPD_ASE_RING_1     0.115
+// Tracking lines' outer ends: just inside the RLWR symbols, and out to the RFI symbols outside the footprint
+#define MPD_ASE_LINE_RLWR  0.25
+#define MPD_ASE_LINE_RFI   0.321
+//RLWR and RFI threat symbols on each format, tuned live with fza_mpd_fnc_threatSymbolTune:
+//[size, text height (both multipliers), characters moved in (of the symbol), RFI symbols' place: ASE ring radius, TSD
+//square's distance from the page edge, FCR extra distance out from the scan sector]. The ASE page and FCR draw their
+//symbols as the TSD does, with the TSD's first three; only their RFI symbols' place is their own.
+#define MPD_THREAT_TUNE_ASE [1, 1, 0, 0.36]
+#define MPD_THREAT_TUNE_TSD [1, 1, 0.08, 0.147]
+#define MPD_THREAT_TUNE_FCR [1, 1.1, 0.06, 0]
 
 #define MFD_TEXT_IND_FREQ_A 0
 #define MFD_TEXT_IND_FREQ_B 1
@@ -510,7 +626,7 @@
 //0-32 IN USE FOR ADDON NAMES
 #define MFD_TEXT_VER_PAGESTR 39
 
-#define MFD_IND_VER_PAGENUM 39
+#define MFD_IND_VER_PAGENUM 33
 
 
 #define MFD_TEXT_COORD_LINE_0 2
@@ -630,6 +746,12 @@
 // B5, the crew station's coordinate point, and its name
 #define MFD_IND_ACQ_OPT_POINT 38
 #define MFD_TEXT_IND_ACQ_POINT 38
+// The crew station's MPD cursor (fza_mpd_fnc_cursorUpdate), not offset: its X from 1 to 2 on the left MPD, 3 to 4 on
+// the right, 0 while on neither; and its Y
+#define MFD_IND_CURSOR_X      18
+#define MFD_IND_CURSOR_Y      19
+// Per MPD, on every page: 100 + the VAB the cursor is on there, whose labels are drawn bold (headers\cursor.h), else 0
+#define MFD_IND_CURSOR_VAB    39
 
 #define MFD_INDEX_OFFSET(num) (([MFD_OFFSET_L, MFD_OFFSET_R] select _mpdIndex) + (num))
 

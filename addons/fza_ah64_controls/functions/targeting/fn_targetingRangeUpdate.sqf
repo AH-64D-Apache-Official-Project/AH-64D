@@ -29,7 +29,7 @@ if (isNil "_seat") exitWith {};
 
 // Actioning rockets, the only weapon that does, starts the range source on the last manual range, or the default
 // without one; another source can be selected after
-private _was     = _heli getVariable ["fza_ah64_was", WAS_WEAPON_NONE];
+private _was     = [_heli, _seat] call fza_fnc_wasHeld;
 private _lastWas = _heli getVariable ["fza_ah64_rangeLastWas", WAS_WEAPON_NONE];
 if (_was != _lastWas) then {
     _heli setVariable ["fza_ah64_rangeLastWas", _was];

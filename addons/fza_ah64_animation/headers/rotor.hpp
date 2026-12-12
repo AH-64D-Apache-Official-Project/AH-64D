@@ -1,4 +1,4 @@
-//Must match unHideValue of mr_blur_hide in the model config
+//Must match the hide values of blade1_blur_rpm and blade1_still_rpm in the model config
 #define ROTOR_BLUR_RPM     0.4
 #define ROTOR_BLUR_HYST    0.02
 

@@ -1,7 +1,9 @@
 #include "\fza_ah64_controls\headers\systemConstants.h"
 params ["_heli", "_mpdIndex", "_control", "_state"];
 
-if ([_heli, _mpdIndex, _control] call fza_mpd_fnc_acqHandleControl) exitWith {};
+// The rocket quantity list covers ACQ at R6 (pages\wpn\rkt.hpp), so R6 is its 24 while it is open
+private _acqShown = (_state get "selectedWeapon") != WAS_WEAPON_RKT || {(_state getOrDefault ["popOutMenu", 0]) == 0};
+if ([_heli, _mpdIndex, _control, _acqShown] call fza_mpd_fnc_acqHandleControl) exitWith {};
 
 private _selectedWeapon = _state get "selectedWeapon";
 
@@ -36,7 +38,7 @@ switch (_control) do {
     };
     case "b2": {
         //Select M230
-        if (_heli getVariable "fza_ah64_was" == WAS_WEAPON_NONE) then {
+        if (([_heli] call fza_fnc_wasHeld) == WAS_WEAPON_NONE) then {
             if (_state get "selectedWeapon" != WAS_WEAPON_GUN) then {
                 _state set ["selectedWeapon", WAS_WEAPON_GUN];
                 _state set ["variant", 0];
@@ -48,7 +50,7 @@ switch (_control) do {
     };
     case "b3": {
         //Select Missile
-        if (_heli getVariable "fza_ah64_was" == WAS_WEAPON_NONE) then {
+        if (([_heli] call fza_fnc_wasHeld) == WAS_WEAPON_NONE) then {
             if (_state get "selectedWeapon" != WAS_WEAPON_MSL) then {
                 _state set ["selectedWeapon", WAS_WEAPON_MSL];
                 _state set ["variant", 0];
@@ -59,7 +61,7 @@ switch (_control) do {
         };
     };
     case "b5": {
-        if (_heli getVariable "fza_ah64_was" == WAS_WEAPON_NONE) then {
+        if (([_heli] call fza_fnc_wasHeld) == WAS_WEAPON_NONE) then {
             if (_state get "selectedWeapon" != WAS_WEAPON_RKT) then {
                 _state set ["selectedWeapon", WAS_WEAPON_RKT];
                 _state set ["variant", 0];

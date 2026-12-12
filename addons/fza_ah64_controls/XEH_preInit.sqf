@@ -97,7 +97,6 @@ private _projName = "AH-64D Official Project";
     2
 ] call CBA_fnc_addSetting;
 
-fza_ah64_pylonsLastCheckMags    = [];
 fza_ah64_overallticker          = 0;
 fza_ah64_sideslip               = 0;
 fza_ah64_tadsLockCheckRunning   = false;
@@ -108,9 +107,9 @@ fza_ah64_tadsFOVs = [
 ] apply {getNumber (_fovConfig >> _x >> "initfov")};
 
 //Scheduler arrays
-fza_ah64_draw3Darray      = [fza_fnc_wasUpdate, fza_fnc_targetingRangeUpdate, fza_ihadss_fnc_controller, fza_fnc_weaponTurretAim, fza_fnc_weaponAim, fza_fcr_fnc_controller, fza_fnc_avionicsSlipIndicator, fza_ase_fnc_aseManager, fza_wca_fnc_update, fza_fire_fnc_update, fza_ufd_fnc_update, fza_dms_fnc_routeData];
-fza_ah64_draw3DarraySlow  = [fza_fnc_weaponPylonCheckValid, fza_fire_fnc_handleRearm, fza_cannon_fnc_update];
-fza_ah64_eachFrameArray   = [fza_mpd_fnc_update, fza_ihadss_fnc_fovControl, fza_hellfire_fnc_controller, fza_light_fnc_controller, fza_anim_fnc_animationUpdate];
+fza_ah64_draw3Darray      = [fza_fnc_targetingRangeUpdate, fza_ihadss_fnc_controller, fza_fnc_weaponTurretAim, fza_fnc_weaponAim, fza_fcr_fnc_controller, fza_fnc_avionicsSlipIndicator, fza_ase_fnc_aseManager, fza_wca_fnc_update, fza_fire_fnc_update, fza_ufd_fnc_update, fza_dms_fnc_routeData];
+fza_ah64_draw3DarraySlow  = [fza_fire_fnc_handleRearm, fza_cannon_fnc_update];
+fza_ah64_eachFrameArray   = [fza_ihadss_fnc_tadsLosSend, fza_fnc_wasUpdate, fza_fnc_weaponTriggerUpdate, fza_fnc_weaponUpdateSelected, fza_mpd_fnc_update, fza_ihadss_fnc_fovControl, fza_hellfire_fnc_controller, fza_light_fnc_controller, fza_anim_fnc_animationUpdate];
 
 //Draw3d handler
 fza_ah64_draw3Dhandler = addMissionEventHandler["Draw3D", {
@@ -119,47 +118,30 @@ fza_ah64_draw3Dhandler = addMissionEventHandler["Draw3D", {
 
 //EachFrame handler
 fza_ah64_eachFrameHandler = addMissionEventHandler["EachFrame", {
-    [0] call fza_fnc_coreEachFrameScheduler;
+    [fza_ah64_eachFrameArray] call fza_fnc_coreEachFrameScheduler;
 }];
+
+//Late EachFrame handler, added from CBA's frame handler so that it runs after it and anything it ran that frame
+fza_ah64_eachFrameLateArray = [fza_mpd_fnc_restoreValues];
+[{
+    fza_ah64_eachFrameLateHandler = addMissionEventHandler ["EachFrame", {
+        [fza_ah64_eachFrameLateArray] call fza_fnc_coreEachFrameScheduler;
+    }];
+}] call CBA_fnc_execNextFrame;
 
 #define OVERRIDE_ACTION(actn) \
     addUserActionEventHandler [actn, "Activate", {[actn, true] call fza_fnc_coreControlHandle}]; \
     addUserActionEventHandler [actn, "Deactivate", {[actn, false] call fza_fnc_coreControlHandle}];
 
-OVERRIDE_ACTION("defaultAction")
+// The trigger's press comes from its action on the aircraft (fza_fnc_weaponTriggerAction)
+addUserActionEventHandler ["defaultAction", "Deactivate", {["defaultAction", false] call fza_fnc_coreControlHandle}];
 OVERRIDE_ACTION("SwitchWeaponGrp1")
 OVERRIDE_ACTION("SwitchWeaponGrp2")
 OVERRIDE_ACTION("SwitchWeaponGrp3")
 OVERRIDE_ACTION("SwitchWeaponGrp4")
 OVERRIDE_ACTION("nextWeapon")
 OVERRIDE_ACTION("prevWeapon")
-OVERRIDE_ACTION("launchCM")
-OVERRIDE_ACTION("vehLockTargets")
 OVERRIDE_ACTION("zoomIn")
 OVERRIDE_ACTION("zoomOut")
 OVERRIDE_ACTION("NightVision")
 OVERRIDE_ACTION("Headlights")
-
-// The vanilla radar toggle is the FCR continuous scan, and only the crew station owning the FCR (by selecting it as its
-// sight) can scan: anyone else's press is swallowed before the radar turns on. Keyboard bindings only, a key handler sees
-// no joystick buttons. Any input of the owner's is recorded, and only that starts the scan (fza_fcr_fnc_stateControl).
-if (hasInterface) then {
-    addUserActionEventHandler ["ActiveSensorsToggle", "Activate", {
-        private _heli = vehicle player;
-        if !(_heli isKindOf "fza_ah64base") exitWith {};
-        private _seat = [_heli] call fza_fnc_getSeat;
-        if (!isNil "_seat" && {FCR_OWNER(_heli) == _seat}) then {
-            _heli setVariable ["fza_fcr_ownerRadarPress", CBA_missionTime, true];
-        };
-    }];
-    [] spawn {
-        waitUntil {!isNull findDisplay 46};
-        (findDisplay 46) displayAddEventHandler ["KeyDown", {
-            params ["", "_key"];
-            private _heli = vehicle player;
-            if (!(_heli isKindOf "fza_ah64base") || {!(_key in actionKeys "ActiveSensorsToggle")}) exitWith {false};
-            private _seat = [_heli] call fza_fnc_getSeat;
-            !isNil "_seat" && {FCR_OWNER(_heli) != _seat}
-        }];
-    };
-};

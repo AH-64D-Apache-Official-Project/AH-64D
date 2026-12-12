@@ -19,14 +19,14 @@ params ["_heli"];
 
 private _sight = [_heli, "fza_ah64_sight"] call fza_fnc_getSeatVariable;
 private _selectedMissile = _heli getVariable ["fza_ah64_selectedMissile", ""];
-private _was = _heli getVariable ["fza_ah64_was", WAS_WEAPON_NONE];
+private _mslHeld = ([_heli, WAS_WEAPON_MSL] call fza_fnc_wasHolder) != "";
 private _laserObj = laserTarget _heli;
 
 // Cached handoff package is sticky across laser on/off (gunners routinely
 // release the laser right as they fire). Only dump it once AGM114L+TADS is
 // no longer selected (covers weapon reselect and leaving TADS); firing
 // resets it via fza_hellfire_fnc_arhOnFired.
-if (_selectedMissile != "fza_agm114l_wep" /*|| _sight != SIGHT_TADS*/ || _was != WAS_WEAPON_MSL) exitWith {
+if (_selectedMissile != "fza_agm114l_wep" /*|| _sight != SIGHT_TADS*/ || !_mslHeld) exitWith {
     [_heli] call fza_hellfire_fnc_tadsRfHandoffReset;
 };
 

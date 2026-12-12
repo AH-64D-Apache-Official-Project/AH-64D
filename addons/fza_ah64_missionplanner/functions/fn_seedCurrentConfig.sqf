@@ -7,7 +7,8 @@ Description:
     the aircraft's actual current configuration.
 
 Parameters:
-    None
+    _keepPlan - true keeps the planner's own plan on the page, and only takes the
+                aircraft's state as what Apply compares against (default false)
 
 Returns:
     true / false
@@ -16,6 +17,7 @@ Author:
     FZA Missionplanner
 ---------------------------------------------------------------------------- */
 disableSerialization;
+params [["_keepPlan", false, [false]]];
 
 private _display = uiNamespace getVariable ["fza_mplanner_display", displayNull];
 if (isNull _display) exitWith { false };
@@ -61,6 +63,7 @@ private _cannonRds = _heli ammo "fza_m230";
 // ── Fuel (per-tank kg → gallons) ─────────────────────────────────────────────
 // Max kg values come from vehicle variables set by bmkhs_fnc_coreConfig.
 // Fallback to typical Apache values if not yet set.
+[_heli] call fza_mplanner_fnc_fuelSync;
 private _maxFwdKg = _heli getVariable ["bmkhs_fwdTankMax", 473.1];
 private _maxAftKg = _heli getVariable ["bmkhs_aftTankMax", 668.5];
 private _maxCtrKg = _heli getVariable ["bmkhs_ctrTankMax", 300.7];
@@ -133,7 +136,17 @@ private _buildHfRail = {
 };
 
 private _auxGal = 0;
-if ("fza_230gal_auxTank" in _mags) then { _auxGal = 230 };
+private _stations = _heli getVariable ["bmkhs_stations", []];
+{
+    private _tank = _x;
+    private _pylons = (_stations param [(_tank get "station") - 1, createHashMap]) getOrDefault ["pylons", []];
+    if (_pylons findIf {["auxTank", _mags param [_x - 1, ""]] call BIS_fnc_inString} > -1) then {
+        private _capKg = _tank get "capacity";
+        if (_capKg > 0) then {
+            _auxGal = _auxGal + (round ((_heli getVariable [(_tank get "varName") + "Mass", 0]) / _capKg * 230) min 230 max 0);
+        };
+    };
+} forEach (_heli getVariable ["bmkhs_auxTanks", []]);
 
 private _pylonJsonArr = [];
 {
@@ -214,9 +227,10 @@ private _stateJson = format [
 ];
 
 private _jsCode = format [
-    "window.fza_mplanner_receiveCurrentConfig && window.fza_mplanner_receiveCurrentConfig('%1');",
-    _stateJson call _jsEscape
+    "window.fza_mplanner_receiveCurrentConfig && window.fza_mplanner_receiveCurrentConfig('%1', %2);",
+    _stateJson call _jsEscape,
+    ["false", "true"] select _keepPlan
 ];
-[_browser, _jsCode] call compile "params ['_b','_c']; _b ctrlWebBrowserAction ['ExecJS', _c];";
+[_browser, [_jsCode] call fza_mplanner_fnc_jsText] call fza_mpd_fnc_execJs;
 
 true

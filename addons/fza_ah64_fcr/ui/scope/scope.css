@@ -1,3 +1,4 @@
+/*@FCR_FONT@*/
 html, body {
     margin: 0;
     padding: 0;
@@ -7,6 +8,7 @@ html, body {
     background: transparent;
 }
 
+#zones,
 #overlay {
     position: absolute;
     top: 0;

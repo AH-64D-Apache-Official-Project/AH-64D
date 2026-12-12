@@ -65,8 +65,9 @@ for "_i" from 0 to 1 do {
     _heli setUserMFDText  [MFD_INDEX_OFFSET(MFD_TEXT_IND_ENG_NP_1 + _i), _engNp toFixed 0];
     _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_ENG_NP_RANGE_1 + _i), [_engNp / 100, _engine get "npLimits"] call _range];
 
-    // Ng is also red below its minimum while the engine runs
-    private _ngRange = [[_engNg / 100, _engine get "ngLimits"] call _range, 2] select ((_engStates # _i) == "ON" && {_engNg / 100 < (_engine get "ngMin")});
+    // Ng is red and boxed at or below its minimum, compared as displayed
+    private _ngLow   = round (_engNg * 10) <= round ((_engine get "ngMin") * 1000);
+    private _ngRange = [[_engNg / 100, _engine get "ngLimits"] call _range, 3] select _ngLow;
     _heli setUserMFDText  [MFD_INDEX_OFFSET(MFD_TEXT_IND_ENG_NG_1 + _i), _engNg toFixed 1];
     _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_ENG_NG_RANGE_1 + _i), _ngRange];
 
@@ -93,23 +94,11 @@ _heli setUserMFDValue [MFD_IND_ENG_NP_TIMER_AT, [(_limitTimers # 0) # 0, (_limit
 _heli setUserMFDText  [MFD_INDEX_OFFSET(MFD_TEXT_IND_ENG_NP_TIMER_1), [(_limitTimers # 0) # 0] call _timer];
 _heli setUserMFDText  [MFD_INDEX_OFFSET(MFD_TEXT_IND_ENG_NP_TIMER_2), [(_limitTimers # 1) # 0] call _timer];
 
-// The red bar marks a set's maximum; a yellow bar marks where each timed range below it starts
+// The red bar marks a set's maximum
 private _tqMarks  = [_engines # 0] call _tqLimits;
 private _tgtMarks = (_engines # 0) get _tgtKey;
-private _starts   = {
-    params ["_limits"];
-    ((_limits select [0, count _limits - 1]) select {(_x # 1) > 0}) apply {_x # 0}
-};
-private _tqStarts  = [_tqMarks] call _starts;
-private _tgtStarts = [_tgtMarks] call _starts;
 _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_ENG_TORQUE_BAR), ((_tqMarks select -1) # 0) * 100];
 _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_ENG_TGT_BAR), (_tgtMarks select -1) # 0];
-for "_i" from 0 to 1 do {
-    _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_ENG_TORQUE_SUB_1 + _i), (_tqStarts param [_i, 0]) * 100];
-};
-for "_i" from 0 to 3 do {
-    _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_ENG_TGT_SUB_1 + _i), _tgtStarts param [_i, 0]];
-};
 
 private _engineStarted = 0;
 
@@ -132,7 +121,7 @@ if (_procedure isNotEqualTo []) then {
     _pagemode = 4;
     _procedure params ["_title", "_steps"];
     _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_ENG_EMER_TITLE), _title];
-    _heli setUserMFDValue [MFD_IND_ENG_EMER_TITLE_LEN, count _title];
+    _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_ENG_EMER_TITLE_LEN), count _title];
     for "_i" from 0 to 6 do {
         _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_ENG_EMER_1 + _i), _steps param [_i, ""]];
     };

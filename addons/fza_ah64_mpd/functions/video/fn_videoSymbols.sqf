@@ -10,7 +10,8 @@ Description:
     centred). The same symbols as the HDU's (fza_ihadss_fnc_htmlIcons): flight
     format, the head tracker, flight path vector and fly-to cue; the cued LOS
     reticle; the rocket steering cursor; the C-SCOPE FCR targets, or with TPM
-    its obstacles and terrain profile lines.
+    its obstacles and terrain profile lines; with the TADS symbology the IAT
+    gates.
 
 Parameters:
     _heli      - The helicopter
@@ -19,7 +20,7 @@ Parameters:
     _symbology - The symbology shown with it, "TADS", "C-FLT" or "P-FLT"
 
 Returns:
-    [icons [[texture, x, y, size]], TPM lines [[line, [x, y, ...]]]]
+    [icons [[texture, x, y, size]], TPM lines [[line, [x, y, ...]]], IAT gate strips [[x, y, w, h]]]
 
 Examples:
     --- Code
@@ -50,13 +51,15 @@ switch (true) do {
         _fwd    = vectorNormalized ((_heli selectionPosition "driverview_dir") vectorDiff _camPos);
     };
     case (_target != "" || {_symbology == "TADS"}): {
-        ([_heli] call fza_ihadss_fnc_tadsLos) params ["_tadsPos", "_tadsDir"];
-        _camASL = _heli modelToWorldVisualWorld _tadsPos;
-        _fwd    = _tadsDir;
+        ([_heli] call fza_ihadss_fnc_tadsLos) params ["_tadsPos", "_tadsDir", "", "_turretDir"];
+        _camASL = _tadsPos;
+        // The NVS picture is the game's render target, on the turret
+        _fwd    = _heli vectorWorldToModelVisual ([_tadsDir, _turretDir] select (_target == "fza_ah64_tadscam_nvs"));
         _fov    = if (_target == "fza_ah64_tadscam_nvs") then {
             getNumber (configOf _heli >> "RenderTargets" >> "gunnertads_nvs" >> "View01" >> "fov")
         } else {
-            fza_ah64_tadsFOVs select (_heli getVariable ["fza_ihadss_tadsOpticsMode", _heli getTurretOpticsMode [0]])
+            (fza_ah64_tadsFOVs select (_heli getVariable ["fza_ihadss_tadsOpticsMode", _heli getTurretOpticsMode [0]]))
+                max ([0, TADS_CAMERA_MIN_FOV] select (_target in ["fza_ah64_tadscam_dtv", "fza_ah64_tadscam_flir"]))
         };
     };
     default {
@@ -71,7 +74,7 @@ switch (true) do {
         };
     };
 };
-if (_fwd isEqualTo []) exitWith {[[], []]};
+if (_fwd isEqualTo []) exitWith {[[], [], []]};
 _fwd = vectorNormalized _fwd;
 private _right = vectorNormalized (_fwd vectorCrossProduct [0, 0, 1]);
 private _up    = _right vectorCrossProduct _fwd;
@@ -120,12 +123,13 @@ private _place = {
 };
 
 private _mode = _heli getVariable ["fza_ah64_hmdfsmode", "trans"];
-private _was  = _heli getVariable ["fza_ah64_was", WAS_WEAPON_NONE];
+private _symSeat = ["cpg", "plt"] select (_symbology == "P-FLT");
+private _was  = [_heli, _symSeat] call fza_fnc_wasHeld;
 
 if (_flight) then {
     ["headtracker" call _ihTex, [[0, 1, 0], true] call _project, 64] call _place;
     if (_mode in ["trans", "cruise"]) then {
-        private _velWorld = _heli getVariable ["bmkhs_velWorldSpaceNoWind", [0, 0, 0]];
+        private _velWorld = _heli getVariable ["bmkhs_velWorldSpaceNoWindFiltered", [0, 0, 0]];
         if (vectorMagnitude _velWorld * MPS_TO_KNOTS > 5) then {
             ["fpv" call _ihTex, (vectorNormalized _velWorld) call _dir, 64, true] call _place;
         };
@@ -150,10 +154,8 @@ if (!isNil "_acqVec" && {vectorMagnitude _acqVec > 0}) then {
 if (_was == WAS_WEAPON_RKT) then {
     private _losAz     = _heli getVariable ["fza_ah64_rocketSteerAz", 0];
     private _pylonElev = _heli getVariable ["fza_ah64_rocketPylonElev", 0];
-    // Inhibited for the aiming crew station and those holding the rockets, as on that crew station's HMD
-    private _symSeat   = ["cpg", "plt"] select (_symbology == "P-FLT");
-    private _inhibit   = (_heli getVariable ["fza_ah64_weaponInhibited", ""]) != ""
-        && {_symSeat in (_heli getVariable ["fza_ah64_wasSeats", []]) || {(_heli getVariable ["fza_ah64_weaponInhibitedSeat", ""]) == _symSeat}};
+    // Inhibited as on that crew station's HMD (fza_fnc_weaponInhibit)
+    private _inhibit   = ([_heli, _symSeat] call fza_fnc_weaponInhibit) != "";
     private _pylonMin  = [HYDRA_PYLON_MIN_AIR, HYDRA_PYLON_MIN_GROUND] select ([_heli] call bmkhs_fnc_stateOnGround);
     private _cx = ((320 + _losAz * 16) max 170) min 495;
     private _cy = ((290 - (_pylonElev - _pylonMin) / (HYDRA_PYLON_MAX - _pylonMin) * 100) max 100) min 400;
@@ -222,4 +224,19 @@ if (!_tpm && {_cscope} && {_heli animationPhase "fcr_enable" == 1}) then {
     };
 };
 
-[_icons, _lines]
+// IAT gates, projected as the symbols above (fza_ihadss_fnc_iatGates)
+private _gates = [];
+private _gRight = _heli vectorModelToWorldVisual _right;
+private _gUp    = _heli vectorModelToWorldVisual _up;
+private _gate   = if (_symbology == "TADS") then {[_heli, _gRight, _gUp] call fza_ihadss_fnc_iatGates} else {[]};
+if (_gate isNotEqualTo []) then {
+    _gate params ["_gPos", "_gHalf"];
+    private _c = _gPos call _point;
+    private _r = (_gPos vectorAdd (_gRight vectorMultiply (_gHalf # 0))) call _point;
+    private _u = (_gPos vectorAdd (_gUp vectorMultiply (_gHalf # 1))) call _point;
+    if (_c isEqualTo [] || {_r isEqualTo []} || {_u isEqualTo []}) exitWith {};
+    _gates = ([_heli, (_c # 0) - 320, (_c # 1) - 240, abs ((_r # 0) - (_c # 0)), abs ((_u # 1) - (_c # 1))] call fza_ihadss_fnc_iatGateStrips)
+        apply {[(_x # 0) + 320, (_x # 1) + 240, _x # 2, _x # 3]};
+};
+
+[_icons, _lines, _gates]

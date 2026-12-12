@@ -19,6 +19,8 @@ Parameters:
     _display - 1 if right, 0 if left
     _scale - (optional) Ratio to apply to scale from the world's size to the MPD size. Defaults to *persist state "tsdScale" x 0.75*
     _center - (optional) Where in the screen should be where the "helicopter" should be when converting from world. Defaults to [0.5, 0.25]
+    _heading - (optional) Heading the points are drawn about. Defaults to the helicopter's
+    _heliPos - (optional) Position the points are drawn from. Defaults to the helicopter's
 
 Returns:
     Nothing

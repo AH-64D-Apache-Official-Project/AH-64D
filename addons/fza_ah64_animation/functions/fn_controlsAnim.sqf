@@ -4,10 +4,9 @@ Function: fza_anim_fnc_controlsAnim
 Description:
     Drives the pilot stick (cyclic) and collective lever 3D animations.
 
-    Uses the same getInterpInput interpolation as the flight model:
+    Uses the same mapping as the flight model (fza_anim_fnc_getEffInput):
       cyclic = 0   → model at FT trim position (released spring)
-      cyclic = ±1  → model at hard stop
-      cyclic = mid → lerp between trim and relevant limit by abs(cyclic)
+      cyclic = x   → model at trim + x, held at the hard stops
 
 Parameters:
     _heli - The helicopter object [Object]

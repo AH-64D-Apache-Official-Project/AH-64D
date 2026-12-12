@@ -6,8 +6,8 @@ Description:
     the aircraft is local. Every command here is global, so it only sends when
     the RPM has moved; each client then carries the spin on itself. While the
     rotor turns, the blur alone is sent again every 5 s, so a machine that
-    joined since catches up. Each machine shows the blades or the blur itself
-    (fza_anim_fnc_rotorBlades).
+    joined since catches up. The model config shows the blades or the blur from
+    the same source, so one of the two is always visible.
 
 Parameters:
     _heli - The helicopter [Object]

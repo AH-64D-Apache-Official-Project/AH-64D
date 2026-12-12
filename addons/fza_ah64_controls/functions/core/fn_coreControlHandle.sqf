@@ -7,15 +7,15 @@ params["_name", "_value"];
 if !(vehicle player isKindOf "fza_ah64base") exitWith {};
 private _heli = vehicle player;
 
-private _onGnd      = [_heli] call bmkhs_fnc_stateOnGround;
-private _gndOrideOn = _heli getVariable "fza_ah64_gndOrideOn";
+private _onGnd        = [_heli] call bmkhs_fnc_stateOnGround;
+private _gndOrideOn   = _heli getVariable "fza_ah64_gndOrideOn";
 
 // While the TADS is an NVS sensor it is not a sight, and is the FLIR in wide
 private _tadsNvsMode = ([_heli] call fza_ihadss_fnc_tadsNvs) # 0;
 private _tadsNvsBlocked = [
     "fza_ah64_v30_sightSelectTADS", "fza_ah64_v30_sightSelectLink", "fza_ah64_tadsLHGLmc", "zoomIn", "zoomOut", "NightVision",
     "fza_ah64_tadsLHGFov_W", "fza_ah64_tadsLHGFov_M", "fza_ah64_tadsLHGFov_N", "fza_ah64_tadsLHGFov_Z",
-    "fza_ah64_SensorSelect_FLIR", "fza_ah64_SensorSelect_DTV", "fza_ah64_SensorSelect_DVO"
+    "fza_ah64_SensorSelect_FLIR", "fza_ah64_SensorSelect_DTV", "fza_ah64_SensorSelect_DVO", "fza_ah64_iatEngage", "fza_ah64_iatOffset"
 ];
 if (_value && {_tadsNvsMode != NVS_MODE_OFF} && {_name in _tadsNvsBlocked}) exitWith {};
 
@@ -23,17 +23,16 @@ if (_value) then {
     //When button pressed
     switch (_name) do {
         case "defaultAction": {
-            _heli setVariable ["fza_ah64_salvofired", 0];
-            _heli setVariable ["fza_ah64_burst_fired", 0];
-            // Unless the press was a click of Hatchet's cockpit cursor or of the radial menu, the crew station's
-            // [trigger pressed at, WEAPON? until]: the press for ALT LAUNCH (fza_fnc_weaponAltLaunch), WEAPON? while held
-            // holding no weapon (fza_ihadss_fnc_htmlModel). Shared, for the other crew station's VIDEO page.
+            // A press that may fire (fza_fnc_weaponTriggerAllowed), the crew station's [trigger pressed at, WEAPON? until]:
+            // the press for ALT LAUNCH (fza_fnc_weaponAltLaunch), WEAPON? while held holding no weapon
+            // (fza_ihadss_fnc_htmlModel). Shared, for the other crew station's VIDEO page.
             private _seat = [_heli] call fza_fnc_getSeat;
-            if (!isNil "_seat" && {isNil "hct_interaction_currentButton"} && {!(uiNamespace getVariable ["hct_interaction_mouseBlocker", false])}
-                && {!(uiNamespace getVariable ["fza_radialOpen", false])}) then {
-                private _holds = (_heli getVariable ["fza_ah64_was", WAS_WEAPON_NONE]) != WAS_WEAPON_NONE
-                    && {_seat in (_heli getVariable ["fza_ah64_wasSeats", []])};
+            if (!isNil "_seat" && {[_heli, true] call fza_fnc_weaponTriggerAllowed}) then {
+                private _holds = ([_heli, _seat] call fza_fnc_wasHeld) != WAS_WEAPON_NONE;
                 _heli setVariable ["fza_ah64_trigger_" + _seat, [CBA_missionTime, [-1, 1e9] select !_holds], true];
+                [_heli, true] call fza_fnc_weaponTrigger;
+            } else {
+                [1, "trigger press refused"] call fza_fnc_weaponLog;
             };
         };
         case "fza_ah64_laserDesig": {
@@ -100,7 +99,6 @@ if (_value) then {
             private _missiles = weapons _heli select {_x isKindOf ["fza_hellfire", configFile >> "CfgWeapons"]};
             if ("fza_agm114l_wep" in _missiles) then {
                 _heli setVariable ["fza_ah64_selectedMissile", "fza_agm114l_wep", true];
-                [_heli] call fza_fnc_weaponUpdateSelected;
             };
         };
         case "fza_ah64_symbologySelectUp": {
@@ -131,14 +129,21 @@ if (_value) then {
         case "fza_ah64_fcrSingleScan": {
             // The scan switch only works for the crew station that owns the FCR, by selecting it as its sight
             if (FCR_OWNER(_heli) != ([_heli] call fza_fnc_getSeat)) exitWith {};
+            // Pressed again during the scanburst, it stops
+            if (((_heli getVariable ["fza_ah64_fcrState", [FCR_MODE_OFF]]) # 0) == FCR_MODE_ON_SINGLE) exitWith {[_heli] call fza_fcr_fnc_stopScan};
+            [_heli] call fza_fcr_fnc_singleScan;
+        };
+        case "fza_ah64_fcrContinuousScan": {
+            if (FCR_OWNER(_heli) != ([_heli] call fza_fnc_getSeat)) exitWith {};
             private _fcrState = _heli getVariable "fza_ah64_fcrState";
             private _onGnd = [_heli] call bmkhs_fnc_stateOnGround;
             private _gndOrideOn  = _heli getVariable "fza_ah64_gndOrideOn";
             if (!_gndOrideOn && _onGnd || _fcrState#0 == FCR_MODE_FAULT) exitWith {};
-            if (_fcrState#0 != FCR_MODE_ON_SINGLE) exitWith {
-                [_heli, true] call fza_fcr_fnc_radarSet;
-                [_heli, FCR_MODE_ON_SINGLE] call fza_fcr_fnc_armScanStart;
+            if (_fcrState#0 != FCR_MODE_ON_CONTINUOUS) exitWith {
+                [_heli, FCR_MODE_ON_CONTINUOUS] call fza_fcr_fnc_armScanStart;
+                [_heli, false, true] call fza_fcr_fnc_videoClear;
                 _heli setVariable ["fza_ah64_fcrTargets", [], true];
+                [_heli, true] call fza_fcr_fnc_radarSet;
             };
             [_heli] call fza_fcr_fnc_stopScan;
         };
@@ -147,8 +152,8 @@ if (_value) then {
             if (player != gunner _heli) exitWith {};
             private _sight = [_heli, "fza_ah64_sight"] call fza_fnc_getSeatVariable;
             private _acq = ["GHS", "TADS", "FCR"] select (([SIGHT_HMD, SIGHT_TADS, SIGHT_FCR] find _sight) max 0);
-            ([_heli, "cpg"] call fza_fnc_targetingRange) params ["_range", "_text"];
-            if (_text in ["", "R??"]) then {_range = 0};
+            ([_heli, "cpg"] call fza_fnc_targetingRange) params ["_range", "_text", "_source"];
+            if (_text == "" || {_sight == SIGHT_FCR && {_source == RANGE_SRC_DEFAULT}}) then {_range = 0};
             private _posASL = (getPosASL _heli) vectorAdd ((vectorNormalized ([_heli, _acq] call fza_fnc_targetingAcqVec)) vectorMultiply _range);
             [_heli, _posASL] call fza_fnc_targetingStore;
         };
@@ -164,18 +169,6 @@ if (_value) then {
             if (!_gndOrideOn && _onGnd) exitWith {[_heli, WAS_WEAPON_NONE] call fza_fnc_weaponActionSwitch;};
             private _weapon = [WAS_WEAPON_GUN, WAS_WEAPON_RKT, WAS_WEAPON_MSL] select (["fza_ah64_wasGun", "fza_ah64_wasRkt", "fza_ah64_wasMsl"] find _name);
             [_heli, [_weapon, WAS_WEAPON_NONE] select ([_heli, _weapon] call fza_fnc_wasSeat)] call fza_fnc_weaponActionSwitch;
-        };
-        case "SwitchWeaponGrp1";
-        case "SwitchWeaponGrp2";
-        case "SwitchWeaponGrp3";
-        case "SwitchWeaponGrp4";
-        case "nextWeapon";
-        case "prevWeapon": {
-            ["fza_ah64_weaponUpdate", {[vehicle player] call fza_fnc_weaponUpdateSelected}, 1, "frames"] call BIS_fnc_runLater;
-        };
-        case "vehLockTargets": {
-            if (FCR_OWNER(_heli) != ([_heli] call fza_fnc_getSeat)) exitWith {};
-            [_heli] call fza_fcr_fnc_cycleNTS;
         };
         // A new mode cancels the scan; re-selecting the active mode is ignored, except RMAP where it toggles the video
         // (see fza_fcr_fnc_setMode)
@@ -203,11 +196,16 @@ if (_value) then {
             if (FCR_OWNER(_heli) != ([_heli] call fza_fnc_getSeat)) exitWith {};
             private _size = ["fza_ah64_fcrScanSize_W", "fza_ah64_fcrScanSize_M", "fza_ah64_fcrScanSize_N", "fza_ah64_fcrScanSize_Z"] find _name;
             if (_size == (_heli getVariable ["fza_ah64_fcrScanSize", 0])) exitWith {};
+            [_heli] call fza_fcr_fnc_rfiCuedExit;
             [_heli] call fza_fcr_fnc_stopScan;
             _heli setVariable ["fza_ah64_fcrScanSize", _size, true];
         };
-        case "launchCM": {
-            [_heli] call fza_ase_fnc_Chaff;
+        // CUED: the FCR's cued search on the RFI emitters, by the crew station owning the FCR
+        case "fza_ah64_fcrCued": {
+            [_heli] call fza_fcr_fnc_rfiCued;
+        };
+        case "fza_ah64_chaffConsent": {
+            [_heli] call fza_ase_fnc_chaff;
         };
         case "fza_ah64_flare": {
             [_heli] call fza_ase_fnc_Flare;
@@ -309,22 +307,16 @@ if (_value) then {
         };
         case "fza_ah64_SensorSelect_FLIR": {
             if (player != gunner _heli || {(_heli getVariable "fza_ah64_tadsSelectedSensor") == "FLIR"}) exitWith {};
-            private _Visionmode = [_heli] call fza_ihadss_fnc_getVisionMode;
-            if (_Visionmode == 1) exitWith {};
             _heli setVariable ["fza_ah64_tadsSelectedSensor", "FLIR", true];
         };
         case "fza_ah64_SensorSelect_DTV": {
             if (player != gunner _heli || {(_heli getVariable "fza_ah64_tadsSelectedSensor") == "DTV"}) exitWith {};
-            private _Visionmode = [_heli] call fza_ihadss_fnc_getVisionMode;
-            if (_Visionmode == 1) exitWith {};
             private _inputindex = _heli getVariable "fza_ah64_tadsSelectedFov";
             if (_inputindex == 1) then {_heli setVariable ["fza_ah64_tadsSelectedFov", 0, true];};
             _heli setVariable ["fza_ah64_tadsSelectedSensor", "DTV", true];
         };
         case "fza_ah64_SensorSelect_DVO": {
             if (player != gunner _heli || {(_heli getVariable "fza_ah64_tadsSelectedSensor") == "DVO"}) exitWith {};
-            private _Visionmode = [_heli] call fza_ihadss_fnc_getVisionMode;
-            if (_Visionmode == 1) exitWith {};
             private _inputindex = _heli getVariable "fza_ah64_tadsSelectedFov";
             if (_inputindex > 1) then {_heli setVariable ["fza_ah64_tadsSelectedFov", 1, true];};
             _heli setVariable ["fza_ah64_tadsSelectedSensor", "DVO", true];
@@ -351,8 +343,27 @@ if (_value) then {
             // Armed, it inhibits the laser: one lasing is stopped (fza_fnc_laserArm)
             if (_lstMode != LST_MODE_OFF) then {[_heli] call fza_fnc_laserDisarm};
         };
+        case "fza_ah64_iatEngage": {
+            [_heli, false] call fza_ihadss_fnc_iatSwitch;
+        };
+        case "fza_ah64_iatOffset": {
+            [_heli, true] call fza_ihadss_fnc_iatSwitch;
+        };
+        case "fza_ah64_iatPolarityWhite";
+        case "fza_ah64_iatPolarityAuto";
+        case "fza_ah64_iatPolarityBlack": {
+            if (player != gunner _heli) exitWith {};
+            private _polarity = [IAT_POL_WHITE, IAT_POL_AUTO, IAT_POL_BLACK] select (["fza_ah64_iatPolarityWhite", "fza_ah64_iatPolarityAuto", "fza_ah64_iatPolarityBlack"] find _name);
+            _heli setVariable ["fza_ah64_iatPolarity", _polarity, true];
+        };
         case "fza_ah64_radialMenu": {
             [_heli] call fza_fnc_radialToggle;
+        };
+        case "fza_ah64_mpdCursorEnter": {
+            [_heli] call fza_mpd_fnc_cursorEnter;
+        };
+        case "fza_ah64_mpdCursorDisplaySelect": {
+            [_heli] call fza_mpd_fnc_cursorDisplaySelect;
         };
         case "fza_minigame_up": {
             ["up", true] call fza_mg_fnc_minigameHandleInput;
@@ -383,12 +394,16 @@ if !(_value) then {
         };
         // WEAPON? held a second more after the trigger is let go
         case "defaultAction": {
+            [_heli, false] call fza_fnc_weaponTrigger;
             private _seat = [_heli] call fza_fnc_getSeat;
             if (isNil "_seat") exitWith {};
             (_heli getVariable ["fza_ah64_trigger_" + _seat, [-1e6, -1]]) params ["_pressedAt", "_queryUntil"];
             if (_queryUntil > CBA_missionTime) then {
                 _heli setVariable ["fza_ah64_trigger_" + _seat, [_pressedAt, CBA_missionTime + 1], true];
             };
+        };
+        case "fza_ah64_iatEngage": {
+            [_heli, false, false] call fza_ihadss_fnc_iatSwitch;
         };
         case "fza_minigame_up": {
             ["up", false] call fza_mg_fnc_minigameHandleInput;

@@ -19,6 +19,12 @@
     //Maximum gross mass - bounds the fixed test weight
     maxGrossMass      = 10433; //kg, 23,000 lb
 
+    //Inertia tensor about the center of mass, model space (x right, y forward, z up), from the model's geometry
+    //LOD - what Arma turns the aircraft on. inertia[] is its diagonal {pitch, roll, yaw}, inertiaProducts[] its
+    //off-diagonal terms {xy, xz, yz}. Read with useCoreRigidBody.
+    inertia[]         = {66225, 9933, 68326}; //kg m2
+    inertiaProducts[] = {-83, 143, -1921};    //kg m2
+
     //Fuselage station datum and CG limits
     fsDatum             = 6.4;      //m, station 0 reference
     fwdCgLimit          = 1.295;    //m, 201 in

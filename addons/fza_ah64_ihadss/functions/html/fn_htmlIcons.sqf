@@ -54,7 +54,7 @@ if (ctrlFade _profileCtrl > 0) then {
 private _colour = [[0.1, 1, 0, 1], [1, 1, 1, 1]] select _headsDown;
 private _shown  = [];
 private _mode   = _heli getVariable ["fza_ah64_hmdfsmode", "trans"];
-private _was    = _heli getVariable ["fza_ah64_was", WAS_WEAPON_NONE];
+private _was    = [_heli] call fza_fnc_wasHeld;
 
 // Format edges the limited symbols hang on, the same as IH.EDGE in ihadss_common.js; heads up the top moves up with the heading tape
 private _edgeTop = 100 + ([IHADSS_SPREAD_TAPE, 0] select _headsDown);
@@ -121,7 +121,7 @@ if (!_weaponFormat && !_headsDown) then {
 
     if (_mode in ["trans", "cruise"]) then {
         // Over 5 kt ground speed, judged on the same no-wind vector it points along
-        private _velWorld = _heli getVariable ["bmkhs_velWorldSpaceNoWind", [0, 0, 0]];
+        private _velWorld = _heli getVariable ["bmkhs_velWorldSpaceNoWindFiltered", [0, 0, 0]];
         if (vectorMagnitude _velWorld * MPS_TO_KNOTS > 5) then {
             ["fpv", ("fpv" call _tex), (vectorNormalized _velWorld) call _dirToScreen, 64, true] call _place;
         };
@@ -152,8 +152,9 @@ if (_inPicture) then {
     _picH = _picRect # 3;
     _picTanV   = _picFov * (([_heli] call fza_ihadss_fnc_viewScale) # 0);
     _picTanH   = _picTanV * (_picW / pixelW) / (_picH / pixelH);
-    _tadsPos   = _heli modelToWorldVisualWorld (_heli selectionPosition "laserEnd");
-    _tadsFwd   = [1, _heli getVariable ["fza_ah64_tadsAzimuth", 0], _heli getVariable ["fza_ah64_tadsElevation", 0]] call CBA_fnc_polar2vect;
+    ([_heli] call fza_ihadss_fnc_tadsLos) params ["_losPos", "_losDir"];
+    _tadsPos   = _losPos;
+    _tadsFwd   = _heli vectorWorldToModelVisual _losDir;
     _tadsRight = vectorNormalized (_tadsFwd vectorCrossProduct [0, 0, 1]);
     _tadsUp    = _tadsRight vectorCrossProduct _tadsFwd;
     _toPicture = {
@@ -173,7 +174,7 @@ private _turret = [_heli] call fza_fnc_currentTurret;
 private _acqVec = [_heli, _turret] call fza_fnc_targetingAcqCue;
 if (!isNil "_acqVec" && {vectorMagnitude _acqVec > 0}) then {
     private _cuedPos = if (_inPicture) then {
-        ([_heli, [_heli, _turret] call fza_fnc_targetingCurAcq] call fza_fnc_targetingAcqPoint) call _toPicture
+        ([_heli, [_heli, _turret] call fza_fnc_targetingCurAcq, ["plt", "cpg"] select (_turret isEqualTo [0])] call fza_fnc_targetingAcqPoint) call _toPicture
     } else {
         (vectorNormalized _acqVec) call _dirToScreen
     };
@@ -207,8 +208,7 @@ if (_was == WAS_WEAPON_RKT) then {
     private _pylonElev = _heli getVariable ["fza_ah64_rocketPylonElev", 0];
     // Inhibited for the aiming crew station and those holding the rockets (fza_ihadss_fnc_htmlModel)
     private _ownSeat   = [_heli] call fza_fnc_getSeat;
-    private _inhibit   = (_heli getVariable ["fza_ah64_weaponInhibited", ""]) != ""
-        && {_ownSeat in (_heli getVariable ["fza_ah64_wasSeats", []]) || {(_heli getVariable ["fza_ah64_weaponInhibitedSeat", ""]) == _ownSeat}};
+    private _inhibit   = ([_heli, _ownSeat] call fza_fnc_weaponInhibit) != "";
     // No stowed cursor until a WPN UTIL page can set ground stow
     private _rktTex    = ("rkt" + (["", "_inhibit"] select _inhibit)) call _tex;
 
@@ -240,14 +240,41 @@ if (!_tpm && {_heli animationPhase "fcr_enable" == 1} && {_heli getVariable ["fz
 
     private _fcrTargets = _heli getVariable ["fza_ah64_fcrDisplayTargets", []];
     _heli getVariable "fza_ah64_fcrLastScan" params ["", "_scanPos"];
+    private _symH     = 30 / 480 * _rectH;
+    private _symW     = _symH / pixelH * pixelW;
     {
         if (_forEachIndex >= FCR_PAGE_NAV_PHASE_DISPLAY_TARGETS) exitWith {};
-        _x params ["_pos", "_type", "_moving"];
+        _x params ["_pos", "_type", "_moving", "_target"];
         private _ident = [_type, _scanPos distance2D _pos, _moving] call fza_mpd_fnc_buildFCRIdent;
         if (_ident != "") then {
             private _parts = _ident splitString "_";
             private _tgtTex = (toLower (_parts # 1) + (["", _parts # 2] select (_parts # 1 != "FLYER"))) call _fcrTex;
-            ["tgt" + str _forEachIndex, _tgtTex, _pos call _toScreen, 30] call _place;
+            private _key    = "tgt" + str _forEachIndex;
+            private _scr    = _pos call _toScreen;
+            [_key, _tgtTex, _scr, 30] call _place;
+
+            // Merged with an RFI emitter: its type characters over the apex, as on the FCR page
+            private _chars = if (_key in _shown) then {[_heli, _target] call fza_ase_fnc_rfiMergedChars} else {[]};
+            if (_chars isNotEqualTo []) then {
+                _scr params ["_sx", "_sy"];
+                {
+                    _x params ["_char", "_class", "_share", "_alignX"];
+                    if (_char == "") then {continue};
+                    private _charKey = _key + (["L", "R"] select _forEachIndex);
+                    private _ctrl = _ctrls getOrDefault [_charKey, controlNull];
+                    if (isNull _ctrl) then {
+                        _ctrl = _display ctrlCreate [_class, -1];
+                        _ctrls set [_charKey, _ctrl];
+                    };
+                    _ctrl ctrlSetText _char;
+                    _ctrl ctrlSetTextColor _colour;
+                    _ctrl ctrlSetFontHeight (0.26 * _symH);
+                    _ctrl ctrlSetPosition [_sx + (_share - 0.5) * _symW + _alignX, _sy + (0.28 - 0.5) * _symH - 0.5, 1, 1];
+                    _ctrl ctrlCommit 0;
+                    _ctrl ctrlShow true;
+                    _shown pushBack _charKey;
+                } forEach [[_chars # 0, "FzaMpdRscTextRight", 0.45, -1], [_chars # 1, "FzaMpdRscTextLeft", 0.55, 0]];
+            };
         };
     } forEach _fcrTargets;
 
@@ -260,6 +287,54 @@ if (!_tpm && {_heli animationPhase "fcr_enable" == 1} && {_heli getVariable ["fz
             ["ants", ("ants" call _fcrTex), ((_fcrTargets # ((_ntsIndex + 1) mod (_count min FCR_PAGE_NAV_PHASE_DISPLAY_TARGETS))) # 0) call _toScreen, 30] call _place;
         };
     };
+};
+
+// IAT gates in the same frame as the picture, through the sight or in the TADS picture on the HDU, projected as the
+// other world symbols are; in format units about the reticle (fza_ihadss_fnc_iatGateStrips)
+private _gate  = [];
+private _gRight = [];
+private _gUp    = [];
+if (_weaponFormat && {_headsDown || _inPicture}) then {
+    _gRight = if (_inPicture) then {_heli vectorModelToWorldVisual _tadsRight} else {vectorNormalized _camRight};
+    _gUp    = if (_inPicture) then {_heli vectorModelToWorldVisual _tadsUp} else {vectorNormalized _camUp};
+    _gate   = [_heli, _gRight, _gUp] call fza_ihadss_fnc_iatGates;
+};
+if (_gate isNotEqualTo []) then {
+    _gate params ["_gPos", "_gHalf"];
+    private _toScr = [{worldToScreen ASLToAGL _this}, _toPicture] select _inPicture;
+    private _c = _gPos call _toScr;
+    private _r = if (_c isEqualTo []) then {[]} else {(_gPos vectorAdd (_gRight vectorMultiply (_gHalf # 0))) call _toScr};
+    private _u = if (_r isEqualTo []) then {[]} else {(_gPos vectorAdd (_gUp vectorMultiply (_gHalf # 1))) call _toScr};
+    if (_u isEqualTo []) exitWith {};
+    // Format units, about the reticle at the format's centre; heads up, a strip off the HDU lens or display field is not drawn
+    private _unitX = _rectW / 640;
+    private _unitY = _rectH / 480;
+    private _cx    = _rectX + _rectW / 2;
+    private _cy    = _rectY + _rectH / 2;
+    {
+        _x params ["_bx", "_by", "_bw", "_bh"];
+        private _fx = _bx + _bw / 2;
+        private _fy = _by + _bh / 2;
+        if (!_headsDown && {_fx < HDU_FIELD_LEFT || {_fx > HDU_FIELD_RIGHT || {_fy < HDU_FIELD_TOP || {_fy > HDU_FIELD_BOTTOM
+            || {((_fx * cos HDU_MASK_ROT + _fy * sin HDU_MASK_ROT) / HDU_CLIP_A) ^ 2 + ((_fy * cos HDU_MASK_ROT - _fx * sin HDU_MASK_ROT) / HDU_CLIP_B) ^ 2 > 1}}}}}) then {continue};
+        private _key  = "iat" + str _forEachIndex;
+        private _ctrl = _ctrls getOrDefault [_key, controlNull];
+        if (isNull _ctrl) then {
+            _ctrl = _display ctrlCreate ["RscText", -1];
+            _ctrls set [_key, _ctrl];
+        };
+        _ctrl ctrlSetBackgroundColor _colour;
+        _ctrl ctrlSetPosition [_cx + _bx * _unitX, _cy + _by * _unitY, _bw * _unitX, _bh * _unitY];
+        _ctrl ctrlCommit 0;
+        _ctrl ctrlShow true;
+        _shown pushBack _key;
+    } forEach ([
+        _heli,
+        ((_c # 0) - _cx) / _unitX,
+        ((_c # 1) - _cy) / _unitY,
+        abs ((_r # 0) - (_c # 0)) / _unitX,
+        abs ((_u # 1) - (_c # 1)) / _unitY
+    ] call fza_ihadss_fnc_iatGateStrips);
 };
 
 {
