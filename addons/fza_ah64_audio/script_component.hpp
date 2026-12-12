@@ -32,3 +32,4 @@
 #define APU_CONTROLLER (CustomSoundController1)
 #define BATTERY_CONTROLLER (CustomSoundController2)
 #define APU_ON_CONTROLLER (CustomSoundController3)
+#define APU_INT_CONTROLLER (CustomSoundController4)

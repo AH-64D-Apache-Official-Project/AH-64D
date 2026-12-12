@@ -4,7 +4,7 @@ class fza_APUStartUp_Ext_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Env\share\apu_start.ogg",
 			1
@@ -24,7 +24,7 @@ class fza_APUShutdown_Ext_SoundShader: fza_APUStartUp_Ext_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Env\share\apu_shutdown.ogg",
 			1
@@ -35,7 +35,7 @@ class fza_APUSoundLoop_Ext_SoundShader: fza_APUStartUp_Ext_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Env\share\new_apu_ext_loop.ogg",
 			1
@@ -50,7 +50,7 @@ class fza_Rotor_Distance_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Ext\Distant_Rotor.ogg",
 			1
@@ -72,7 +72,7 @@ class fza_Engine_Distance_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Ext\Distant_Engine.ogg",
 			1
@@ -93,7 +93,7 @@ class fza_EngineExt_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Ext\Engine_Ext.ogg",
 			1
@@ -114,7 +114,7 @@ class fza_RotorExt_SoundShader: fza_EngineExt_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Ext\Rotor_Ext.ogg",
 			1
@@ -136,7 +136,7 @@ class fza_Turbine_Ext_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Ext\new_Turbine_ext.ogg",
 			1
@@ -156,14 +156,14 @@ class fza_TurbineInTake_Ext_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Ext\inTake_ext.ogg",
 			1
 		}
 	};
 	frequency=QUOTE(FACTOR(NG_CONTROLLER,0.2,0.5));
-	
+
 	//- Make sure volume reduced when Power is pushed to FLY
 	volume=QUOTE(camext*EXT_VOL_CONTROLLER * FACTOR(NG_CONTROLLER,0.2,0.5) * FACTOR(NP_CONTROLLER,1,0.75));
 	range=200;
@@ -279,7 +279,7 @@ class fza_APUStartUp_Int_SoundShader: fza_APUStartUp_Ext_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Env\share\apu_start.ogg",
 			1
@@ -291,7 +291,7 @@ class fza_APUShutdown_Int_SoundShader: fza_APUShutdown_Ext_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Env\share\apu_shutdown.ogg",
 			1
@@ -303,19 +303,20 @@ class fza_APUSoundLoop_Int_SoundShader: fza_APUSoundLoop_Ext_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Env\share\apu_int_loop.ogg",
 			1
 		}
 	};
-	volume=QUOTE(camInt*INT_VOL_CONTROLLER * FACTOR(APU_CONTROLLER,0.3,1));
+	frequency=QUOTE(APU_INT_CONTROLLER);
+	volume=QUOTE(camInt*INT_VOL_CONTROLLER * FACTOR(APU_INT_CONTROLLER,0.3,1));
 };
 class fza_BattLoop_Int_SoundShader: fza_APUSoundLoop_Int_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Env\share\avionics.ogg",
 			1
@@ -329,7 +330,7 @@ class fza_TurbineInt_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Env\share\turbine_whine_int.ogg",
 			1
@@ -342,7 +343,7 @@ class fza_EngineInt_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Int\Engine_Int.ogg",
 			1
@@ -355,7 +356,7 @@ class fza_RotorInt_SoundShader
 {
 	samples[]=
 	{
-		
+
 		{
 			"\fza_ah64_audio\audio\Engine\Int\new_Rotor_Int.ogg",
 			1
@@ -364,4 +365,3 @@ class fza_RotorInt_SoundShader
 	frequency=QUOTE(NP_CONTROLLER);
 	volume=QUOTE(camInt*rotorSpeed*INT_VOL_CONTROLLER * (FACTOR(NP_CONTROLLER,0.3,1) + 2 * (ABS(ROTOR_GSTRESS_CONTROLLER) - 1)) * ((INTERPOLATE(playerPos,0,1,1,4)) max 1));
 };
-

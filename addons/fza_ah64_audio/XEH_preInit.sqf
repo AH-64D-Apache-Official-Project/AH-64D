@@ -3,8 +3,12 @@ if (!hasInterface) exitWith {};
 
 fza_audio_soundHelis = [];
 
-fza_audio_ngRef = getNumber (configFile >> "CfgVehicles" >> "fza_ah64base" >> "BMKHS_HeliSim" >> "Engines" >> "Engine01" >> "Compressor" >> "ngLimitMax");
+private _engineCfg = configFile >> "CfgVehicles" >> "fza_ah64base" >> "BMKHS_HeliSim" >> "Engines" >> "Engine01";
+fza_audio_ngRef = getNumber (_engineCfg >> "Compressor" >> "ngLimitMax");
 if (fza_audio_ngRef <= 0) then {fza_audio_ngRef = 1};
+//Light-off (fuel introduced) and engine out, as fractions of Ng
+fza_audio_lightOffNg = getNumber (_engineCfg >> "Compressor" >> "lightOffNg");
+fza_audio_ngMin      = getNumber (_engineCfg >> "ngMin");
 
 fza_audio_soundFrameHandler = addMissionEventHandler ["EachFrame", {
     if (isGamePaused) exitWith {};
@@ -18,6 +22,7 @@ fza_audio_soundFrameHandler = addMissionEventHandler ["EachFrame", {
             if (!isNull _x) then {
                 setCustomSoundController [_x, "CustomSoundController1", 0];
                 setCustomSoundController [_x, "CustomSoundController2", 0];
+                setCustomSoundController [_x, "CustomSoundController4", 0];
             };
         };
     } forEach fza_audio_soundHelis;
