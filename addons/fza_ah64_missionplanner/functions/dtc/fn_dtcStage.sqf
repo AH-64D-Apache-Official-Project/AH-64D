@@ -9,4 +9,4 @@ private _browser = (uiNamespace getVariable ["fza_mplanner_display", displayNull
 if (isNull _browser) exitWith {};
 private _message = ["DTC not loaded: " + _why, "DTC in the aircraft. Load it with DTU MASTER LOAD."] select _ok;
 private _code = format ["window.fzaDtc && window.fzaDtc.onStaged(%1,%2);", _ok, toJSON _message];
-[_browser, _code] call compile "params ['_b','_c']; _b ctrlWebBrowserAction ['ExecJS', _c];";
+[_browser, [_code] call fza_mplanner_fnc_jsText] call fza_mpd_fnc_execJs;
