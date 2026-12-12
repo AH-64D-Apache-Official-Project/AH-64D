@@ -687,6 +687,57 @@
             <Original>CPG: stores a target point along the selected sight's LOS (TADS, HMD or FCR) at the range shown</Original>
             <English>CPG: stores a target point along the selected sight's LOS (TADS, HMD or FCR) at the range shown</English>
         </Key>
+        <Key ID="STR_FZA_AH64_TOGGLE_PARKING_BRAKE">
+            <Original>Toggle Parking Brake</Original>
+            <English>Toggle Parking Brake</English>
+            <Czech>Přepnout Parkovací Brzdu</Czech>
+            <French>Serrer/Desserrer Frein de Parking</French>
+            <Spanish>Alternar Freno de Estacionamiento</Spanish>
+            <Italian>Inserisci/Disinserisci Freno di Parcheggio</Italian>
+            <Polish>Przełącz Hamulec Postojowy</Polish>
+            <Portuguese>Alternar Freio de Estacionamento</Portuguese>
+            <Russian>Переключить Стояночный Тормоз</Russian>
+            <German>Feststellbremse Umschalten</German>
+            <Korean>주차 브레이크 토글</Korean>
+            <Japanese>パーキングブレーキ切替</Japanese>
+            <Chinesesimp>切换驻车制动器</Chinesesimp>
+            <Turkish>Park Frenini Çek/Bırak</Turkish>
+            <Dutch>Parkeerrem Omschakelen</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_PARKING_BRAKE_OFF">
+            <Original>Parking Brake Release</Original>
+            <English>Parking Brake Release</English>
+            <Czech>Parkovací Brzda Uvolněna</Czech>
+            <French>Frein de Parking Desserré</French>
+            <Spanish>Freno de Estacionamiento Liberado</Spanish>
+            <Italian>Freno di Parcheggio Disinserito</Italian>
+            <Polish>Hamulec Postojowy Zwolniony</Polish>
+            <Portuguese>Freio de Estacionamento Liberado</Portuguese>
+            <Russian>Стояночный Тормоз Снят</Russian>
+            <German>Feststellbremse Gelöst</German>
+            <Korean>주차 브레이크 해제</Korean>
+            <Japanese>パーキングブレーキ解除</Japanese>
+            <Chinesesimp>驻车制动器已松开</Chinesesimp>
+            <Turkish>Park Freni Serbest</Turkish>
+            <Dutch>Parkeerrem Gelost</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_PARKING_BRAKE_ON">
+            <Original>Parking Brake Set</Original>
+            <English>Parking Brake Set</English>
+            <Czech>Parkovací Brzda Zabrzděna</Czech>
+            <French>Frein de Parking Serré</French>
+            <Spanish>Freno de Estacionamiento Aplicado</Spanish>
+            <Italian>Freno di Parcheggio Inserito</Italian>
+            <Polish>Hamulec Postojowy Zaciągnięty</Polish>
+            <Portuguese>Freio de Estacionamento Aplicado</Portuguese>
+            <Russian>Стояночный Тормоз Установлен</Russian>
+            <German>Feststellbremse Angezogen</German>
+            <Korean>주차 브레이크 체결</Korean>
+            <Japanese>パーキングブレーキ作動</Japanese>
+            <Chinesesimp>驻车制动器已设置</Chinesesimp>
+            <Turkish>Park Freni Çekili</Turkish>
+            <Dutch>Parkeerrem Aangetrokken</Dutch>
+        </Key>
         <Key ID="STR_FZA_AH64_WAS_GUN">
             <Original>WAS Gun</Original>
             <English>WAS Gun</English>

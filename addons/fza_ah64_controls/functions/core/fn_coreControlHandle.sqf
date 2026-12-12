@@ -7,8 +7,8 @@ params["_name", "_value"];
 if !(vehicle player isKindOf "fza_ah64base") exitWith {};
 private _heli = vehicle player;
 
-private _onGnd      = [_heli] call bmkhs_fnc_stateOnGround;
-private _gndOrideOn = _heli getVariable "fza_ah64_gndOrideOn";
+private _onGnd        = [_heli] call bmkhs_fnc_stateOnGround;
+private _gndOrideOn   = _heli getVariable "fza_ah64_gndOrideOn";
 
 // While the TADS is an NVS sensor it is not a sight, and is the FLIR in wide
 private _tadsNvsMode = ([_heli] call fza_ihadss_fnc_tadsNvs) # 0;

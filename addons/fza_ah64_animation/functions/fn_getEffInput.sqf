@@ -2,12 +2,9 @@
 Function: fza_anim_fnc_getEffInput
 
 Description:
-    Replicates the bmkhs_fnc_inputGetInterp interpolation used by the
-    flight model so animation visuals stay consistent with control positions.
-
-    When input is 0 the model sits at the force-trim position.
-    When input is ±1 the model sits at the hard stop.
-    Intermediate values lerp between trim and the relevant limit.
+    Replicates bmkhs_fnc_inputGetInterp so animation visuals stay consistent
+    with control positions: the input moves the control from the force-trim
+    position one for one. The model is held at its stops past ±1.
 
 Parameters:
     _input  - Raw axis input, normalised -1…+1 [Number]
@@ -21,5 +18,4 @@ Author:
 ---------------------------------------------------------------------------- */
 params ["_input", "_ftTrim"];
 
-if (_input == 0) exitWith { _ftTrim };
-_ftTrim + ((if (_input > 0) then { 1.0 } else { -1.0 }) - _ftTrim) * abs _input
+[_ftTrim + _input, -1.0, 1.0] call BIS_fnc_clamp
