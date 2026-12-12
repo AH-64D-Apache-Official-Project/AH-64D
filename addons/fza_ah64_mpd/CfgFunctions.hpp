@@ -29,6 +29,7 @@ class CfgFunctions
             class iconBlink {RECOMPILE_FLAG;};
             class init {RECOMPILE_FLAG;};
             class propagatePage {RECOMPILE_FLAG;};
+            class restoreValues {RECOMPILE_FLAG;};
             class setCurrentPage {RECOMPILE_FLAG;};
             class update {RECOMPILE_FLAG;};
         };
