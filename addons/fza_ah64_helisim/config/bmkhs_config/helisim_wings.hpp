@@ -38,7 +38,7 @@
             name           = "verticalFin";
             facing         = "right";
             numElements    = 4;
-            airfoil        = "NACA 4418";
+            airfoil        = "AH-64D Vertical Fin";
             chordLinePos   = 0.25;
             panels[] =
             {

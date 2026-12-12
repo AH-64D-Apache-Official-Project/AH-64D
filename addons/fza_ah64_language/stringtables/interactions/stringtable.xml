@@ -69,6 +69,40 @@
             <Turkish>FCR'yi bir kez tarar</Turkish>
             <Dutch>Scant de FCR eenmaal</Dutch>
         </Key>
+        <Key ID="STR_FZA_AH64_FCR_CONTINUOUS_SCAN">
+            <Original>FCR Continuous Scan</Original>
+            <English>FCR Continuous Scan</English>
+            <Czech>Nepřetržité Skenování FCR</Czech>
+            <French>Balayage Continu FCR</French>
+            <Spanish>Escaneo Continuo FCR</Spanish>
+            <Italian>Scansione Continua FCR</Italian>
+            <Polish>Ciągłe Skanowanie FCR</Polish>
+            <Portuguese>Digitalização Contínua FCR</Portuguese>
+            <Russian>Непрерывное Сканирование FCR</Russian>
+            <German>FCR Dauerscan</German>
+            <Korean>FCR 연속 스캔</Korean>
+            <Japanese>FCR連続スキャン</Japanese>
+            <Chinesesimp>FCR连续扫描</Chinesesimp>
+            <Turkish>FCR Sürekli Tarama</Turkish>
+            <Dutch>FCR Continu Scannen</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_FCR_CONTINUOUS_SCAN_INFO">
+            <Original>Starts or stops a continuous FCR scan</Original>
+            <English>Starts or stops a continuous FCR scan</English>
+            <Czech>Spustí nebo zastaví nepřetržité skenování FCR</Czech>
+            <French>Démarre ou arrête un balayage continu du FCR</French>
+            <Spanish>Inicia o detiene un escaneo continuo del FCR</Spanish>
+            <Italian>Avvia o arresta una scansione continua del FCR</Italian>
+            <Polish>Uruchamia lub zatrzymuje ciągłe skanowanie FCR</Polish>
+            <Portuguese>Inicia ou para uma digitalização contínua do FCR</Portuguese>
+            <Russian>Запускает или останавливает непрерывное сканирование FCR</Russian>
+            <German>Startet oder stoppt einen FCR-Dauerscan</German>
+            <Korean>FCR 연속 스캔을 시작하거나 중지합니다</Korean>
+            <Japanese>FCRの連続スキャンを開始または停止します</Japanese>
+            <Chinesesimp>开始或停止FCR连续扫描</Chinesesimp>
+            <Turkish>Sürekli FCR taramasını başlatır veya durdurur</Turkish>
+            <Dutch>Start of stopt een continue FCR-scan</Dutch>
+        </Key>
         <Key ID="STR_FZA_AH64_FLARE">
             <Original>Deploy Flare</Original>
             <English>Deploy Flare</English>
@@ -686,6 +720,57 @@
         <Key ID="STR_FZA_AH64_CPG_STORE_UPDATE_INFO">
             <Original>CPG: stores a target point along the selected sight's LOS (TADS, HMD or FCR) at the range shown</Original>
             <English>CPG: stores a target point along the selected sight's LOS (TADS, HMD or FCR) at the range shown</English>
+        </Key>
+        <Key ID="STR_FZA_AH64_TOGGLE_PARKING_BRAKE">
+            <Original>Toggle Parking Brake</Original>
+            <English>Toggle Parking Brake</English>
+            <Czech>Přepnout Parkovací Brzdu</Czech>
+            <French>Serrer/Desserrer Frein de Parking</French>
+            <Spanish>Alternar Freno de Estacionamiento</Spanish>
+            <Italian>Inserisci/Disinserisci Freno di Parcheggio</Italian>
+            <Polish>Przełącz Hamulec Postojowy</Polish>
+            <Portuguese>Alternar Freio de Estacionamento</Portuguese>
+            <Russian>Переключить Стояночный Тормоз</Russian>
+            <German>Feststellbremse Umschalten</German>
+            <Korean>주차 브레이크 토글</Korean>
+            <Japanese>パーキングブレーキ切替</Japanese>
+            <Chinesesimp>切换驻车制动器</Chinesesimp>
+            <Turkish>Park Frenini Çek/Bırak</Turkish>
+            <Dutch>Parkeerrem Omschakelen</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_PARKING_BRAKE_OFF">
+            <Original>Parking Brake Release</Original>
+            <English>Parking Brake Release</English>
+            <Czech>Parkovací Brzda Uvolněna</Czech>
+            <French>Frein de Parking Desserré</French>
+            <Spanish>Freno de Estacionamiento Liberado</Spanish>
+            <Italian>Freno di Parcheggio Disinserito</Italian>
+            <Polish>Hamulec Postojowy Zwolniony</Polish>
+            <Portuguese>Freio de Estacionamento Liberado</Portuguese>
+            <Russian>Стояночный Тормоз Снят</Russian>
+            <German>Feststellbremse Gelöst</German>
+            <Korean>주차 브레이크 해제</Korean>
+            <Japanese>パーキングブレーキ解除</Japanese>
+            <Chinesesimp>驻车制动器已松开</Chinesesimp>
+            <Turkish>Park Freni Serbest</Turkish>
+            <Dutch>Parkeerrem Gelost</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_PARKING_BRAKE_ON">
+            <Original>Parking Brake Set</Original>
+            <English>Parking Brake Set</English>
+            <Czech>Parkovací Brzda Zabrzděna</Czech>
+            <French>Frein de Parking Serré</French>
+            <Spanish>Freno de Estacionamiento Aplicado</Spanish>
+            <Italian>Freno di Parcheggio Inserito</Italian>
+            <Polish>Hamulec Postojowy Zaciągnięty</Polish>
+            <Portuguese>Freio de Estacionamento Aplicado</Portuguese>
+            <Russian>Стояночный Тормоз Установлен</Russian>
+            <German>Feststellbremse Angezogen</German>
+            <Korean>주차 브레이크 체결</Korean>
+            <Japanese>パーキングブレーキ作動</Japanese>
+            <Chinesesimp>驻车制动器已设置</Chinesesimp>
+            <Turkish>Park Freni Çekili</Turkish>
+            <Dutch>Parkeerrem Aangetrokken</Dutch>
         </Key>
         <Key ID="STR_FZA_AH64_WAS_GUN">
             <Original>WAS Gun</Original>

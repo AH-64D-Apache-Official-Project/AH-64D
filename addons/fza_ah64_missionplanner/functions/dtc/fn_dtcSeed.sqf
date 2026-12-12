@@ -73,4 +73,4 @@ switch (_mode) do {
 };
 
 private _code = format ["window.fzaDtc && window.fzaDtc.receiveSeed(%1);", toJSON _payload];
-[_browser, _code] call compile "params ['_b','_c']; _b ctrlWebBrowserAction ['ExecJS', _c];";
+[_browser, [_code] call fza_mplanner_fnc_jsText] call fza_mpd_fnc_execJs;

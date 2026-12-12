@@ -13,7 +13,7 @@ if !(vehicle player isKindOf "fza_ah64base") exitWith {
 
 private _heli = vehicle player;
 
-if (_heli getVariable "fza_ku_state" == KU_STATE_OFF) exitWith {
+if (_heli getVariable ["fza_ku_state", KU_STATE_OFF] == KU_STATE_OFF) exitWith {
     false
 };
 

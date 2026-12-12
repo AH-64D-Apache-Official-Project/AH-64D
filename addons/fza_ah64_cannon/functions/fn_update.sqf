@@ -22,9 +22,9 @@ if (_ammoTemperature < _barrelTemperature) then {
     _ammoTemperature = _barrelTemperature;
 };
 
-// cookoff if too hot
+// cookoff if too hot; the gun is failed where the aircraft is local (fza_cannon_fnc_cookOff)
 if (_ammoTemperature > GUNPOWDER_IGNITION_TEMP) then {
-    _heli setHitPointDamage ["hit_msnEquip_gun_turret", 1];
+    if ((_heli getHitPointDamage "hit_msnEquip_gun_turret") < 1) then {[_heli] remoteExecCall ["fza_cannon_fnc_cookOff", 0]};
 
     // since a cookoff happened then the next round should start at the ambient temperature.
     _ammoTemperature = ambientTemperature select 0;

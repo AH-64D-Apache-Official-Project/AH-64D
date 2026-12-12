@@ -2,7 +2,13 @@ class CfgAmmo {
     class MissileBase;
     class GrenadeBase;
     class FlareCore;
-    class B_9x21_Ball;
+    class BulletCore;
+    class BulletBase: BulletCore
+    {
+        class HitEffects;
+    };
+    class B_9x21_Ball: BulletBase {};
+    class ammo_Penetrator_Base;
 
     class fza_275_base: MissileBase 
     {
@@ -17,7 +23,6 @@ class CfgAmmo {
 
         ace_caliber                 = 20;    // ACE rearm: supply points per rocket pod
 
-        ace_frag_enabled            = 0;
         ace_frag_skip               = 1;
 
         fza_wpnPageIconB            = "";
@@ -77,7 +82,6 @@ class CfgAmmo {
     };
     class fza_275_m151: fza_275_base
     {
-        ace_frag_enabled            = 1;
         ace_frag_skip               = 0;
         fza_shortCode               = "6PD";
         fza_weaponName              = "fza_275_m151_wep";
@@ -88,25 +92,57 @@ class CfgAmmo {
         indirectHitRange            = 13;
         suppressionRadiusHit        = 20;
     };
-    class fza_275_m255a1: fza_275_base 
+    // Bursting one (fza_hydra_fnc_fuzeBurst) also sets off its own explosion, so it has none
+    class fza_275_payload_base: fza_275_base
+    {
+        explosionEffects            = "";
+        CraterEffects               = "";
+        explosionSoundEffect        = "";
+        soundsetexplosion[]         = {};
+        soundHit1[]                 = {"A3\sounds_f\dummysound.wss",2.5118864,1,5};
+        multiSoundHit[]             = {"soundHit1",1};
+        indirectHit                 = 0;
+        indirectHitRange            = 0;
+
+        class CamShakeExplode
+        {
+            power = 0;
+            duration = 0;
+            frequency = 0;
+        };
+    };
+    class fza_275_m255a1: fza_275_payload_base
     {
         fza_shortCode               = "6FL";
         fza_weaponName              = "fza_275_m255a1_wep";
         model                       = "\fza_ah64_hydra\fza_hydra_m261_wep.p3d";
         proxyShape                  = "\fza_ah64_hydra\fza_hydra_m261.p3d";
-        CraterEffects               = "ATMissileCrater";
 
         submunitionDirectionType    ="SubmunitionModelDirection";
         submunitionAmmo             = "fza_flec_cluster";
-        submunitionConeType[]       = {"randomcenter",100};
-        submunitionConeAngle        = 12;
-        triggerDistance             = 200;
+        // Spaced evenly over the cone, so their impacts show the whole pattern
+        submunitionConeType[]       = {"poissondisccenter",30};
+        submunitionConeAngle        = 3;
+        // Any more bursts it at the pod from a hover: it falls before its motor fires, towards the ground below
+        triggerDistance             = 0;
         submunitionInitSpeed        = 500;
         deleteParentWhenTriggered   = 1;
         submunitionInitialOffset[]  = {0,0,2};
 
-        soundHit1[]                 = {"A3\sounds_f\dummysound.wss",2.5118864,1,5};
-        multiSoundHit[]             = {"soundHit1",1};
+        // Fuze set from the range source (fza_hydra_fnc_payloadConfig), metres
+        fza_fuzeShort               = 400;
+        fza_fuzeMinRange            = 800;
+        fza_fuzeMaxRange            = 7500;
+        // The flechettes not seen, with the 30 above 1179
+        fza_fragCount               = 1149;
+        fza_fragCone                = 3;
+        fza_fragReach               = 600;
+        // Before body armour, twice the hit of a .50 round. Bare skin on the head and body counts as 2
+        fza_fragDamage              = 60;
+        fza_fragArmour              = 1;
+        // Full damage up to the first range, falling to this share of it at the second (m)
+        fza_fragFalloff[]           = {3000, 7000, 0.6};
+        fza_fragType                = "bullet";
 
         //AI uasge
         aiAmmoUsageFlags            = "64+128";
@@ -133,7 +169,7 @@ class CfgAmmo {
         aiAmmoUsageFlags            = "1";
         allowAgainstInfantry        = 0;
     };
-    class fza_275_m261: fza_275_base 
+    class fza_275_m261: fza_275_payload_base
     {
         fza_shortCode               = "6MP";
         fza_weaponName              = "fza_275_m261_wep";
@@ -143,11 +179,24 @@ class CfgAmmo {
         submunitionDirectionType    = "SubmunitionModelDirection";
         submunitionAmmo             = "fza_m73mpsm";
         submunitionConeType[]       = {"randomcenter",9};
-        submunitionConeAngle        = 2;
-        triggerDistance             = 500;
-        submunitionInitSpeed        = 500;
+        // 0 scatters them up to 43 deg
+        submunitionConeAngle        = 0.001;
+        // As fza_275_m255a1
+        triggerDistance             = 0;
+        // Released at the rocket's speed; fza_pattern spreads them
+        submunitionInitSpeed        = 0;
+        submunitionParentSpeedCoef  = 1;
         deleteParentWhenTriggered   = 1;
-        
+
+        // Fuze set from the range source: bursts short of and above the target for the submunitions to fall onto it (m, s)
+        fza_fuzeShort               = 150;
+        fza_fuzeHeight              = 50;
+        fza_fuzeFall                = 4.4;
+        fza_fuzeMinRange            = 500;
+        fza_fuzeMaxRange            = 7000;
+        // Range, length along it and width, metres
+        fza_pattern[]               = {{1000,56,17},{2000,44,16},{3000,38,16},{4000,30,14},{5000,22,13}};
+
         //AI uasge
         aiAmmoUsageFlags            = "64+128";
         cost                        = 100;
@@ -178,10 +227,30 @@ class CfgAmmo {
     //////////////////////////////SUBMUNITIONS/////////////////////////////
     ///////////////////////////////////////////////////////////////////////
     
+    class fza_penetrator_m73: ammo_Penetrator_Base
+    {
+        caliber                     = 7;
+        hit                         = 85;
+    };
     class fza_m73mpsm: GrenadeBase
     {
-        ace_frag_enabled            = 1;
-        ace_frag_skip               = 0;
+        // Scripted fragments instead
+        ace_frag_skip               = 1;
+        // Each radius where 90% of prone people in the open are hit (m), and its chance: landing upright or tilted
+        fza_fragRadii[]             = {20, 0.66, 5, 0.33};
+        // Before body armour, as fza_275_m255a1
+        fza_fragDamage              = 2;
+        fza_fragArmour              = 1;
+        fza_fragType                = "grenade";
+
+        // Shaped charge
+        submunitionAmmo             = "fza_penetrator_m73";
+        submunitionDirectionType    = "SubmunitionModelDirection";
+        submunitionInitSpeed        = 1000;
+        submunitionParentSpeedCoef  = 0;
+        submunitionInitialOffset[]  = {0,0,-0.2};
+        triggerOnImpact             = 1;
+        deleteParentWhenTriggered   = 0;
 
         soundsetexplosion[]         = {"fza_soundset_hydra_explosion_small", "fza_soundset_hydra_explosion", "fza_soundset_hydra_explosion_reverb"};
         simulation                  = "shotShell";
@@ -190,8 +259,8 @@ class CfgAmmo {
         CraterEffects               = "ExploAmmoCrater";
         muzzleEffect                = "";
         hit                         = 30;
-        indirectHit                 = 15;
-        indirectHitRange            = 20;
+        indirectHit                 = 10;
+        indirectHitRange            = 3;
         visibleFire                 = 1;
         audibleFire                 = 30;
         visibleFireTime             = 3;
@@ -199,7 +268,9 @@ class CfgAmmo {
         suppressionRadiusHit        = 30;
         explosive                   = 1;
         deflecting                  = 0;
-        airFriction                 = -0.001;
+        // Braked to fall steeply about 150 m on from the burst
+        airFriction                 = -0.026;
+        timeToLive                  = 30;
         fuseDistance                = 30;
         whistleDist                 = 16;
         typicalSpeed                = 300;
@@ -231,14 +302,22 @@ class CfgAmmo {
     };
     class fza_flec_cluster: B_9x21_Ball
     {
-        ace_frag_enabled            = 0;
         ace_frag_skip               = 1;
         
         hit                         = 6;
-        indirectHit                 = 6;
-        indirectHitRange            = 4;
+        indirectHit                 = 0;
+        indirectHitRange            = 0;
         deflecting                  = 0;
         fuseDistance                = 50;
         effectFly                   = "fza_ah64_deploysmoke";
+
+        class HitEffects: HitEffects
+        {
+            hitGroundSoft           = "fza_ah64_flechetteSoft";
+            hitGroundRed            = "fza_ah64_flechetteRed";
+            hitGroundHard           = "fza_ah64_flechetteHard";
+            hitConcrete             = "fza_ah64_flechetteConcrete";
+            hitBuilding             = "fza_ah64_flechetteBuilding";
+        };
     };
 };
