@@ -47,12 +47,15 @@
     //Keyboard rate command, sized to this aircraft's control authority: control per deg/s of rate error
     pidRateCommandPitch[] = {0.0300, 0.1500, 0.00030, 1.0};
     pidRateCommandRoll[]  = {0.0150, 0.0750, 0.00015, 1.0};
-    pidRateCommandYaw[]   = {0.0800, 0.2000, 0.00080, 1.0};
-    //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover alone takes 0.33 left). Aero: the
-    //pilot's own pace, and a limit that keeps a full-power acceleration off the pedal stop
+    //Yaw: right pedal has the more travel from the hover's 0.60 left, so the row asks no more of it than left can give.
+    //No ki: it only builds on the right, left is on its stop. Flown 2026-12-23.
+    pidRateCommandYaw[]   = {0.0300, 0.0000, 0.03500, 1.0};
+    //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover alone takes 0.60 left). Ntt: low enough that
+    //the foot keeps up slowing through 40 kt. Aero: the pilot's own pace, the limit over the 0.70 left 140 kt takes.
+    //Flown 2026-12-23.
     pidAutoPedalHdg[]   = {0.0400, 0.0080, 0.0400, 1.00};
-    pidAutoPedalNtt[]   = {0.1200, 0.0320, 0.0400, 1.00};
-    pidAutoPedalAero[]  = {2.4000, 8.0000, 0.0300, 0.50};
+    pidAutoPedalNtt[]   = {0.0300, 0.0080, 0.0600, 1.00};
+    pidAutoPedalAero[]  = {2.4000, 8.0000, 0.0300, 0.75};
     //Keyboard auto taxi: cyclic per kt of taxi speed error
     pidAutoTaxi[]       = {0.05144, 0.01029, 0.0000, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic
