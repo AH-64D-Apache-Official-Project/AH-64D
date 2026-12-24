@@ -16,7 +16,7 @@
 
 - 🖱️ Fully clickable cockpit with an emphasis on core mission systems
 - 📺 Realistic displays inspired by available documentation
-- ✈️ Augmented flight model
+- ✈️ HeliSim flight model and aircraft systems
 - 🔧 Easy weapons & appearance customisation
 
 ---
@@ -71,7 +71,12 @@ Install through the Steam Workshop. Required dependencies will be listed by Arma
 Download a release, unzip it, then add `@AH-64D Apache Longbow` as a local mod in the [Arma 3 launcher](https://community.bistudio.com/wiki/Arma_3:_Launcher_-_Mod_Handling).
 
 > [!IMPORTANT]
-> CBA, ACE, and Hatchet Interaction Framework must be installed and active. The launcher will not handle these dependencies automatically when installing outside the Workshop.
+> These mods must be installed and active, on the server as well as every client. The launcher will not handle these dependencies automatically when installing outside the Workshop.
+>
+> - [CBA_A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997) 3.16 or later
+> - [ACE](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057)
+> - [Hatchet Interaction Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2941986336)
+> - [BradMick's HeliSim](https://steamcommunity.com/sharedfiles/filedetails/?id=3806917476) 1.6.1 or later
 
 ### From Source *(Development only)*
 
