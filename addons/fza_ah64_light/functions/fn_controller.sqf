@@ -2,81 +2,68 @@
 Function: fza_light_fnc_controller
 
 Description:
-    fire control radar event init
+    Sets the helicopter's lights from the lighting panels' knobs and levers and
+    the electrical power. Runs on the crew's machines; the outputs are
+    animation sources, which light the lamps on every machine.
 
 Parameters:
-    _heli - the helicopter to initialise
+    _heli - The helicopter
 
 Returns:
     Nothing
 
 Examples:
-    [_heli] spawn fza_fcr_fnc_eventInit
+    --- Code
+    [_heli] call fza_light_fnc_controller
+    ---
 
 Author:
     Snow(dryden)
 ---------------------------------------------------------------------------- */
-#include "\fza_ah64_controls\headers\systemConstants.h"
+#include "\fza_ah64_light\headers\lightConstants.h"
 params["_heli"];
 
-private _battBusOn    = _heli getVariable "bmkhs_battBusOn";
-private _acBusOn      = _heli getVariable "bmkhs_acBusOn";
-private _dcBusOn      = _heli getVariable "bmkhs_dcBusOn";
-private _landingLight = _heli getVariable "fza_ah64_lightSearchLight";
-private _anticollanim = _heli getVariable "fza_ah64_lightAntiColl";
-private _pltFloodVal  = _heli getVariable "fza_ah64_lightPltFlood";
-private _CpgFloodVal  = _heli getVariable "fza_ah64_lightCpgFlood";
-private _landlightval = _heli animationSourcePhase "landing_light";
-private _pltFloodOn   = _heli animationSourcePhase "plt_flood";
-private _cpgFloodOn   = _heli animationSourcePhase "cpg_flood";
-private _anticollval  = isCollisionLightOn _heli;
-private _powerOnState = (_acBusOn && _dcBusOn);
+private _battBusOn = _heli getVariable "bmkhs_battBusOn";
+private _powerOn   = (_heli getVariable "bmkhs_acBusOn") && (_heli getVariable "bmkhs_dcBusOn");
 
 //force pilot light
 if (!isLightOn _heli && CBA_missionTime > 0) then {
     _heli setPilotLight true;
 };
 
-if !_battBusOn then {
-    if (_pltFloodOn == 1) then {
-        [_heli, [-1], false] call fza_light_fnc_setFloodLight;
-    };
-    if (_cpgFloodOn == 1) then {
-        [_heli, [0], false] call fza_light_fnc_setFloodLight;
-    };
-    if (_landlightval == 1) then {
-        _heli animateSource ["landing_light", 0];
-    };
-} else {
-    if (_pltFloodOn == 0 && _pltFloodVal) then {
-        [_heli, [-1], true] call fza_light_fnc_setFloodLight;
-    };
-    if (_cpgFloodOn == 0 && _cpgFloodVal) then {
-        [_heli, [0], true] call fza_light_fnc_setFloodLight;
-    };
-    if (_landlightval == 0 && _landingLight) then {
-        _heli animateSource ["landing_light", 1];
-    };
-    if (_landlightval == 1 && !_landingLight) then {
-        _heli animateSource ["landing_light", 0];
+// Sent only when it changes
+private _set = {
+    params ["_source", "_value"];
+    if (abs ((_heli animationSourcePhase _source) - _value) > 0.01) then {
+        _heli animateSource [_source, _value];
     };
 };
-
-if !_powerOnState then {
-    if (_anticollval) then {
-        _heli setCollisionLight false;
-    };
-} else {
-    if (!_anticollval && _anticollanim) then {
-        _heli setCollisionLight true;
-    };
-    if (_anticollval && !_anticollanim) then {
-        _heli setCollisionLight false;
-    };
+// A knob's step up from OFF, as the lamps are lit
+private _level = {
+    params ["_knob", "_levels"];
+    (ceil ((_heli animationPhase _knob) * _levels - 0.05)) / _levels
 };
 
-private _turret = _heli call fza_fnc_currentTurret;
-private _aceMapLighting = false;
-if (_turret isEqualTo [-1] && _pltFloodOn == 1) then {_aceMapLighting = true;};
-if (_turret isEqualTo [0] && _cpgFloodOn == 1) then {_aceMapLighting = true;};
-ace_map_vehicleLightCondition = _aceMapLighting;
+private _pltFlood = 0;
+private _cpgFlood = 0;
+if (_battBusOn) then {
+    _pltFlood = ["plt_flood_knob", LIGHT_FLOOD_LEVELS] call _level;
+    _cpgFlood = ["cpg_flood_knob", LIGHT_FLOOD_LEVELS] call _level;
+};
+["plt_flood", _pltFlood] call _set;
+["cpg_flood", _cpgFlood] call _set;
+["landing_light", [0, 1] select (_battBusOn && {_heli getVariable "fza_ah64_lightSearchLight"})] call _set;
+
+private _form    = 0;
+private _lampsOn = false;
+if (_powerOn) then {
+    _form    = ["plt_extlt_form", LIGHT_FORM_LEVELS] call _level;
+    _lampsOn = ["plt_extlt_nav", "plt_anticollision"] findIf {round (2 * (_heli animationPhase _x)) != 1} >= 0;
+};
+["light_form", _form] call _set;
+// fza_light_fnc_lamps shows the position lights and strobes while the collision light is on
+if (isCollisionLightOn _heli isNotEqualTo _lampsOn) then {
+    _heli setCollisionLight _lampsOn;
+};
+
+ace_map_vehicleLightCondition = ([_cpgFlood, _pltFlood] select ((_heli call fza_fnc_currentTurret) isEqualTo [-1])) > 0;

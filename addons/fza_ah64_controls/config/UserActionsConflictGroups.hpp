@@ -47,6 +47,7 @@ class UserActionsConflictGroups {
             "fza_ah64_iatPolarityWhite",
             "fza_ah64_iatPolarityAuto",
             "fza_ah64_iatPolarityBlack",
+            "fza_ah64_flashlight",
             "fza_ah64_radialMenu",
             "fza_ah64_radialUp",
             "fza_ah64_radialDown",

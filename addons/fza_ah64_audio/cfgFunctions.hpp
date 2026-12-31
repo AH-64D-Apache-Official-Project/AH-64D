@@ -26,6 +26,7 @@ class CfgFunctions
             class playaudio {R;};
             class playAdvisory {R;};
             class soundControllerUpdate {R;};
+            class volume {R;};
         };
     };
 };

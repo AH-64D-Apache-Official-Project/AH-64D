@@ -239,5 +239,141 @@
             <Turkish>ACİL HİDROLİK DEĞIŞTIR</Turkish>
             <Dutch>NOODHYDRAULICA IN-/UITSCHAKELEN</Dutch>
         </Key>
+        <Key ID="STR_FZA_AH64_COMM_MASTER">
+            <Original>COMM: MASTER</Original>
+            <English>COMM: MASTER</English>
+            <Czech>COMM: MASTER</Czech>
+            <French>COMM: MASTER</French>
+            <Spanish>COMM: MASTER</Spanish>
+            <Italian>COMM: MASTER</Italian>
+            <Polish>COMM: MASTER</Polish>
+            <Portuguese>COMM: MASTER</Portuguese>
+            <Russian>COMM: MASTER</Russian>
+            <German>COMM: MASTER</German>
+            <Korean>COMM: MASTER</Korean>
+            <Japanese>COMM: MASTER</Japanese>
+            <Chinesesimp>COMM: MASTER</Chinesesimp>
+            <Turkish>COMM: MASTER</Turkish>
+            <Dutch>COMM: MASTER</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMM_RLWR">
+            <Original>COMM: RLWR</Original>
+            <English>COMM: RLWR</English>
+            <Czech>COMM: RLWR</Czech>
+            <French>COMM: RLWR</French>
+            <Spanish>COMM: RLWR</Spanish>
+            <Italian>COMM: RLWR</Italian>
+            <Polish>COMM: RLWR</Polish>
+            <Portuguese>COMM: RLWR</Portuguese>
+            <Russian>COMM: RLWR</Russian>
+            <German>COMM: RLWR</German>
+            <Korean>COMM: RLWR</Korean>
+            <Japanese>COMM: RLWR</Japanese>
+            <Chinesesimp>COMM: RLWR</Chinesesimp>
+            <Turkish>COMM: RLWR</Turkish>
+            <Dutch>COMM: RLWR</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_VIDEO_ACM">
+            <Original>VIDEO: ACM</Original>
+            <English>VIDEO: ACM</English>
+            <Czech>VIDEO: ACM</Czech>
+            <French>VIDEO: ACM</French>
+            <Spanish>VIDEO: ACM</Spanish>
+            <Italian>VIDEO: ACM</Italian>
+            <Polish>VIDEO: ACM</Polish>
+            <Portuguese>VIDEO: ACM</Portuguese>
+            <Russian>VIDEO: ACM</Russian>
+            <German>VIDEO: ACM</German>
+            <Korean>VIDEO: ACM</Korean>
+            <Japanese>VIDEO: ACM</Japanese>
+            <Chinesesimp>VIDEO: ACM</Chinesesimp>
+            <Turkish>VIDEO: ACM</Turkish>
+            <Dutch>VIDEO: ACM</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_VIDEO_FLIR_GAIN">
+            <Original>VIDEO: FLIR GAIN</Original>
+            <English>VIDEO: FLIR GAIN</English>
+            <Czech>VIDEO: FLIR GAIN</Czech>
+            <French>VIDEO: FLIR GAIN</French>
+            <Spanish>VIDEO: FLIR GAIN</Spanish>
+            <Italian>VIDEO: FLIR GAIN</Italian>
+            <Polish>VIDEO: FLIR GAIN</Polish>
+            <Portuguese>VIDEO: FLIR GAIN</Portuguese>
+            <Russian>VIDEO: FLIR GAIN</Russian>
+            <German>VIDEO: FLIR GAIN</German>
+            <Korean>VIDEO: FLIR GAIN</Korean>
+            <Japanese>VIDEO: FLIR GAIN</Japanese>
+            <Chinesesimp>VIDEO: FLIR GAIN</Chinesesimp>
+            <Turkish>VIDEO: FLIR GAIN</Turkish>
+            <Dutch>VIDEO: FLIR GAIN</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_VIDEO_FLIR_LVL">
+            <Original>VIDEO: FLIR LVL</Original>
+            <English>VIDEO: FLIR LVL</English>
+            <Czech>VIDEO: FLIR LVL</Czech>
+            <French>VIDEO: FLIR LVL</French>
+            <Spanish>VIDEO: FLIR LVL</Spanish>
+            <Italian>VIDEO: FLIR LVL</Italian>
+            <Polish>VIDEO: FLIR LVL</Polish>
+            <Portuguese>VIDEO: FLIR LVL</Portuguese>
+            <Russian>VIDEO: FLIR LVL</Russian>
+            <German>VIDEO: FLIR LVL</German>
+            <Korean>VIDEO: FLIR LVL</Korean>
+            <Japanese>VIDEO: FLIR LVL</Japanese>
+            <Chinesesimp>VIDEO: FLIR LVL</Chinesesimp>
+            <Turkish>VIDEO: FLIR LVL</Turkish>
+            <Dutch>VIDEO: FLIR LVL</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_VIDEO_IHADSS_BRT">
+            <Original>VIDEO: IHADSS BRT</Original>
+            <English>VIDEO: IHADSS BRT</English>
+            <Czech>VIDEO: IHADSS BRT</Czech>
+            <French>VIDEO: IHADSS BRT</French>
+            <Spanish>VIDEO: IHADSS BRT</Spanish>
+            <Italian>VIDEO: IHADSS BRT</Italian>
+            <Polish>VIDEO: IHADSS BRT</Polish>
+            <Portuguese>VIDEO: IHADSS BRT</Portuguese>
+            <Russian>VIDEO: IHADSS BRT</Russian>
+            <German>VIDEO: IHADSS BRT</German>
+            <Korean>VIDEO: IHADSS BRT</Korean>
+            <Japanese>VIDEO: IHADSS BRT</Japanese>
+            <Chinesesimp>VIDEO: IHADSS BRT</Chinesesimp>
+            <Turkish>VIDEO: IHADSS BRT</Turkish>
+            <Dutch>VIDEO: IHADSS BRT</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_VIDEO_IHADSS_CON">
+            <Original>VIDEO: IHADSS CONT</Original>
+            <English>VIDEO: IHADSS CONT</English>
+            <Czech>VIDEO: IHADSS CONT</Czech>
+            <French>VIDEO: IHADSS CONT</French>
+            <Spanish>VIDEO: IHADSS CONT</Spanish>
+            <Italian>VIDEO: IHADSS CONT</Italian>
+            <Polish>VIDEO: IHADSS CONT</Polish>
+            <Portuguese>VIDEO: IHADSS CONT</Portuguese>
+            <Russian>VIDEO: IHADSS CONT</Russian>
+            <German>VIDEO: IHADSS CONT</German>
+            <Korean>VIDEO: IHADSS CONT</Korean>
+            <Japanese>VIDEO: IHADSS CONT</Japanese>
+            <Chinesesimp>VIDEO: IHADSS CONT</Chinesesimp>
+            <Turkish>VIDEO: IHADSS CONT</Turkish>
+            <Dutch>VIDEO: IHADSS CONT</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_VIDEO_SYM_BRT">
+            <Original>VIDEO: SYM BRT</Original>
+            <English>VIDEO: SYM BRT</English>
+            <Czech>VIDEO: SYM BRT</Czech>
+            <French>VIDEO: SYM BRT</French>
+            <Spanish>VIDEO: SYM BRT</Spanish>
+            <Italian>VIDEO: SYM BRT</Italian>
+            <Polish>VIDEO: SYM BRT</Polish>
+            <Portuguese>VIDEO: SYM BRT</Portuguese>
+            <Russian>VIDEO: SYM BRT</Russian>
+            <German>VIDEO: SYM BRT</German>
+            <Korean>VIDEO: SYM BRT</Korean>
+            <Japanese>VIDEO: SYM BRT</Japanese>
+            <Chinesesimp>VIDEO: SYM BRT</Chinesesimp>
+            <Turkish>VIDEO: SYM BRT</Turkish>
+            <Dutch>VIDEO: SYM BRT</Dutch>
+        </Key>
     </Package>
 </Project>

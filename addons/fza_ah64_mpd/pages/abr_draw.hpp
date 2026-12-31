@@ -96,6 +96,23 @@ class lines {
 #define ABBREVIATION(abbreviationName, abbreviationId) \
     TEXT_DEF(__COUNTER__, abbreviationName, #abbreviationId,abbreviationId)
     
+// The same for the red and yellow sections, whose text is bold
+#define TEXT_DEF_STRONG(lineId,lText,rText,classId) \
+    TEXT_DEF(lineId,lText,rText,classId) \
+    MPD_STRONG_BONE_R(CONCAT_2(classId,L), "ABR_Paging", (0.05+START_X(lineId))                      , (0.15+START_Y(lineId)), MPD_TEXT_STATIC(lText)) \
+    MPD_STRONG_BONE_L(CONCAT_2(classId,R), "ABR_Paging", (0.05+START_X(lineId)) + MPD_TEXT_WIDTH * 20, (0.15+START_Y(lineId)), MPD_TEXT_STATIC(rText))
+
+#define HEADING_DEF_STRONG(lineId, sectionName) \
+    HEADING_DEF(lineId, sectionName) \
+    MPD_STRONG_BONE_R(ABR_HEADINGL, "ABR_Paging", (0.05+START_X(lineId)), (0.15+START_Y(lineId)), MPD_TEXT_STATIC(sectionName))
+
+#define START_SECTION_STRONG(sectionId, sectionName, sectionColour) class Section##sectionId {\
+    color[] = sectionColour; \
+    HEADING_DEF_STRONG(__COUNTER__, sectionName)
+
+#define ABBREVIATION_STRONG(abbreviationName, abbreviationId) \
+    TEXT_DEF_STRONG(__COUNTER__, abbreviationName, #abbreviationId,abbreviationId)
+
 #define BLANK_SPACE() class Blank##__COUNTER__ {};
 
 __COUNTER_RESET__

@@ -118,14 +118,18 @@ private _cursorTargets = [];
 _state set ["cursorTargets", _cursorTargets];
 private _hover = [_heli, _mpdIndex, _state, _cursorTargets] call fza_mpd_fnc_fcrCursorHover;
 
+// With MONO the page's filter (fza_mpd_fnc_viewHtmlLook) brightens greys, which would run the levels together; green keeps its shade
+private _mono = ((_heli getVariable ["fza_mpd_looks", []]) param [_mpdIndex, [1, false]]) # 1;
+private _tint = ["[1,1,1]", "[0,1,0]"] select _mono;
 private _json = format [
-    '{%1,"video":%2,"hover":%3,"targets":[%4],"shots":[%5],"zoom":%6}',
+    '{%1,"video":%2,"hover":%3,"targets":[%4],"shots":[%5],"zoom":%6,"tint":%7}',
     [_heli, _ctrl, "fza_ah64_fcrRMAPStore"] call fza_fcr_fnc_videoSync,
     ["false","true"] select _rmapVideo,
     _hover,
     _tgtJson,
     _shotJson,
-    _zoomJson
+    _zoomJson,
+    _tint
 ];
 
 [_ctrl, "fzaFCRRmap.update", _json] call fza_mpd_fnc_htmlPush;

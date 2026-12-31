@@ -6,6 +6,7 @@
 #undef MPD_BOLD_PAGE_SCROLL
 #undef MPD_BOLD_ROUTE_SCROLL
 #undef MPD_BOLD_HOLLOW_ARROW
+#undef MPD_STRONG_TEXT
 #define MPD_BOLD_TEXT(name, cond, startX, posY, widthVec, config) class Mpd_Bold_##name { \
     condition = cond; \
     class Text { \
@@ -14,6 +15,17 @@
         pos[] = {{(startX) + MPD_CURSOR_BOLD, posY}, 1}; \
         right[] = {{(startX) + MPD_CURSOR_BOLD + (widthVec), posY}, 1}; \
         down[] = {{(startX) + MPD_CURSOR_BOLD, (posY) + MPD_TEXT_HEIGHT_VEC}, 1}; \
+        config \
+    }; \
+};
+#define MPD_STRONG_TEXT(name, bone, startX, startY, config) class Mpd_Strong_##name { \
+    condition = MPD_ACQ_COVERS(startX, startY); \
+    class Text { \
+        type = "text"; \
+        scale = 1; \
+        pos[] = {bone, {(startX) + MPD_CURSOR_BOLD, (startY) + MPD_TEXT_HEIGHT_PAD}, 1}; \
+        right[] = {bone, {(startX) + MPD_CURSOR_BOLD + MPD_TEXT_WIDTH_VEC, (startY) + MPD_TEXT_HEIGHT_PAD}, 1}; \
+        down[] = {bone, {(startX) + MPD_CURSOR_BOLD, (startY) + MPD_TEXT_HEIGHT_PAD + MPD_TEXT_HEIGHT_VEC}, 1}; \
         config \
     }; \
 };
