@@ -5,10 +5,11 @@ Description:
     Shows an MPD's video underlay in a display's video group (FZA_MPD_VIDEO_GROUP),
     as its VIDEO page settings have it. The sensor's middle 4:3 is its image:
     NORM presents the centre 75% of it, WIDE 95% with black bars above and
-    below, ZOOM 2:1 of WIDE; G/S presents WIDE. COLOR tints it green, SYMB
-    BOOST darkens it, and the VID knob darkens it below its centre detent or
-    lifts its dark areas above. The FCR imagery is drawn by the display's
-    page instead (fza_mpd_fnc_videoFcr).
+    below, ZOOM 2:1 of WIDE; G/S presents WIDE. COLOR or MONO tints it
+    green, SYMB BOOST darkens it, and the VID knob darkens it below its centre
+    detent or lifts its dark areas above. BRT and DAY/NIGHT/MONO scale it
+    (fza_mpd_looks, set each frame by fza_mpd_fnc_update). The FCR imagery is
+    drawn by the display's page instead (fza_mpd_fnc_videoFcr).
 
 Parameters:
     _heli    - The helicopter
@@ -51,15 +52,23 @@ if (_show && {_heli getVariable ["bmkhs_acBusOn", false]}) then {
     _target  = _source;
     _imagery = _fcr;
 };
-private _gain = [1, 0.55] select (_symb == 1);
+((_heli getVariable ["fza_mpd_looks", []]) param [_side, [1, false]]) params [["_light", 1, [0]], ["_mono", false, [false]]];
+private _gain = ([1, 0.55] select (_symb == 1)) * _light;
 if (_knob < 0) then {_gain = _gain * (1 + 0.75 * _knob)};
-private _tint = [[1, 1, 1], [0.35, 1, 0.35]] select _color;
-private _liftAlpha = 0.3 * (_knob max 0);
+private _tint = [[1, 1, 1], [0.35, 1, 0.35]] select (_mono || {_color == 1});
+private _liftAlpha = 0.3 * (_knob max 0) * _light;
 
 // The native pages' display has a browser of its own for it
 private _browser = _display displayCtrl 386;
-if (isNull _browser) then {_browser = _display displayCtrl 369};
-private _fcrShown = [_heli, _browser, _imagery, _view, _tint apply {_x * _gain}, _liftAlpha] call fza_mpd_fnc_videoFcr;
+private _fcrTint = _tint apply {_x * _gain};
+private _fcrLift = _liftAlpha;
+if (isNull _browser) then {
+    // An HTML page is dimmed and made green as a whole (fza_mpd_fnc_viewHtmlLook)
+    _browser = _display displayCtrl 369;
+    _fcrTint = ([_tint, [0, 1, 0]] select _mono) apply {_x * _gain / _light};
+    _fcrLift = _liftAlpha / _light;
+};
+private _fcrShown = [_heli, _browser, _imagery, _view, _fcrTint, _fcrLift] call fza_mpd_fnc_videoFcr;
 
 if (_target == "") exitWith {
     if (ctrlShown _group) then {_group ctrlShow false};
@@ -76,7 +85,7 @@ if (_target == "fza_ah64_tadscam_flir") then {
     _scale = TADS_FLIR_SCALE(_mode);
 };
 
-private _key = [_texture, _view, _color, _gain, _knob, _scale];
+private _key = [_texture, _view, _tint, _gain, _liftAlpha, _scale];
 if ((_group getVariable ["fza_mpd_videoKey", []]) isNotEqualTo _key) then {
     _group setVariable ["fza_mpd_videoKey", _key];
     _picture ctrlSetText _texture;

@@ -1,4 +1,3 @@
-
 #ifndef FZA_AH64_MPD_MFD_CONSTANTS_H
 #define FZA_AH64_MPD_MFD_CONSTANTS_H
 
@@ -13,18 +12,26 @@
 #define MFD_IND_EMER_HYD 7
 #define MFD_IND_MSTR_CAUT 8
 #define MFD_IND_MSTR_WARN 9
+//10, 11: ACQ list open, 12, 13: mask pass (mpd_defines.hpp)
 //14 to 17: ENG page timers
 //18, 19: MPD cursor
-//100: past both MPDs' ranges (mfdMaxUserValues is 101)
-#define MFD_IND_TW_UNLK 100
+// BRT and DAY/NIGHT/MONO (fza_mpd_fnc_update): how much the left/right MPD's colours are dimmed, 0 full to 1 black,
+// and MONO on it, 0/1
+#define MFD_IND_DIM_L 20
+#define MFD_IND_DIM_R 21
+#define MFD_IND_MONO_L 22
+#define MFD_IND_MONO_R 23
+#define MFD_IND_TW_UNLK 24
+//25 to 29: free
 
 #define MFD_TEXT_IND_UFDTEXT0 0
 #define MFD_TEXT_IND_KU 9
 #define MFD_TEXT_IND_UFD_FUEL 10
 
 
-#define MFD_OFFSET_L 20
-#define MFD_OFFSET_R 60
+// Globals 0-29, then 40 per MPD: left 30-69, right 70-109 (mfdMaxUserValues 110)
+#define MFD_OFFSET_L 30
+#define MFD_OFFSET_R 70
 
 //Flight page
 #define MFD_TEXT_IND_FLT_TORQUE       0
@@ -722,11 +729,22 @@
 #define MPD_VIDEO_VIEW_NORM 1
 #define MPD_VIDEO_VIEW_ZOOM 2
 #define MPD_VIDEO_SHARP_MAX 4
-// VID knob, -1 to 1 with the centre detent at 0
-#define MPD_VIDEO_KNOB_STEP 0.25
 // The video and its symbology are raised by this many format units (480 to the MPD height), so the format's bottom
 // clears the screen edge; video.css raises the format the same
 #define MPD_VIDEO_RAISE 14
+
+// BRT and DAY/NIGHT/MONO knobs, per crew station and MPD (fza_mpd_fnc_viewState): [brt 0-1, mode]
+#define MPD_VIEW_BRT  0
+#define MPD_VIEW_MODE 1
+#define MPD_MODE_DAY   0
+#define MPD_MODE_NIGHT 1
+#define MPD_MODE_MONO  2
+// Display level over the BRT knob's travel; NIGHT and MONO share the lower, finer range
+#define MPD_LEVEL_DAY   [0.3, 1]
+#define MPD_LEVEL_NIGHT [0.02, 0.7]
+// The native colours let level ^ this through: their lines glow far past full white (emissive 20), so a linear cut barely
+// shows. The picture layer (video, HTML pages, icons) lets the level itself through, which matches them
+#define MPD_LEVEL_GAMMA 3
 
 #define BOOLTONUM [0,1] select
 // Acquisition source list (fza_mpd_fnc_acqHandleControl): open on the left/right MPD, not offset, as page text

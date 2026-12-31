@@ -35,6 +35,7 @@ private _animations = createHashMapFromArray [
     ["blade2", ["blade2_blur", "blade2_still"]],
     ["blade3", ["blade3_blur", "blade3_still"]],
     ["blade4", ["blade4_blur", "blade4_still"]],
+    ["skin_vtail", ["light_fin"]],
     ["skin_tailrotor", [
         "tblade1_blur", "tblade2_blur", "tblade3_blur", "tblade4_blur",
         "tblade1_still", "tblade2_still", "tblade3_still", "tblade4_still"

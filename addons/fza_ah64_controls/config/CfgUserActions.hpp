@@ -62,6 +62,7 @@ class CfgUserActions {
     CfgUserActionDef(fza_ah64_iatPolarityWhite,"$STR_FZA_AH64_IATPOLARITYWHITE","$STR_FZA_AH64_IATPOLARITYWHITE_INFO");
     CfgUserActionDef(fza_ah64_iatPolarityAuto,"$STR_FZA_AH64_IATPOLARITYAUTO","$STR_FZA_AH64_IATPOLARITYAUTO_INFO");
     CfgUserActionDef(fza_ah64_iatPolarityBlack,"$STR_FZA_AH64_IATPOLARITYBLACK","$STR_FZA_AH64_IATPOLARITYBLACK_INFO");
+    CfgUserActionDef(fza_ah64_flashlight,"$STR_FZA_AH64_FLASHLIGHT","$STR_FZA_AH64_FLASHLIGHT_INFO");
     CfgUserActionDef(fza_ah64_radialMenu,"$STR_FZA_AH64_RADIAL_MENU","$STR_FZA_AH64_RADIAL_MENU_INFO");
     // Read by the open radial menu as the only direction that selects by dwell (fza_fnc_radialUpdate)
     CfgUserActionDef(fza_ah64_radialUp,"$STR_FZA_AH64_RADIAL_UP","$STR_FZA_AH64_RADIAL_DIRECTION_INFO");

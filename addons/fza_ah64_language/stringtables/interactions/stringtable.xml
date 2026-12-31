@@ -1230,5 +1230,39 @@
             <Original>AH-64D MPD Minigames</Original>
             <English>AH-64D MPD Minigames</English>
         </Key>
+        <Key ID="STR_FZA_AH64_FLASHLIGHT">
+            <Original>Cockpit flashlight</Original>
+            <English>Cockpit flashlight</English>
+            <Czech>Svítilna v kokpitu</Czech>
+            <French>Lampe torche du cockpit</French>
+            <Spanish>Linterna de cabina</Spanish>
+            <Italian>Torcia in cabina</Italian>
+            <Polish>Latarka w kokpicie</Polish>
+            <Portuguese>Lanterna da cabine</Portuguese>
+            <Russian>Фонарик в кабине</Russian>
+            <German>Cockpit-Taschenlampe</German>
+            <Korean>조종석 손전등</Korean>
+            <Japanese>コックピット懐中電灯</Japanese>
+            <Chinesesimp>座舱手电筒</Chinesesimp>
+            <Turkish>Kokpit el feneri</Turkish>
+            <Dutch>Cockpitzaklamp</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_FLASHLIGHT_INFO">
+            <Original>Turns your flashlight on or off. It shines where you look, and only you see it.</Original>
+            <English>Turns your flashlight on or off. It shines where you look, and only you see it.</English>
+            <Czech>Zapne nebo vypne vaši svítilnu. Svítí tam, kam se díváte, a vidíte ji jen vy.</Czech>
+            <French>Allume ou éteint votre lampe torche. Elle éclaire là où vous regardez et vous seul la voyez.</French>
+            <Spanish>Enciende o apaga su linterna. Ilumina hacia donde mira y solo usted la ve.</Spanish>
+            <Italian>Accende o spegne la torcia. Illumina dove si guarda e solo voi la vedete.</Italian>
+            <Polish>Włącza lub wyłącza latarkę. Świeci tam, gdzie patrzysz, i tylko ty ją widzisz.</Polish>
+            <Portuguese>Liga ou desliga a sua lanterna. Ilumina para onde olha e só você a vê.</Portuguese>
+            <Russian>Включает или выключает фонарик. Он светит туда, куда вы смотрите, и виден только вам.</Russian>
+            <German>Schaltet Ihre Taschenlampe ein oder aus. Sie leuchtet dorthin, wohin Sie blicken, und nur Sie sehen sie.</German>
+            <Korean>손전등을 켜거나 끕니다. 바라보는 곳을 비추며 본인에게만 보입니다.</Korean>
+            <Japanese>懐中電灯をオン/オフします。視線の先を照らし、自分にだけ見えます。</Japanese>
+            <Chinesesimp>打开或关闭手电筒。它照向您注视的位置，只有您能看到。</Chinesesimp>
+            <Turkish>El fenerinizi açar veya kapatır. Baktığınız yeri aydınlatır ve yalnızca siz görürsünüz.</Turkish>
+            <Dutch>Zet uw zaklamp aan of uit. Hij schijnt waar u kijkt en alleen u ziet hem.</Dutch>
+        </Key>
     </Package>
 </Project>

@@ -26,24 +26,6 @@ private _projName = "AH-64D Official Project";
 
 
 [
-    "fza_ah64_volumeMaster",
-    "SLIDER",
-    [(localize "STR_FZA_AH64_SETTINGS_MASTER_VOLUME"), (localize "STR_FZA_AH64_SETTINGS_MASTER_VOLUME_INFO")],
-    [_projName, "Coms Panel"],
-    [0, 5, 3, 1],
-    2
-] call CBA_fnc_addSetting;
-
-[
-    "fza_ah64_volumeRlwr",
-    "SLIDER",
-    [(localize "STR_FZA_AH64_SETTINGS_RLWR_VOLUME"), (localize "STR_FZA_AH64_SETTINGS_RLWR_VOLUME_INFO")],
-    [_projName, "Coms Panel"],
-    [0, 5, 3, 1],
-    2
-] call CBA_fnc_addSetting;
-
-[
     "fza_ah64_tadsCycleIncludeDTV",
     "CHECKBOX",
     [(localize "STR_FZA_AH64_SETTINGS_TADS_CYCLE_INCLUDE_DTV"), (localize "STR_FZA_AH64_SETTINGS_TADS_CYCLE_INCLUDE_DTV_INFO")],

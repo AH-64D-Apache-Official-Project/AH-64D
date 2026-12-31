@@ -33,9 +33,7 @@ while {!isNull objectParent player && alive player && alive _heli} do {
     
     private _aseMsg     = _heli getVariable "fza_audio_ase_message";
     private _wrnMsg     = _heli getVariable "fza_audio_warning_message";
-    //private _ComsVolume = _heli getVariable "fza_ah64_comsVolume";
-    //private _volume     = _ComsVolume get "Master";
-    private _volume     = fza_ah64_volumeMaster;
+    private _volume     = [_heli] call fza_audio_fnc_volume;
 
     if (_aseMsg isNotEqualTo "") then {
         _done = _aseMsg spawn fza_audio_fnc_playaudio;

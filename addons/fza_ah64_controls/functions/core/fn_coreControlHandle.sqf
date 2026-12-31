@@ -356,6 +356,9 @@ if (_value) then {
             private _polarity = [IAT_POL_WHITE, IAT_POL_AUTO, IAT_POL_BLACK] select (["fza_ah64_iatPolarityWhite", "fza_ah64_iatPolarityAuto", "fza_ah64_iatPolarityBlack"] find _name);
             _heli setVariable ["fza_ah64_iatPolarity", _polarity, true];
         };
+        case "fza_ah64_flashlight": {
+            [] call fza_light_fnc_flashlight;
+        };
         case "fza_ah64_radialMenu": {
             [_heli] call fza_fnc_radialToggle;
         };

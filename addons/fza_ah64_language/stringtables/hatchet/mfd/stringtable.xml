@@ -1057,5 +1057,124 @@
             <Turkish>SAĞ MPD WPN</Turkish>
             <Dutch>RECHTER MPD WPN</Dutch>
         </Key>
+        <Key ID="STR_FZA_AH64_LMPD_MODE_KNOB">
+            <Original>LEFT MPD: DAY / NT / MONO</Original>
+            <English>LEFT MPD: DAY / NT / MONO</English>
+            <Czech>LEFT MPD: DAY / NT / MONO</Czech>
+            <French>LEFT MPD: DAY / NT / MONO</French>
+            <Spanish>LEFT MPD: DAY / NT / MONO</Spanish>
+            <Italian>LEFT MPD: DAY / NT / MONO</Italian>
+            <Polish>LEFT MPD: DAY / NT / MONO</Polish>
+            <Portuguese>LEFT MPD: DAY / NT / MONO</Portuguese>
+            <Russian>LEFT MPD: DAY / NT / MONO</Russian>
+            <German>LEFT MPD: DAY / NT / MONO</German>
+            <Korean>LEFT MPD: DAY / NT / MONO</Korean>
+            <Japanese>LEFT MPD: DAY / NT / MONO</Japanese>
+            <Chinesesimp>LEFT MPD: DAY / NT / MONO</Chinesesimp>
+            <Turkish>LEFT MPD: DAY / NT / MONO</Turkish>
+            <Dutch>LEFT MPD: DAY / NT / MONO</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_LMPD_VID_KNOB">
+            <Original>LEFT MPD: VID</Original>
+            <English>LEFT MPD: VID</English>
+            <Czech>LEFT MPD: VID</Czech>
+            <French>LEFT MPD: VID</French>
+            <Spanish>LEFT MPD: VID</Spanish>
+            <Italian>LEFT MPD: VID</Italian>
+            <Polish>LEFT MPD: VID</Polish>
+            <Portuguese>LEFT MPD: VID</Portuguese>
+            <Russian>LEFT MPD: VID</Russian>
+            <German>LEFT MPD: VID</German>
+            <Korean>LEFT MPD: VID</Korean>
+            <Japanese>LEFT MPD: VID</Japanese>
+            <Chinesesimp>LEFT MPD: VID</Chinesesimp>
+            <Turkish>LEFT MPD: VID</Turkish>
+            <Dutch>LEFT MPD: VID</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_MODE_DAY">
+            <Original>DAY</Original>
+            <English>DAY</English>
+            <Czech>DAY</Czech>
+            <French>DAY</French>
+            <Spanish>DAY</Spanish>
+            <Italian>DAY</Italian>
+            <Polish>DAY</Polish>
+            <Portuguese>DAY</Portuguese>
+            <Russian>DAY</Russian>
+            <German>DAY</German>
+            <Korean>DAY</Korean>
+            <Japanese>DAY</Japanese>
+            <Chinesesimp>DAY</Chinesesimp>
+            <Turkish>DAY</Turkish>
+            <Dutch>DAY</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_MODE_MONO">
+            <Original>MONO</Original>
+            <English>MONO</English>
+            <Czech>MONO</Czech>
+            <French>MONO</French>
+            <Spanish>MONO</Spanish>
+            <Italian>MONO</Italian>
+            <Polish>MONO</Polish>
+            <Portuguese>MONO</Portuguese>
+            <Russian>MONO</Russian>
+            <German>MONO</German>
+            <Korean>MONO</Korean>
+            <Japanese>MONO</Japanese>
+            <Chinesesimp>MONO</Chinesesimp>
+            <Turkish>MONO</Turkish>
+            <Dutch>MONO</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_MODE_NIGHT">
+            <Original>NT</Original>
+            <English>NT</English>
+            <Czech>NT</Czech>
+            <French>NT</French>
+            <Spanish>NT</Spanish>
+            <Italian>NT</Italian>
+            <Polish>NT</Polish>
+            <Portuguese>NT</Portuguese>
+            <Russian>NT</Russian>
+            <German>NT</German>
+            <Korean>NT</Korean>
+            <Japanese>NT</Japanese>
+            <Chinesesimp>NT</Chinesesimp>
+            <Turkish>NT</Turkish>
+            <Dutch>NT</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_RMPD_MODE_KNOB">
+            <Original>RIGHT MPD: DAY / NT / MONO</Original>
+            <English>RIGHT MPD: DAY / NT / MONO</English>
+            <Czech>RIGHT MPD: DAY / NT / MONO</Czech>
+            <French>RIGHT MPD: DAY / NT / MONO</French>
+            <Spanish>RIGHT MPD: DAY / NT / MONO</Spanish>
+            <Italian>RIGHT MPD: DAY / NT / MONO</Italian>
+            <Polish>RIGHT MPD: DAY / NT / MONO</Polish>
+            <Portuguese>RIGHT MPD: DAY / NT / MONO</Portuguese>
+            <Russian>RIGHT MPD: DAY / NT / MONO</Russian>
+            <German>RIGHT MPD: DAY / NT / MONO</German>
+            <Korean>RIGHT MPD: DAY / NT / MONO</Korean>
+            <Japanese>RIGHT MPD: DAY / NT / MONO</Japanese>
+            <Chinesesimp>RIGHT MPD: DAY / NT / MONO</Chinesesimp>
+            <Turkish>RIGHT MPD: DAY / NT / MONO</Turkish>
+            <Dutch>RIGHT MPD: DAY / NT / MONO</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_RMPD_VID_KNOB">
+            <Original>RIGHT MPD: VID</Original>
+            <English>RIGHT MPD: VID</English>
+            <Czech>RIGHT MPD: VID</Czech>
+            <French>RIGHT MPD: VID</French>
+            <Spanish>RIGHT MPD: VID</Spanish>
+            <Italian>RIGHT MPD: VID</Italian>
+            <Polish>RIGHT MPD: VID</Polish>
+            <Portuguese>RIGHT MPD: VID</Portuguese>
+            <Russian>RIGHT MPD: VID</Russian>
+            <German>RIGHT MPD: VID</German>
+            <Korean>RIGHT MPD: VID</Korean>
+            <Japanese>RIGHT MPD: VID</Japanese>
+            <Chinesesimp>RIGHT MPD: VID</Chinesesimp>
+            <Turkish>RIGHT MPD: VID</Turkish>
+            <Dutch>RIGHT MPD: VID</Dutch>
+        </Key>
     </Package>
 </Project>

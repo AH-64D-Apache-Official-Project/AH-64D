@@ -2,7 +2,8 @@
 Function: fza_light_fnc_handleControl
 
 Description:
-    Handles any light-related cockpit controls.
+    Handles the lighting key binds. The panels' own knobs and levers are turned
+    by the interaction itself.
 
 Parameters:
     _heli - The helicopter to act on
@@ -14,7 +15,7 @@ Returns:
 
 Examples:
     --- Code
-    [_heli, "light", "floodlight"] call_lightHandleControl
+    [_heli, "light", "FLOODLIGHTING"] call fza_light_fnc_handleControl
     ---
 
 Author:
@@ -22,26 +23,15 @@ Author:
 ---------------------------------------------------------------------------- */
 params ["_heli", "_system", "_control"];
 
-private _battBusOn = _heli getVariable "bmkhs_battBusOn";
-private _acBusOn   = _heli getVariable "bmkhs_acBusOn";
-private _dcBusOn   = _heli getVariable "bmkhs_dcBusOn";
-private _powerOnState = (_acBusOn && _dcBusOn);
-
 switch (_control) do {
     case "FLOODLIGHTING": {
-        private _turret   = ((_heli call fza_fnc_currentTurret) isEqualTo [-1]);
-        private _variable  = ["fza_ah64_lightCpgFlood", "fza_ah64_lightPltFlood"] select _turret;
-        private _value = !(_heli getVariable _variable);
-        _heli setVariable [_variable, _value];
-        [_heli, (_heli call fza_fnc_currentTurret), _value] call fza_light_fnc_setFloodLight;
+        private _knob = ["cpg_flood_knob", "plt_flood_knob"] select ((_heli call fza_fnc_currentTurret) isEqualTo [-1]);
+        _heli animateSource [_knob, [1, 0] select (_heli animationPhase _knob > 0.01), true];
+        playSound "fza_ah64_button_rotary";
     };
-    case (localize "STR_FZA_AH64_ANTI_COLLISION_ON"): {
-        [_heli, "fza_ah64_lightAntiColl", true] call fza_fnc_animSetValue;
-    };
-    case (localize "STR_FZA_AH64_ANTI_COLLISION_OFF"): {
-        [_heli, "fza_ah64_lightAntiColl", false] call fza_fnc_animSetValue;
-    };
-    case "anticollisionToggle": {
-        [_heli, "fza_ah64_lightAntiColl", !(_heli getVariable "fza_ah64_lightAntiColl")] call fza_fnc_animSetValue;
+    // OFF, or RED
+    case "collisionToggle": {
+        _heli animateSource ["plt_anticollision", [0.5, 0] select (round (2 * (_heli animationPhase "plt_anticollision")) == 1), true];
+        playSound "fza_ah64_switch_flip3";
     };
 };

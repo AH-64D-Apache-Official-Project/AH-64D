@@ -177,12 +177,17 @@ class CfgFunctions
             file = "\fza_ah64_mpd\functions\video";
             class videoApply {RECOMPILE_FLAG;};
             class videoFcr {RECOMPILE_FLAG;};
-            class videoKnob {RECOMPILE_FLAG;};
             class videoLinesDraw {RECOMPILE_FLAG;};
             class videoSource {RECOMPILE_FLAG;};
             class videoState {RECOMPILE_FLAG;};
             class videoSymbols {RECOMPILE_FLAG;};
             class videoSymbolsShow {RECOMPILE_FLAG;};
+        };
+        class view {
+            file = "\fza_ah64_mpd\functions\view";
+            class viewHtmlLook {RECOMPILE_FLAG;};
+            class viewSettings {RECOMPILE_FLAG;};
+            class viewState {RECOMPILE_FLAG;};
         };
         class wpn {
             file = "\fza_ah64_mpd\functions\wpn";
