@@ -3,8 +3,8 @@ Function: fza_ihadss_fnc_videoPanel
 
 Description:
     A crew station's video controls: the pilot's VIDEO panel, the CPG's
-    equivalent. [IHADSS BRT, IHADSS CON, SYM BRT, FLIR LVL, FLIR GAIN, ACM]
-    (VIDEO_PANEL_* indices), knobs 0-1, ACM 1 on.
+    equivalent. [IHADSS BRT, IHADSS CON, SYM BRT] (VIDEO_PANEL_* indices),
+    knobs 0-1.
 
 Parameters:
     _heli - The helicopter
@@ -28,6 +28,4 @@ if (_seat == "") then {
     _seat = [_heli] call fza_fnc_getSeat;
     if (isNil "_seat") then {_seat = "plt"};
 };
-private _panel = ["_ihadss_brt", "_ihadss_con", "_sym_brt", "_flir_lvl", "_flir_gain", "_acm"] apply {_heli animationPhase (_seat + _x)};
-_panel set [VIDEO_PANEL_ACM, round (_panel # VIDEO_PANEL_ACM)];
-_panel
+["_ihadss_brt", "_ihadss_con", "_sym_brt"] apply {_heli animationPhase (_seat + _x)}

@@ -273,57 +273,6 @@
             <Turkish>COMM: RLWR</Turkish>
             <Dutch>COMM: RLWR</Dutch>
         </Key>
-        <Key ID="STR_FZA_AH64_VIDEO_ACM">
-            <Original>VIDEO: ACM</Original>
-            <English>VIDEO: ACM</English>
-            <Czech>VIDEO: ACM</Czech>
-            <French>VIDEO: ACM</French>
-            <Spanish>VIDEO: ACM</Spanish>
-            <Italian>VIDEO: ACM</Italian>
-            <Polish>VIDEO: ACM</Polish>
-            <Portuguese>VIDEO: ACM</Portuguese>
-            <Russian>VIDEO: ACM</Russian>
-            <German>VIDEO: ACM</German>
-            <Korean>VIDEO: ACM</Korean>
-            <Japanese>VIDEO: ACM</Japanese>
-            <Chinesesimp>VIDEO: ACM</Chinesesimp>
-            <Turkish>VIDEO: ACM</Turkish>
-            <Dutch>VIDEO: ACM</Dutch>
-        </Key>
-        <Key ID="STR_FZA_AH64_VIDEO_FLIR_GAIN">
-            <Original>VIDEO: FLIR GAIN</Original>
-            <English>VIDEO: FLIR GAIN</English>
-            <Czech>VIDEO: FLIR GAIN</Czech>
-            <French>VIDEO: FLIR GAIN</French>
-            <Spanish>VIDEO: FLIR GAIN</Spanish>
-            <Italian>VIDEO: FLIR GAIN</Italian>
-            <Polish>VIDEO: FLIR GAIN</Polish>
-            <Portuguese>VIDEO: FLIR GAIN</Portuguese>
-            <Russian>VIDEO: FLIR GAIN</Russian>
-            <German>VIDEO: FLIR GAIN</German>
-            <Korean>VIDEO: FLIR GAIN</Korean>
-            <Japanese>VIDEO: FLIR GAIN</Japanese>
-            <Chinesesimp>VIDEO: FLIR GAIN</Chinesesimp>
-            <Turkish>VIDEO: FLIR GAIN</Turkish>
-            <Dutch>VIDEO: FLIR GAIN</Dutch>
-        </Key>
-        <Key ID="STR_FZA_AH64_VIDEO_FLIR_LVL">
-            <Original>VIDEO: FLIR LVL</Original>
-            <English>VIDEO: FLIR LVL</English>
-            <Czech>VIDEO: FLIR LVL</Czech>
-            <French>VIDEO: FLIR LVL</French>
-            <Spanish>VIDEO: FLIR LVL</Spanish>
-            <Italian>VIDEO: FLIR LVL</Italian>
-            <Polish>VIDEO: FLIR LVL</Polish>
-            <Portuguese>VIDEO: FLIR LVL</Portuguese>
-            <Russian>VIDEO: FLIR LVL</Russian>
-            <German>VIDEO: FLIR LVL</German>
-            <Korean>VIDEO: FLIR LVL</Korean>
-            <Japanese>VIDEO: FLIR LVL</Japanese>
-            <Chinesesimp>VIDEO: FLIR LVL</Chinesesimp>
-            <Turkish>VIDEO: FLIR LVL</Turkish>
-            <Dutch>VIDEO: FLIR LVL</Dutch>
-        </Key>
         <Key ID="STR_FZA_AH64_VIDEO_IHADSS_BRT">
             <Original>VIDEO: IHADSS BRT</Original>
             <English>VIDEO: IHADSS BRT</English>

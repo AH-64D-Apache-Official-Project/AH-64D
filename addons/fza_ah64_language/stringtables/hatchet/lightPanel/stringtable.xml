@@ -171,23 +171,6 @@
             <Turkish>OFF</Turkish>
             <Dutch>OFF</Dutch>
         </Key>
-        <Key ID="STR_FZA_AH64_LEVER_ON">
-            <Original>ON</Original>
-            <English>ON</English>
-            <Czech>ON</Czech>
-            <French>ON</French>
-            <Spanish>ON</Spanish>
-            <Italian>ON</Italian>
-            <Polish>ON</Polish>
-            <Portuguese>ON</Portuguese>
-            <Russian>ON</Russian>
-            <German>ON</German>
-            <Korean>ON</Korean>
-            <Japanese>ON</Japanese>
-            <Chinesesimp>ON</Chinesesimp>
-            <Turkish>ON</Turkish>
-            <Dutch>ON</Dutch>
-        </Key>
         <Key ID="STR_FZA_AH64_LEVER_RED">
             <Original>RED</Original>
             <English>RED</English>

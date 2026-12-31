@@ -8,28 +8,22 @@ Description:
 
 Parameters:
     _heli - The helicopter
-    _flir - The picture is FLIR
 
 Returns:
     [r, g, b, a]
 
 Examples:
     --- Code
-    [_heli, true] call fza_ihadss_fnc_hduPictureColour
+    [_heli] call fza_ihadss_fnc_hduPictureColour
     ---
 
 Author:
     Snow(Dryden)
 ---------------------------------------------------------------------------- */
 #include "\fza_ah64_controls\headers\systemConstants.h"
-params ["_heli", "_flir"];
+params ["_heli"];
 
 ([_heli] call fza_ihadss_fnc_videoPanel) params ["_brt", "_con"];
 private _green = _brt;
 private _alpha = HDU_PICTURE_ALPHA_MAX * _con;
-// FLIR LVL and GAIN by hand with ACM off, nominal at mid travel
-// if (_flir && {_acm == 0}) then {
-//     _green = (_green * (0.5 + _lvl)) min 1;
-//     _alpha = (_alpha * (0.5 + _gain)) min 1;
-// };
 [0.1 * _green, _green, 0, _alpha]

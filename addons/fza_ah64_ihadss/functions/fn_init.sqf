@@ -75,7 +75,6 @@ if (!(_heli getVariable ["fza_ah64_ihadssInitialised", false]) && local _heli) t
         ["fza_ah64_flirResolutionEffect",  "Resolution",       401,  [360]],
         ["fza_ah64_dvoEffect",             "colorCorrections", 401,  [1.00, 0.95, -0.05, [0.0, 0.0, 0.0, 0.0], [1.0, 1.0, 1.0, 1.0], [0.55, 0.55, 0.55, 0], [0, 0, 0, 0, 0, 0, 4]]],
         ["fza_ah64_chromAberrationEffect", "ChromAberration",  401,  [0.0075, 0.0075, false]],
-        // ["fza_ah64_flirLevelGainEffect",   "colorCorrections", 401,  [1, 1, 0, [0, 0, 0, 0], [1, 1, 1, 1], [0, 0, 0, 0]]],
         ["fza_ah64_blackScreenEffect",     "colorCorrections", 3000, [0, 0, 0, [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]]
     ];
 };

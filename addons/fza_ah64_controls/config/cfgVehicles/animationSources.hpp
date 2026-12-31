@@ -482,9 +482,6 @@ class AnimationSources
     class plt_ihadss_brt: plt_anticollision {initPhase = 1;};
     class plt_ihadss_con: plt_anticollision {initPhase = 0.78;};
     class plt_sym_brt: plt_anticollision {initPhase = 1;};
-    class plt_flir_lvl: plt_anticollision {initPhase = 0.5;};
-    class plt_flir_gain: plt_anticollision {initPhase = 0.5;};
-    class plt_acm: plt_anticollision {initPhase = 1;};
     class plt_lmpd_brt: plt_anticollision {initPhase = 1;};
     class plt_lmpd_vid: plt_anticollision {initPhase = 0.5;};
     class plt_lmpd_mode: plt_anticollision {initPhase = 0;};
@@ -496,9 +493,6 @@ class AnimationSources
     class cpg_ihadss_brt: plt_anticollision {initPhase = 1;};
     class cpg_ihadss_con: plt_anticollision {initPhase = 0.78;};
     class cpg_sym_brt: plt_anticollision {initPhase = 1;};
-    class cpg_flir_lvl: plt_anticollision {initPhase = 0.5;};
-    class cpg_flir_gain: plt_anticollision {initPhase = 0.5;};
-    class cpg_acm: plt_anticollision {initPhase = 1;};
     class cpg_lmpd_brt: plt_anticollision {initPhase = 1;};
     class cpg_lmpd_vid: plt_anticollision {initPhase = 0.5;};
     class cpg_lmpd_mode: plt_anticollision {initPhase = 0;};
