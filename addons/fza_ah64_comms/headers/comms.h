@@ -129,6 +129,8 @@
 // How long a squelch switch is held over before it springs back, seconds
 #define COMMS_SQUELCH_SPRING 0.25
 #define ACRE_CHANNELS 100
+// How long a rack's radio is taken to be the same one, seconds
+#define ACRE_RADIO_KEPT 2
 #define COMMS_SYNC_INTERVAL 0.5
 #define COMMS_DIRECTORY_INTERVAL 1
 // ACRE makes a carried radio the current one whenever it registers it, which can be just after boarding

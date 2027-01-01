@@ -20,15 +20,21 @@ Examples:
 Author:
     Snow(Dryden)
 ---------------------------------------------------------------------------- */
+#include "\fza_ah64_comms\headers\comms.h"
 params ["_heli", "_radio"];
 
 if (isNull _heli || {!(["racks"] call fza_comms_fnc_acreReady)}) exitWith {""};
 
 // The aircraft's racks keep the radios they came with, unless a mission changes them
 private _known = "fza_comms_acreId_" + str _radio;
-private _id = _heli getVariable [_known, ""];
+(_heli getVariable [_known, ["", 0]]) params ["_id", "_until"];
+if (diag_tickTime < _until) exitWith {_id};
 private _works = {_id != "" && {(["acre_api_fnc_getRadioOnOffState", [_id], -1, [true]] call fza_comms_fnc_acreCall) isNotEqualTo -1}};
-if (call _works) exitWith {_id};
+private _keep = {
+    _heli setVariable [_known, [_id, diag_tickTime + ACRE_RADIO_KEPT]];
+    _id
+};
+if (call _works) exitWith _keep;
 
 _id = "";
 call {
@@ -38,5 +44,4 @@ call {
     _id = ["acre_api_fnc_getMountedRackRadio", [_rack], ""] call fza_comms_fnc_acreCall;
 };
 if !(call _works) exitWith {""};
-_heli setVariable [_known, _id];
-_id
+call _keep
