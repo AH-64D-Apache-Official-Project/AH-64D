@@ -6,7 +6,8 @@ Description:
     crewed, left and lost.
 
     An aircraft gets a call sign when it is first crewed, from the editor if set there, otherwise from its group's
-    name. A player's call sign follows them to the next aircraft they fly.
+    name. A player's call sign follows them to the next aircraft they fly. Where the DTC in it has call signs to be used,
+    it gets the one for its subscriber ID.
 
 Parameters:
     None
@@ -44,7 +45,8 @@ fza_comms_aircraft = fza_comms_aircraft select {!isNull _x};
             _callSign = _last;
         };
     };
-    if (_callSign == "") then {
+    private _first = _callSign == "";
+    if (_first) then {
         // Left until the next time, as whoever spawned it may still be naming the group
         if !(_heli getVariable ["fza_comms_crewed", false]) exitWith {_heli setVariable ["fza_comms_crewed", true]};
         private _set = _heli getVariable ["fza_comms_callSignSet", ""];
@@ -53,5 +55,9 @@ fza_comms_aircraft = fza_comms_aircraft select {!isNull _x};
         } else {
             [_heli, groupId group (_crew # 0), SOURCE_AUTO] call fza_comms_fnc_memberSet;
         };
+    };
+    if (_first) then {
+        private _planned = [_heli] call fza_comms_fnc_memberPlanned;
+        if (_planned != "") then {[_heli, _planned, SOURCE_DTC] call fza_comms_fnc_memberSet};
     };
 } forEach +fza_comms_aircraft;

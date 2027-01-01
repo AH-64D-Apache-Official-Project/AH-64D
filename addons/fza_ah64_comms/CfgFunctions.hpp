@@ -16,7 +16,9 @@ class CfgFunctions
         class acre {
             file = "\fza_ah64_comms\functions\acre";
             class acreCall{R;};
+            class acreChannel{R;};
             class acreField{R;};
+            class acreFind{R;};
             class acreIntercom{R;};
             class acreLeft{R;};
             class acreMatch{R;};
@@ -39,6 +41,7 @@ class CfgFunctions
             class subscriberId{R;};
             class member{R;};
             class memberDir{R;};
+            class memberPlanned{R;};
             class memberSet{R;};
             class memberUpdate{R;};
             class side{R;};
@@ -125,6 +128,8 @@ class CfgFunctions
             class radio{R;};
             class rts{R;};
             class rtsSelect{R;};
+            class squelch{R;};
+            class squelchToggle{R;};
             class startPreset{R;};
             class tune{R;};
             class volume{R;};

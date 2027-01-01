@@ -2,9 +2,9 @@
 Function: fza_comms_fnc_netBind
 
 Description:
-    Ties the members put in the aircraft's nets by call sign to the aircraft that have those call signs, and keeps their
-    call signs right, so they are followed through a change of call sign and found again in a new aircraft. Done by the
-    first player aboard, once a second.
+    Ties the members put in the aircraft's nets by subscriber ID or call sign to the aircraft fza_comms_fnc_net finds for
+    them, and keeps both right, so they are followed through a change of either and found again in a new aircraft. Done by
+    the first player aboard, once a second.
 
 Parameters:
     _heli - The helicopter
@@ -32,10 +32,11 @@ for "_net" from 1 to NET_COUNT do {
     private _now = [_heli, _net] call fza_comms_fnc_net;
     private _changed = [];
     {
-        _x params ["_slot", "_member", "_callSign"];
+        _x params ["_slot", "_member", "_callSign", ["_id", ""]];
         (_now param [_slot, []]) params [["_memberNow", objNull], ["_callSignNow", ""], ["_idNow", ""]];
-        // The same aircraft or the same call sign: the slot can hold someone else for now, as when it is this aircraft's own
-        if (!isNull _memberNow && {(_memberNow == _member) isNotEqualTo (_callSignNow == _callSign)}) then {
+        if (isNull _memberNow || {[_memberNow, _callSignNow, _idNow] isEqualTo [_member, _callSign, _id]}) then {continue};
+        // The slot can be filled by someone else for now, as when it is this aircraft's own
+        if (_memberNow isEqualTo _member || {_callSignNow == _callSign} || {_id != "" && {_idNow == _id}}) then {
             _changed pushBack [_slot, _member, _callSign, _memberNow, _callSignNow, _idNow];
         };
     } forEach _slots;

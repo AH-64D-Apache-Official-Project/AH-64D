@@ -317,9 +317,9 @@ class root {
             MPD_TEXT_L(COUNT, 0.95, 0.04, MPD_TEXT_USER(MFD_TEXT_IND_FCR_COUNT))
         };
         class installedFCRVabs {
-            //T6, until RF HO's sixth member needs it
+            //T6, until RF HO's members take the corner
             class UtilGate {
-                condition = C_COND(C_OR(C_LESS(C_MPD_USER(MFD_IND_FCR_RFHO), 0.5), C_LESS(C_MPD_USER(MFD_IND_SUBS + 5), 0.5)));
+                condition = C_COND(C_OR(C_LESS(C_MPD_USER(MFD_IND_FCR_RFHO), 0.5), C_LESS(C_MPD_USER(MFD_IND_SUBS), 0.5)));
                 MPD_BOX_BAR_T(UTIL,    MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_T_Y)
                 MPD_TEXT_C(UTIL,       MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_T_Y, MPD_TEXT_STATIC("UTIL"))
             };
@@ -471,8 +471,16 @@ class root {
 
     class fcrNotInstalled {
         condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_FCR_MODE), 0));
-        MPD_TEXT_C(FCR_NOT_INSTALLED, 0.5, 0.4, MPD_TEXT_STATIC("FCR NOT INSTALLED"))
-        MPD_BOX_C(FCR_NOT_INSTALLEDBOX, 0.5, 0.4, 17)
+        class NoTarget {
+            condition = C_COND(C_MORE(C_MPD_USER(MFD_IND_FCR_RFHO), -0.5));
+            MPD_TEXT_C(FCR_NOT_INSTALLED, 0.5, 0.4, MPD_TEXT_STATIC("FCR NOT INSTALLED"))
+            MPD_BOX_C(FCR_NOT_INSTALLEDBOX, 0.5, 0.4, 17)
+        };
+        class HandedOver {
+            condition = C_COND(C_LESS(C_MPD_USER(MFD_IND_FCR_RFHO), -0.5));
+            MPD_TEXT_C(RFHO_IN_PROGRESS, 0.5, 0.4, MPD_TEXT_STATIC("RFHO IN PROGRESS"))
+            MPD_BOX_C(RFHO_IN_PROGRESSBOX, 0.5, 0.4, 16)
+        };
     };
     class GTM {
         condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_FCR_MODE), 1));

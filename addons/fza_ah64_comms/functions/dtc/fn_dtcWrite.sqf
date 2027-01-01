@@ -19,7 +19,6 @@ Author:
 params ["_heli", ["_comm", [], [[]]]];
 
 if (_comm isEqualTo []) then {
-    ([_heli] call fza_comms_fnc_member) params ["_callSign", "_id", "_source"];
     private _presets = [];
     for "_i" from 1 to PRESET_COUNT do {
         private _set = _heli getVariable ["fza_comms_preset_" + str _i, []];
@@ -38,8 +37,7 @@ if (_comm isEqualTo []) then {
         _presets pushBack [_set select {(_x # 0) != PRESET_NET}, _net];
     };
     _comm = [
-        ["", _callSign] select (_source != SOURCE_AUTO),
-        ["", _id] select (_source != SOURCE_AUTO),
+        _heli getVariable ["fza_comms_callSigns", false],
         _presets,
         _heli getVariable ["fza_comms_presetDir", []],
         +(_heli getVariable ["fza_comms_planned", []]),
@@ -47,14 +45,21 @@ if (_comm isEqualTo []) then {
         _heli getVariable ["fza_comms_suffixes", []]
     ];
 };
-_comm params [["_callSign", "", [""]], ["_id", "", [""]], ["_presets", [], [[]]], ["_directory", [], [[]]], ["_members", [], [[]]], ["_names", [], [[]]], ["_suffixes", [], [[]]]];
+_comm params [["_callSigns", false, [false]], ["_presets", [], [[]]], ["_directory", [], [[]]], ["_members", [], [[]]], ["_names", [], [[]]], ["_suffixes", [], [[]]]];
 _members = +_members;
 
-// A member's call sign as it is now, for one put in by aircraft
+// The DTC's own call sign for a member, which is added where it has none
 private _nameOf = {
-    params ["_member", "_callSign"];
-    if (isNull _member) exitWith {_callSign};
-    ([_member] call fza_comms_fnc_member) # MEMBER_CALLSIGN
+    params ["_member", "_callSign", "_id"];
+    if (!isNull _member) then {
+        ([_member] call fza_comms_fnc_member) params ["_callSignNow", "_idNow"];
+        _callSign = _callSignNow;
+        _id = _idNow;
+    };
+    private _at = if (_id == "") then {-1} else {_members findIf {(_x # 1) == _id}};
+    if (_at == -1) then {_at = _members findIf {(_x # 0) == _callSign}};
+    if (_at == -1) then {_at = _members pushBack [_callSign, _id]};
+    _members # _at # 0
 };
 private _netOf = {
     params ["_net"];
@@ -65,10 +70,8 @@ private _netOf = {
         ["retries", _modem # 1],
         ["members", _slots apply {
             _x params ["_slot", "_member", "_callSign", "_id"];
-            private _name = [_member, _callSign] call _nameOf;
-            if (_members findIf {(_x # 0) == _name} == -1) then {_members pushBack [_name, _id]};
-            private _entry = createHashMapFromArray [["slot", _slot], ["callSign", _name]];
-            ([_roles, _member, _callSign] call fza_comms_fnc_netRole) params ["_team", "_primary"];
+            private _entry = createHashMapFromArray [["slot", _slot], ["callSign", [_member, _callSign, _id] call _nameOf]];
+            ([_roles, _member, _callSign, _id] call fza_comms_fnc_netRole) params ["_team", "_primary"];
             if (!_team) then {_entry set ["team", false]};
             if (_primary != PRI_AUTO) then {_entry set ["pri", _primary == PRI_ON]};
             _entry
@@ -85,15 +88,12 @@ private _itemOf = {
 private _items = _presets apply _itemOf;
 private _directoryItems = _directory apply _itemOf;
 _names = _names apply {
-    _x params ["_member", "_callSign", "_suffix"];
-    _callSign = [_member, _callSign] call _nameOf;
-    if (_members findIf {(_x # 0) == _callSign} == -1) then {_members pushBack [_callSign, ([_member] call fza_comms_fnc_member) # MEMBER_ID]};
-    [_callSign, _suffix]
+    _x params ["_member", "_callSign", "_id", "_suffix"];
+    [[_member, _callSign, _id] call _nameOf, _suffix]
 };
 
 createHashMapFromArray [
-    ["callSign", _callSign],
-    ["id", _id],
+    ["callSigns", _callSigns],
     ["members", _members apply {
         _x params ["_callSign", "_id"];
         private _entry = createHashMapFromArray [["callSign", _callSign], ["id", _id]];

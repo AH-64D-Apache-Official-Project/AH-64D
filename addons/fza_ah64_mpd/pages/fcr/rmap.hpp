@@ -340,9 +340,9 @@ class root {
     };
 
     class rmapVabs {
-        //T6, until RF HO's sixth member needs it
+        //T6, until RF HO's members take the corner
         class UtilGate {
-            condition = C_COND(C_OR(C_LESS(C_MPD_USER(MFD_IND_FCR_RFHO), 0.5), C_LESS(C_MPD_USER(MFD_IND_SUBS + 5), 0.5)));
+            condition = C_COND(C_OR(C_LESS(C_MPD_USER(MFD_IND_FCR_RFHO), 0.5), C_LESS(C_MPD_USER(MFD_IND_SUBS), 0.5)));
             MPD_BOX_BAR_T(UTIL,    MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_T_Y)
             MPD_TEXT_C(UTIL,       MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_T_Y, MPD_TEXT_STATIC("UTIL"))
         };

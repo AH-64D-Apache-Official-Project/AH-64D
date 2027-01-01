@@ -144,7 +144,7 @@ switch (_sub) do {
             };
             case "r3": {
                 if (_member isEqualTo []) exitWith {};
-                [_heli, _net, "delete", [_member # NET_HELI, _member # NET_CALLSIGN]] call fza_comms_fnc_netSet;
+                [_heli, _net, "delete", _member select [NET_HELI, 3]] call fza_comms_fnc_netSet;
                 _state set ["slot", -1];
             };
             default {
@@ -185,7 +185,7 @@ switch (_sub) do {
         if (_control == "t4") exitWith {
             if (_suffix == 0 || {_member isEqualTo []}) exitWith {};
             // An open one gives the pilot's name back
-            [_heli, _net, "name", [_member # NET_HELI, _member # NET_CALLSIGN, [_heli, _suffix] call fza_comms_fnc_suffix]] call fza_comms_fnc_netSet;
+            [_heli, _net, "name", (_member select [NET_HELI, 3]) + [[_heli, _suffix] call fza_comms_fnc_suffix]] call fza_comms_fnc_netSet;
             call _leaveSuffix;
         };
         private _pressed = (_state get "pageNumber") * SUFFIX_PAGE_CELLS + _cell;

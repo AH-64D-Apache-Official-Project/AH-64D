@@ -1,15 +1,13 @@
 // RF HO on the FCR formats, while it is selected: the members the NTS can be handed over to, and SEND
 // (fza_mpd_fnc_fcrRfhoDraw). A Draw class of its own after the pages (mpd.hpp), so its black hides the format under it.
-// The members are at R1 to R5, then at T5 and T6, in a bracket that grows along the top for those two.
+// The members are at R1 to R5, then at T5 and T6, in a bracket that is the same with one member as with seven.
 #define RFHO_X 0.875
 #define RFHO_TOP_X 0.629
 #define RFHO_TOP_Y 0.068
-#define RFHO_SIDE_TOP 0.1625
 #define RFHO_SIDE_BOTTOM 0.7425
 #define RFHO_END_X 0.956
 #define RFHO_GAP_TOP 0.34
 #define RFHO_GAP_BOTTOM 0.487
-#define RFHO_TOP_MEMBERS C_MORE(C_MPD_USER(MFD_IND_SUBS + 5), 0.5)
 // The name is given whole: the game does not paste ## into an argument passed on to another macro
 #define RFHO_LETTER(name, num, letter) MPD_TEXT_C(name, RFHO_X - 0.009, RFHO_GAP_TOP - 0.003 + (num) * 0.034, MPD_TEXT_STATIC(letter))
 class RfhoNotice {
@@ -41,11 +39,8 @@ class RfhoMembers {
             points[] = {MPD_POINTS_BOX_POLY("Null", RFHO_X, 0.1, 1 - RFHO_X, RFHO_SIDE_BOTTOM + 0.01 - 0.1)};
         };
         class Top {
-            condition = C_COND(RFHO_TOP_MEMBERS);
-            class Shape {
-                type = "polygon";
-                points[] = {MPD_POINTS_BOX_POLY("Null", RFHO_TOP_X, 0, 1 - RFHO_TOP_X, 0.1)};
-            };
+            type = "polygon";
+            points[] = {MPD_POINTS_BOX_POLY("Null", RFHO_TOP_X, 0, 1 - RFHO_TOP_X, 0.1)};
         };
     };
     class Lower {
@@ -57,29 +52,14 @@ class RfhoMembers {
             {{RFHO_END_X, RFHO_SIDE_BOTTOM}, 1}
         };
     };
-    class UpperSide {
-        condition = C_COND(C_NOT(RFHO_TOP_MEMBERS));
-        class Lines {
-            type = "line";
-            width = 3;
-            points[] = {
-                {{RFHO_END_X, RFHO_SIDE_TOP}, 1},
-                {{RFHO_X, RFHO_SIDE_TOP}, 1},
-                {{RFHO_X, RFHO_GAP_TOP}, 1}
-            };
-        };
-    };
-    class UpperTop {
-        condition = C_COND(RFHO_TOP_MEMBERS);
-        class Lines {
-            type = "line";
-            width = 3;
-            points[] = {
-                {{RFHO_TOP_X, 0.012}, 1},
-                {{RFHO_TOP_X, RFHO_TOP_Y}, 1},
-                {{RFHO_X, RFHO_TOP_Y}, 1},
-                {{RFHO_X, RFHO_GAP_TOP}, 1}
-            };
+    class Upper {
+        type = "line";
+        width = 3;
+        points[] = {
+            {{RFHO_TOP_X, 0.012}, 1},
+            {{RFHO_TOP_X, RFHO_TOP_Y}, 1},
+            {{RFHO_X, RFHO_TOP_Y}, 1},
+            {{RFHO_X, RFHO_GAP_TOP}, 1}
         };
     };
     RFHO_LETTER(LetterR, 0, "R")
@@ -102,10 +82,8 @@ class RfhoMembers {
 #undef RFHO_X
 #undef RFHO_TOP_X
 #undef RFHO_TOP_Y
-#undef RFHO_SIDE_TOP
 #undef RFHO_SIDE_BOTTOM
 #undef RFHO_END_X
 #undef RFHO_GAP_TOP
 #undef RFHO_GAP_BOTTOM
-#undef RFHO_TOP_MEMBERS
 #undef RFHO_LETTER

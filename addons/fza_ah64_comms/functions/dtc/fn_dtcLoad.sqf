@@ -2,10 +2,12 @@
 Function: fza_comms_fnc_dtcLoad
 
 Description:
-    Loads the communications part of a DTC: the ten presets on the COM page with their nets, the preset directory, the
-    planned members and the aircraft's own call sign. What the DTC leaves blank goes back to what the aircraft starts
-    with, except its call sign and subscriber ID, which it keeps. Radios on a preset go to what it now holds. If the call
-    sign is taken, the server gives the next free one and the crew is told.
+    Loads the communications part of a DTC: the ten presets on the COM page with their nets, the preset directory and the
+    planned members. What the DTC leaves blank goes back to what the aircraft starts with. Radios on a preset go to what it
+    now holds.
+
+    The aircraft keeps its subscriber ID and its call sign, so aircraft can share a DTC. Only a DTC that says its call
+    signs are to be used changes the call sign, to the one it has for that ID.
 
 Parameters:
     _heli - The helicopter
@@ -21,7 +23,7 @@ Author:
 params ["_heli", ["_comm", [], [[]]]];
 
 if (isNull _heli || {_comm isEqualTo []}) exitWith {};
-_comm params [["_callSign", "", [""]], ["_id", "", [""]], ["_presets", [], [[]]], ["_directory", [], [[]]], ["_members", [], [[]]], ["_names", [], [[]]], ["_suffixes", [], [[]]]];
+_comm params [["_callSigns", false, [false]], ["_presets", [], [[]]], ["_directory", [], [[]]], ["_members", [], [[]]], ["_names", [], [[]]], ["_suffixes", [], [[]]]];
 
 private _share = {
     params ["_name", "_value", "_default"];
@@ -30,6 +32,7 @@ private _share = {
 private _blank = _directory findIf {_x isNotEqualTo [[], []]} == -1;
 ["fza_comms_presetDir", [+_directory, []] select _blank, []] call _share;
 ["fza_comms_planned", +_members, []] call _share;
+["fza_comms_callSigns", _callSigns, false] call _share;
 ["fza_comms_names", +_names, []] call _share;
 ["fza_comms_suffixes", +_suffixes, []] call _share;
 
@@ -48,11 +51,9 @@ for "_radio" from 0 to COMMS_RADIO_COUNT - 1 do {
     private _preset = _now # TUNE_PRESET;
     if (_preset < 1 || {_preset > PRESET_COUNT}) then {continue};
     private _new = [_heli, _radio, _preset] call fza_comms_fnc_presetTuning;
-    // One nobody has tuned stays that way, so FM2 goes with the company of the ID the aircraft gets below
+    // One nobody has tuned stays that way, so FM2 stays with the aircraft's company
     if (_new isNotEqualTo _now) then {[_heli, _radio, _new] call fza_comms_fnc_tune} else {[_heli, _radio] call fza_comms_fnc_acreTune};
 };
 
-if (_callSign == "" && {_id == ""}) exitWith {};
-([_heli] call fza_comms_fnc_member) params ["_now", "", "_source"];
-if (_callSign != "") then {_now = _callSign; _source = SOURCE_DTC};
-["fza_comms_request", [_heli, _now, _source, clientOwner, _id]] call CBA_fnc_serverEvent;
+private _planned = [_heli] call fza_comms_fnc_memberPlanned;
+if (_planned != "") then {["fza_comms_request", [_heli, _planned, SOURCE_DTC, clientOwner]] call CBA_fnc_serverEvent};

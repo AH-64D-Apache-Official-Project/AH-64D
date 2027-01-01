@@ -36,8 +36,9 @@ function dtcEmpty() {
   };
 }
 
-// The communications part, as fza_comms_fnc_dtcRead takes it. Blank, '' or null, is what the aircraft starts with: a
-// call sign given in the mission, and the presets the mission's radios have. FM2 is the same as FM1 until it is set.
+// The communications part, as fza_comms_fnc_dtcRead takes it. Blank, '' or null, is what the aircraft starts with:
+// the presets the mission's radios have. FM2 is the same as FM1 until it is set. Aircraft are the members with their
+// subscriber IDs, and keep the call signs the mission gave them unless callSigns is on.
 // The first ten presets are the COM page's, of which eight can have a net, and the rest are the preset directory: six
 // pages of ten
 var COMM_PRESETS = 70, COMM_PAGE = 10, COMM_NETS = 8, COMM_SLOTS = 15, COMM_MEMBERS = 100, COMM_FILL_LAST = 4, COMM_SUFFIXES = 99, COMM_SUFFIX_LENGTH = 18;
@@ -55,7 +56,7 @@ function commPreset() {
 }
 
 function commEmpty() {
-  var c = { callSign: '', id: '', members: [], presets: [], suffixes: [] };
+  var c = { callSigns: false, members: [], presets: [], suffixes: [] };
   for (var i = 0; i < COMM_PRESETS; i++) c.presets.push(commPreset());
   for (var s = 0; s < COMM_SUFFIXES; s++) c.suffixes.push('');
   return c;
@@ -129,7 +130,7 @@ function commAddMember(c, callSign, id) {
 function commFromObject(o) {
   var c = commEmpty();
   if (!o || typeof o !== 'object') return c;
-  c.callSign = commCallSign(o.callSign);
+  c.callSigns = o.callSigns === true;
   (Array.isArray(o.members) ? o.members : []).forEach(function (w) {
     if (!w || typeof w !== 'object') return;
     var count = c.members.length;
@@ -137,13 +138,6 @@ function commFromObject(o) {
     if (c.members.length > count) c.members[count].name = commSuffix(w.name);
   });
   (Array.isArray(o.suffixes) ? o.suffixes : []).slice(0, COMM_SUFFIXES).forEach(function (v, i) { c.suffixes[i] = commSuffix(v); });
-  // The aircraft's own is one of the members too
-  if (c.callSign) {
-    commAddMember(c, c.callSign, commId(o.id));
-    var own = c.members[commMemberAt(c, c.callSign)];
-    if (own && !own.id) own.id = commId(o.id);
-    c.id = own ? own.id : commId(o.id);
-  }
   var presets = Array.isArray(o.presets) ? o.presets : [], directory = Array.isArray(o.presetDir) ? o.presetDir : [];
   for (var i = 0; i < COMM_PRESETS; i++) {
     var p = i < COMM_PAGE ? presets[i] : directory[i - COMM_PAGE];
@@ -192,8 +186,7 @@ function commToObject(c) {
     return Object.keys(o).length ? o : 0;
   });
   return {
-    callSign: c.callSign,
-    id: c.id,
+    callSigns: c.callSigns,
     members: c.members.map(function (w) {
       var o = { callSign: w.callSign, id: w.id };
       if (w.name) o.name = w.name;

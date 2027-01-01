@@ -2,8 +2,7 @@
 Function: fza_comms_fnc_msgAnswer
 
 Description:
-    Answers a query by itself, on the radio it came in on. With a player aboard only while REPLY on the RPT page is AUTO,
-    and never for FARM, which the crew send themselves.
+    Answers a query by itself, on the radio it came in on. With a player aboard only while REPLY on the RPT page is AUTO.
 
 Parameters:
     _heli - The helicopter asked
@@ -26,7 +25,7 @@ Author:
 #include "\fza_ah64_comms\headers\comms.h"
 params ["_heli", "_from", "_callSign", "_type", "_freq"];
 
-if (crew _heli findIf {isPlayer _x} != -1 && {_type == MSG_FARM_QUERY || {!(_heli getVariable ["fza_comms_reply", true])}}) exitWith {};
+if (crew _heli findIf {isPlayer _x} != -1 && {!(_heli getVariable ["fza_comms_reply", true])}) exitWith {};
 private _radios = [COMMS_VHF, COMMS_UHF, COMMS_FM1, COMMS_FM2] select {abs ((([_heli, _x] call fza_comms_fnc_radio) # 0 # TUNE_FREQ) - _freq) < 0.001};
 private _radio = _radios param [0, COMMS_VHF];
 private _tell = {[_heli, _this, _this select [0, 11], false] call fza_comms_fnc_advisory};

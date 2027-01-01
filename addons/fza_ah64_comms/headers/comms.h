@@ -70,8 +70,9 @@
 #define SUFFIX_COUNT 99
 #define SUFFIX_LENGTH 18
 #define SUFFIX_PAGE_CELLS 12
-// fza_comms_names: [helicopter or objNull, call sign, suffix] of each member that has one
-// fza_comms_planned: [call sign, subscriber ID] of each member the DTC brings
+// fza_comms_names: [helicopter or objNull, call sign, subscriber ID, suffix] of each member that has one
+// fza_comms_planned: [call sign, subscriber ID] of each member the DTC brings. The aircraft with that ID is that member,
+// and keeps the call sign it has unless fza_comms_callSigns is true
 #define PLANNED_MEMBERS 100
 
 // fza_comms_member: [call sign, subscriber ID, source]
@@ -102,8 +103,8 @@
 #define NET_SLOTS 15
 // Primary members, the ones reports are sent to, besides this aircraft
 #define NET_PRI_MAX 7
-// fza_comms_netRoles_<n>: [helicopter or objNull, call sign, team member, primary] of each. Primary until the crew says,
-// while there is room
+// fza_comms_netRoles_<n>: [helicopter or objNull, call sign, subscriber ID, team member, primary] of each. Primary until
+// the crew says, while there is room
 #define PRI_AUTO -1
 #define PRI_OFF 0
 #define PRI_ON 1
@@ -122,6 +123,12 @@
 // How far down a volume knob stops a radio being monitored
 #define COMMS_KNOB_OFF 0.02
 #define COMMS_KNOB_START 0.8
+// How far above the weakest signal a radio picks up one has to be to get past its squelch, dB, and the same with it off
+#define COMMS_SQUELCH_ON 3
+#define COMMS_SQUELCH_OFF -12
+// How long a squelch switch is held over before it springs back, seconds
+#define COMMS_SQUELCH_SPRING 0.25
+#define ACRE_CHANNELS 100
 #define COMMS_SYNC_INTERVAL 0.5
 #define COMMS_DIRECTORY_INTERVAL 1
 // ACRE makes a carried radio the current one whenever it registers it, which can be just after boarding

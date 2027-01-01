@@ -2,7 +2,7 @@
 Function: fza_comms_fnc_control
 
 Description:
-    The communication key binds, and the buttons beside the up-front display.
+    The communication key binds, the buttons beside the up-front display and the communication panel's squelch switches.
 
 Parameters:
     _heli - The helicopter
@@ -43,6 +43,10 @@ switch (_name) do {
     case "MonitorUhf": {[_heli, COMMS_UHF] call fza_comms_fnc_monitorToggle};
     case "MonitorFm1": {[_heli, COMMS_FM1] call fza_comms_fnc_monitorToggle};
     case "MonitorFm2": {[_heli, COMMS_FM2] call fza_comms_fnc_monitorToggle};
+    case "SquelchVhf": {[_heli, COMMS_VHF] call fza_comms_fnc_squelchToggle};
+    case "SquelchUhf": {[_heli, COMMS_UHF] call fza_comms_fnc_squelchToggle};
+    case "SquelchFm1": {[_heli, COMMS_FM1] call fza_comms_fnc_squelchToggle};
+    case "SquelchFm2": {[_heli, COMMS_FM2] call fza_comms_fnc_squelchToggle};
     case "Last": {[_heli, _rts] call fza_comms_fnc_last};
     case "Guard": {[_heli, COMMS_UHF] call fza_comms_fnc_guard};
 };

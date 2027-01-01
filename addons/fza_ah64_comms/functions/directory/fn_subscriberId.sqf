@@ -5,12 +5,11 @@ Description:
     The subscriber ID that goes with a call sign. The first number is the company and the second the aircraft in it, so
     GUN11 is 1A, GUN12 is 1B and GUN21 is 2A. ALP, BRV and CHR are the three companies by name, and their first number is
     the platoon: ALP11 is 1A, BRV11 is 2A. When that is taken, it is a free one of the same company. Any other call sign
-    keeps the ID it has, or gets the first free one.
+    gets the first free one.
 
 Parameters:
     _callSign - The call sign
     _taken    - Subscriber IDs in use (default: [])
-    _now      - The one it has (default: "")
 
 Returns:
     String, "" when none is free
@@ -25,7 +24,7 @@ Author:
     Snow(Dryden)
 ---------------------------------------------------------------------------- */
 #include "\fza_ah64_comms\headers\comms.h"
-params ["_callSign", ["_taken", []], ["_now", ""]];
+params ["_callSign", ["_taken", []]];
 
 private _ids = call fza_comms_fnc_subscriberIds;
 private _free = _ids - _taken;
@@ -46,7 +45,7 @@ if (_callSign regexMatch "[A-Z]{1,3}[1-9][1-9]") then {
         };
     };
 };
-if (_company == 0) exitWith {if (_now in _free) then {_now} else {_free param [0, ""]}};
+if (_company == 0) exitWith {_free param [0, ""]};
 
 private _own = _ids select {([_x] call fza_comms_fnc_company) == _company};
 private _wanted = _own param [_place, ""];

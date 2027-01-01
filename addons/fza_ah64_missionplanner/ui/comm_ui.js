@@ -56,12 +56,23 @@
 
   function presetName(p) { return comm().presets[p].unit || startsWith(p)[0]; }
 
-  function aircraftNamed(callSign) {
-    for (var i = 0; i < live.aircraft.length; i++) if (live.aircraft[i][0] === callSign) return live.aircraft[i];
-    return null;
+  // Which aircraft each planned member is, by its call sign in the DTC, and the other way around: the one with its
+  // subscriber ID, whatever that is called, then the one with its call sign. This aircraft is one of them
+  function matches() {
+    var aircraft = live.aircraft.concat(live.own[0] ? [live.own] : []), found = { aircraft: {}, member: {} };
+    [function (a, w) { return w.id && a[1] === w.id; }, function (a, w) { return a[0] === w.callSign; }].forEach(function (same) {
+      comm().members.forEach(function (w) {
+        if (found.aircraft[w.callSign]) return;
+        var a = aircraft.filter(function (x) { return !found.member[x[0]] && same(x, w); })[0];
+        if (!a) return;
+        found.aircraft[w.callSign] = a;
+        found.member[a[0]] = w;
+      });
+    });
+    return found;
   }
 
-  function ownCallSign() { return comm().callSign || live.own[0]; }
+  function liveWith(at, value) { return live.aircraft.concat([live.own]).filter(function (a) { return value && a[at] === value; })[0] || null; }
 
   function planned(callSign) {
     var at = commMemberAt(comm(), callSign);
@@ -74,34 +85,41 @@
     return r && !planned(callSign) ? { callSign: r.callSign, id: r.id, name: '' } : null;
   }
 
-  function idOf(callSign) {
-    var at = aircraftNamed(callSign), w = planned(callSign) || open(callSign);
-    return at ? at[1] : callSign === ownCallSign() && !w ? live.own[1] : w ? w.id : '';
+  // A member by its key, the call sign it has in the DTC, or would have once it is planned
+  function member(key) {
+    var at = planned(key) ? null : liveWith(0, key);
+    return planned(key) || (at ? { callSign: at[0], id: at[1], name: '' } : open(key));
   }
 
-  // Puts one in the DTC's directory. False when it is full, with the reason on the page
-  function plan(callSign, where) {
-    if (!planned(callSign) && comm().members.length >= COMM_MEMBERS) { note(FULL, where); return false; }
-    commAddMember(comm(), callSign, idOf(callSign));
+  // An aircraft that isn't planned has its call sign, marked when that is another member's in the DTC
+  function keyOf(a, found) { return found.member[a[0]] ? found.member[a[0]].callSign : a[0] + (planned(a[0]) ? '*' : ''); }
+
+  // Puts one in the DTC's directory. False when it can't, with the reason on the page
+  function plan(key, where) {
+    if (planned(key)) return true;
+    if (!member(key)) { note(key.replace('*', '') + ' is in the directory already, for another aircraft.', where); return false; }
+    if (comm().members.length >= COMM_MEMBERS) { note(FULL, where); return false; }
+    comm().members.push(member(key));
     return true;
   }
 
-  // A preset's net as the aircraft will have it: for each slot {callSign, id, team, pri, here, own, fills}, or null.
-  // One that fills an open slot by itself has fills
+  // A preset's net as the aircraft will have it: for each slot {key, callSign, team, pri, own, fills}, or null. One that
+  // fills an open slot by itself has fills
   function netNow(p) {
     if (!netOn(p)) return dtcSlots(COMM_SLOTS);
-    var net = comm().presets[p].net, own = ownCallSign(), used = {}, room = PRI_MAX;
+    var net = comm().presets[p].net, found = matches(), used = {}, room = PRI_MAX;
     var out = net.members.map(function (w) {
       if (!w) return null;
-      var at = aircraftNamed(w.callSign), m = planned(w.callSign);
-      used[w.callSign] = true;
-      return { callSign: w.callSign, id: at ? at[1] : m ? m.id : '', team: w.team !== false, pri: false, here: !!at, own: w.callSign === own };
+      var at = found.aircraft[w.callSign];
+      if (at) used[at[0]] = true;
+      return { key: w.callSign, callSign: at && !comm().callSigns ? at[0] : w.callSign, team: w.team !== false, pri: false, own: at === live.own };
     });
     var fill = commNetAuto(comm(), p);
     if (fill) {
       live.aircraft.forEach(function (a) {
         var slot = out.indexOf(null);
-        if (slot >= 0 && !used[a[0]] && (fill === 1 || commCompany(a[1]) === fill - 1)) out[slot] = { callSign: a[0], id: a[1], team: true, pri: false, here: true, own: false, fills: true };
+        if (slot < 0 || used[a[0]] || (fill !== 1 && commCompany(a[1]) !== fill - 1)) return;
+        out[slot] = { key: keyOf(a, found), callSign: found.member[a[0]] && comm().callSigns ? found.member[a[0]].callSign : a[0], team: true, pri: false, own: false, fills: true };
       });
     }
     // Those set to be primary first, then the others in order while there is room
@@ -234,7 +252,7 @@
     el('commNetCount').textContent = now.filter(Boolean).length + ' OF ' + COMM_SLOTS;
     var first = true;
     setHtml(el('commAssign'), members.map(function (m) {
-      var x = m.slot < 0 ? null : now[m.slot], cs = ' data-mbr="' + escapeHtml(m.callSign) + '"', line = !x && first && m !== members[0];
+      var x = m.slot < 0 ? null : now[m.slot], cs = ' data-mbr="' + escapeHtml(m.key) + '"', line = !x && first && m !== members[0];
       if (!x) first = false;
       var tick = function (act, is, title) {
         return '<button type="button" class="comm-box' + (is ? ' on' : '') + (is && x.fills ? ' auto' : '') + '"' + cs + ' data-mbr-act="' + act + '" title="' + title + '">' + (is ? 'X' : '') + '</button>';
@@ -246,27 +264,25 @@
     }).join(''));
   }
 
-  // Everyone in the mission and everyone planned, this aircraft too, then the usual call signs nobody has: those in the
-  // selected net in its order, then the others by call sign
+  // Everyone planned and everyone in the mission, this aircraft too, then the usual call signs nobody has: those in the
+  // selected net in its order, then the others by call sign. An aircraft has the call sign it has in the mission, unless
+  // the DTC's are to be used
   function allMembers() {
-    var c = comm(), own = ownCallSign(), bySign = {}, ids = {};
-    live.aircraft.forEach(function (a) { bySign[a[0]] = { callSign: a[0], id: a[1], name: '', who: a[2].join(', '), here: true, slot: -1 }; });
-    c.members.forEach(function (w) {
-      var m = bySign[w.callSign] || (bySign[w.callSign] = { callSign: w.callSign, id: w.id, who: 'Not in the mission', slot: -1 });
-      m.planned = true;
-      m.name = w.name;
-    });
-    if (own) {
-      var mine = bySign[own] || (bySign[own] = { callSign: own, id: c.callSign ? c.id : live.own[1], slot: -1 });
-      mine.own = true;
-      if (!mine.here) mine.who = 'This aircraft';
-    }
-    Object.keys(bySign).forEach(function (k) { ids[bySign[k].id] = true; });
+    var c = comm(), found = matches(), byKey = {}, ids = {};
+    var add = function (key, w, at, isPlanned) {
+      byKey[key] = {
+        key: key, callSign: at && !c.callSigns ? at[0] : w.callSign, id: at ? at[1] : w.id, name: w.name, planned: isPlanned, slot: -1,
+        own: at === live.own, here: !!at, who: !at ? 'Not in the mission' : at === live.own ? 'This aircraft' : at[2].join(', ')
+      };
+      ids[at ? at[1] : w.id] = true;
+    };
+    c.members.forEach(function (w) { add(w.callSign, w, found.aircraft[w.callSign], true); });
+    live.aircraft.concat(live.own[0] ? [live.own] : []).forEach(function (a) { if (!found.member[a[0]]) add(keyOf(a, found), { callSign: a[0], id: a[1], name: '' }, a, false); });
     ROSTER.forEach(function (w) {
-      if (!bySign[w.callSign] && !ids[w.id]) bySign[w.callSign] = { callSign: w.callSign, id: w.id, who: 'Open', open: true, slot: -1 };
+      if (!byKey[w.callSign] && !ids[w.id]) byKey[w.callSign] = { key: w.callSign, callSign: w.callSign, id: w.id, name: '', who: 'Open', open: true, slot: -1 };
     });
-    netNow(selected).forEach(function (m, i) { if (m && bySign[m.callSign]) bySign[m.callSign].slot = i; });
-    return Object.keys(bySign).map(function (k) { return bySign[k]; }).sort(function (a, b) {
+    netNow(selected).forEach(function (m, i) { if (m && byKey[m.key]) byKey[m.key].slot = i; });
+    return Object.keys(byKey).map(function (k) { return byKey[k]; }).sort(function (a, b) {
       return a.slot >= 0 && b.slot >= 0 ? a.slot - b.slot : a.slot >= 0 ? -1 : b.slot >= 0 ? 1 :
         !a.open !== !b.open ? (a.open ? 1 : -1) : a.callSign.localeCompare(b.callSign, 'en', { numeric: true });
     });
@@ -282,27 +298,25 @@
 
   function renderMembers(all) {
     var now = netNow(selected), name = presetName(selected);
-    var found = all.filter(function (m) { return !search || (m.callSign + ' ' + (m.name || '') + ' ' + (m.here ? m.who : '')).toUpperCase().indexOf(search) >= 0; });
+    var found = all.filter(function (m) { return !search || (m.callSign + ' ' + m.name + ' ' + (m.here ? m.who : '')).toUpperCase().indexOf(search) >= 0; });
     el('commCount').textContent = live.aircraft.length ? live.aircraft.length + ' IN THE MISSION' : '';
     el('commDirHint').textContent = !found.length ? 'None matches.' : netOn(selected) ? 'Those in the net of ' + name + ' are first. NET puts one in it or takes it out.' :
       commCanHaveNet(selected) ? name + ' has no net. NET gives it one.' : VOICE_ONLY;
     el('btnCommAddNet').classList.toggle('on', addToNet);
+    box(el('btnCommCallSigns'), comm().callSigns);
+    el('commCallSignsHint').textContent = comm().callSigns ? 'Each aircraft that loads this DTC takes the call sign that its ID has here.' : 'Aircraft keep the call signs the mission gave them, and are found here by ID.';
 
-    var chosen = !!comm().callSign;
     var html = found.map(function (m, i) {
-      var x = m.slot < 0 ? null : now[m.slot], cs = ' data-mbr="' + escapeHtml(m.callSign) + '"', fixed = m.here || (!m.planned && !m.open) ? ' readonly tabindex="-1"' : '';
+      var x = m.slot < 0 ? null : now[m.slot], cs = ' data-mbr="' + escapeHtml(m.key) + '"', fixed = ' readonly tabindex="-1"';
       var button = function (act, text, css, title) {
         return '<button type="button" tabindex="-1"' + cs + ' data-mbr-act="' + act + '" class="' + css + '" title="' + title + '">' + text + '</button>';
       };
       return '<div class="comm-mbr' + (m.here ? ' here' : '') + (m.open ? ' open' : '') + (m.own ? ' own' : '') + (x ? ' in' : '') + '">' +
         '<span class="comm-num">' + (i + 1) + '</span>' +
-        '<input type="text" maxlength="5" autocomplete="off" spellcheck="false"' + cs + ' data-mbr-field="callSign" value="' + escapeHtml(m.callSign) + '"' + fixed + '>' +
-        '<input type="text" maxlength="2" autocomplete="off" spellcheck="false"' + cs + ' data-mbr-field="id" value="' + escapeHtml(m.id) + '"' + fixed + '>' +
-        (m.own ? '<span class="comm-who">' + escapeHtml(m.who) + '</span>' :
-          '<input type="text" class="comm-who" maxlength="' + COMM_SUFFIX_LENGTH + '" autocomplete="off" spellcheck="false"' + cs + ' data-mbr-field="name" value="' + escapeHtml(m.name || '') +
-          '" placeholder="' + escapeHtml(m.who) + '" title="' + (m.open ? 'Nobody has this one. OWN, NET or a change to it puts it in the DTC.' : escapeHtml(m.here ? m.who + '. ' : '') + 'A name typed here takes the place of the pilot\'s.') + '">') +
-        button('own', m.own ? 'X' : '', m.own ? (chosen ? 'on' : 'auto') : m.here && !m.planned ? 'none' : '',
-          !m.own ? 'Make it this aircraft' : chosen ? 'This aircraft. Click to have the mission give it one.' : 'The mission gave this aircraft this one. OWN on another changes it.') +
+        '<input type="text" maxlength="5" autocomplete="off" spellcheck="false"' + cs + ' data-mbr-field="callSign" value="' + escapeHtml(m.callSign) + '"' + (m.here && !comm().callSigns ? fixed : '') + '>' +
+        '<input type="text" maxlength="2" autocomplete="off" spellcheck="false"' + cs + ' data-mbr-field="id" value="' + escapeHtml(m.id) + '"' + (m.here ? fixed : '') + '>' +
+        '<input type="text" class="comm-who" maxlength="' + COMM_SUFFIX_LENGTH + '" autocomplete="off" spellcheck="false"' + cs + ' data-mbr-field="name" value="' + escapeHtml(m.name) +
+        '" placeholder="' + escapeHtml(m.who) + '" title="' + (m.open ? 'Nobody has this one. NET or a change to it puts it in the DTC.' : escapeHtml(m.here ? m.who + '. ' : '') + 'A name typed here takes the place of the pilot\'s.') + '">' +
         button('net', x ? m.slot + 1 : '+', !x ? '' : x.fills ? 'auto' : 'on', !x ? 'Put it in the net' : x.fills ? 'Fills an open slot by itself. Click to keep it in that slot.' : 'In this slot of the net. Click to take it out.') +
         button('delete', 'X', m.planned ? '' : 'none', 'Delete it from the DTC') + '</div>';
     }).join('');
@@ -332,21 +346,21 @@
 
   // Puts a member in a slot of the selected net, the one it fills by itself or the first open one. False when it can't,
   // with the reason in the part of the page it was asked for in
-  function keep(callSign, where) {
+  function keep(key, where) {
     if (!giveNet(selected)) { note(VOICE_ONLY, where); return false; }
     var net = comm().presets[selected].net, slot = -1;
-    if (commSlotOf(net, callSign) >= 0) return true;
-    netNow(selected).forEach(function (m, i) { if (m && m.callSign === callSign) slot = i; });
+    if (commSlotOf(net, key) >= 0) return true;
+    netNow(selected).forEach(function (m, i) { if (m && m.key === key) slot = i; });
     if (slot < 0) slot = net.members.indexOf(null);
     if (slot < 0) { note('The net is full: 15 members besides this aircraft.', where); return false; }
-    if (!plan(callSign, where)) return false;
-    net.members[slot] = { callSign: callSign };
+    if (!plan(key, where)) return false;
+    net.members[slot] = { callSign: key };
     return true;
   }
 
   // The others stay as they are when one is changed, so none of them takes the place left
-  function setPrimary(callSign, on) {
-    var net = comm().presets[selected].net, now = netNow(selected), slot = commSlotOf(net, callSign);
+  function setPrimary(key, on) {
+    var net = comm().presets[selected].net, now = netNow(selected), slot = commSlotOf(net, key);
     if (!now[slot].own) {
       if (on && !now[slot].pri && now.filter(function (m) { return m && m.pri && !m.own && !m.fills; }).length >= PRI_MAX) {
         note('Seven members are primary already. Take one out first.', 'net');
@@ -357,56 +371,46 @@
     net.members[slot].pri = on;
   }
 
-  function setTeam(callSign, on) {
-    var net = comm().presets[selected].net, w = net.members[commSlotOf(net, callSign)];
+  function setTeam(key, on) {
+    var net = comm().presets[selected].net, w = net.members[commSlotOf(net, key)];
     if (on) delete w.team; else w.team = false;
   }
 
-  function setOwn(w) {
-    comm().callSign = w ? w.callSign : '';
-    comm().id = w ? w.id : '';
-  }
-
-  function memberClicked(act, callSign) {
+  function memberClicked(act, key) {
     note('');
     var net = comm().presets[selected].net;
-    if (act === 'own') {
-      if (comm().callSign === callSign) {
-        setOwn(null);
-      } else if (callSign !== ownCallSign() && plan(callSign, 'members')) {
-        setOwn(planned(callSign));
-        if (aircraftNamed(callSign)) note(callSign + ' is in use in this mission. If that crew chose it, this aircraft gets the next free one.', 'members');
-      }
-    } else if (act === 'delete') {
-      if (comm().callSign === callSign) setOwn(null);
-      comm().members.splice(commMemberAt(comm(), callSign), 1);
+    if (act === 'delete') {
+      comm().members.splice(commMemberAt(comm(), key), 1);
       comm().presets.forEach(function (p) {
-        p.net.members.forEach(function (w, i) { if (w && w.callSign === callSign) p.net.members[i] = null; });
+        p.net.members.forEach(function (w, i) { if (w && w.callSign === key) p.net.members[i] = null; });
       });
     } else if (act === 'net') {
-      var slot = netOn(selected) ? commSlotOf(net, callSign) : -1;
-      if (slot >= 0) net.members[slot] = null; else keep(callSign, 'members');
+      var slot = netOn(selected) ? commSlotOf(net, key) : -1;
+      if (slot >= 0) net.members[slot] = null; else keep(key, 'members');
     } else {
       // One that wasn't in the net comes into it with only what was ticked
-      var was = netNow(selected).filter(function (m) { return m && m.callSign === callSign; })[0] || { team: false, pri: false };
-      if (keep(callSign, 'net')) {
-        setTeam(callSign, act === 'team' ? !was.team : was.team);
-        if (act === 'pri') setPrimary(callSign, !was.pri);
-        else if (!was.callSign) net.members[commSlotOf(net, callSign)].pri = false;
+      var was = netNow(selected).filter(function (m) { return m && m.key === key; })[0] || { team: false, pri: false };
+      if (keep(key, 'net')) {
+        setTeam(key, act === 'team' ? !was.team : was.team);
+        if (act === 'pri') setPrimary(key, !was.pri);
+        else if (!was.key) net.members[commSlotOf(net, key)].pri = false;
       }
     }
     changed();
   }
 
   function addMember() {
-    var name = commCallSign(el('commAddCallSign').value), idText = el('commAddId').value, id = commId(idText), at = aircraftNamed(name);
+    var name = commCallSign(el('commAddCallSign').value), idText = el('commAddId').value, id = commId(idText), at = liveWith(0, name), usual = open(name);
     note('');
     if (!name) { note(CALL_SIGN_RULE, 'members'); el('commAddCallSign').focus(); return; }
     if (idText && !id) { note(ID_RULE, 'members'); el('commAddId').focus(); return; }
     if (planned(name)) { note(name + ' is in the directory already.', 'members'); el('commAddCallSign').focus(); return; }
     if (idHolder(id)) { note('ID ' + id + ' is ' + idHolder(id) + "'s.", 'members'); el('commAddId').focus(); return; }
     if (comm().members.length >= COMM_MEMBERS) { note(FULL, 'members'); return; }
-    commAddMember(comm(), name, at ? at[1] : id || idOf(name));
+    id = at ? at[1] : id || (usual ? usual.id : '');
+    commAddMember(comm(), name, id);
+    var holder = liveWith(1, id);
+    if (holder && holder[0] !== name && !comm().callSigns) note('ID ' + id + ' is ' + holder[0] + ' in this mission, which keeps its call sign.', 'members');
     if (addToNet && netOn(selected)) keep(name, 'members');
     el('commAddCallSign').value = '';
     el('commAddId').value = '';
@@ -415,38 +419,36 @@
   }
 
   function memberEntered(input) {
-    var callSign = getData(input, 'mbr'), w = planned(callSign) || open(callSign), text = String(input.value || '').trim();
+    var key = getData(input, 'mbr'), w = member(key), text = String(input.value || '').trim();
+    if (!w) return;
     if (getData(input, 'mbr-field') === 'name') {
       note('');
-      if ((text || w && w.name) && plan(callSign, 'members')) planned(callSign).name = commSuffix(text);
+      if (commSuffix(text) !== w.name && plan(key, 'members')) planned(key).name = commSuffix(text);
       return;
     }
-    if (!w) return;
-    var isOwn = comm().callSign === callSign;
-    var take = function () {
-      if (planned(callSign) !== w) comm().members.push(w);
-      if (isOwn) setOwn(w);
-    };
-    if (!planned(callSign) && comm().members.length >= COMM_MEMBERS) { note(FULL, 'members'); return; }
+    var take = function () { if (planned(key) !== w) comm().members.push(w); };
+    if (!planned(key) && comm().members.length >= COMM_MEMBERS) { note(FULL, 'members'); return; }
     note('');
     if (getData(input, 'mbr-field') === 'id') {
       var id = commId(text);
       if (text && !id) note(ID_RULE, 'members');
-      else if (idHolder(id, callSign)) note('ID ' + id + ' is ' + idHolder(id, callSign) + "'s.", 'members');
-      else if (id !== w.id) { take(); w.id = id; if (isOwn) setOwn(w); }
+      else if (idHolder(id, key)) note('ID ' + id + ' is ' + idHolder(id, key) + "'s.", 'members');
+      else if (id !== w.id) { take(); w.id = id; }
       return;
     }
     var name = commCallSign(text);
-    if (name === callSign) return;
+    if (name === key) return;
     if (!name) { note(CALL_SIGN_RULE, 'members'); return; }
     if (planned(name)) { note(name + ' is in the directory already.', 'members'); return; }
+    // One found by its call sign would be lost with another
+    var at = matches().aircraft[key];
     take();
+    if (at) w.id = at[1];
     w.callSign = name;
-    if (isOwn) setOwn(w);
     comm().presets.forEach(function (p) {
-      p.net.members.forEach(function (m) { if (m && m.callSign === callSign) m.callSign = name; });
+      p.net.members.forEach(function (m) { if (m && m.callSign === key) m.callSign = name; });
     });
-    eachNode('[data-mbr="' + callSign + '"]', function (e) { setData(e, 'mbr', name); });
+    eachNode('[data-mbr="' + key + '"]', function (e) { setData(e, 'mbr', name); });
   }
 
   function presetEntered(input) {
@@ -536,6 +538,7 @@
       return;
     }
     if (getData(target, 'mbr-act')) { memberClicked(getData(target, 'mbr-act'), getData(target, 'mbr')); return; }
+    if (target.id === 'btnCommCallSigns') { comm().callSigns = !comm().callSigns; note(''); changed(); return; }
     if (target.id === 'btnCommAdd') { addMember(); return; }
     if (target.id === 'btnCommAddNet') { addToNet = !addToNet; render(); return; }
     var option = getData(target, 'comm-option'), inRow = getData(target, 'comm-net') !== '', net = comm().presets[selected].net;

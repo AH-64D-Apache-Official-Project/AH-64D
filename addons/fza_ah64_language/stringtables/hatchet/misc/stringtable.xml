@@ -392,6 +392,74 @@
             <Turkish>COMM: FM2</Turkish>
             <Dutch>COMM: FM2</Dutch>
         </Key>
+        <Key ID="STR_FZA_AH64_COMM_SQL_VHF">
+            <Original>COMM: VHF squelch</Original>
+            <English>COMM: VHF squelch</English>
+            <Czech>COMM: VHF šumová brána</Czech>
+            <French>COMM: VHF silencieux</French>
+            <Spanish>COMM: VHF squelch</Spanish>
+            <Italian>COMM: VHF squelch</Italian>
+            <Polish>COMM: VHF blokada szumów</Polish>
+            <Portuguese>COMM: VHF squelch</Portuguese>
+            <Russian>COMM: VHF шумоподавитель</Russian>
+            <German>COMM: VHF Rauschsperre</German>
+            <Korean>COMM: VHF 스켈치</Korean>
+            <Japanese>COMM: VHF スケルチ</Japanese>
+            <Chinesesimp>COMM: VHF 静噪</Chinesesimp>
+            <Turkish>COMM: VHF squelch</Turkish>
+            <Dutch>COMM: VHF ruisonderdrukking</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMM_SQL_UHF">
+            <Original>COMM: UHF squelch</Original>
+            <English>COMM: UHF squelch</English>
+            <Czech>COMM: UHF šumová brána</Czech>
+            <French>COMM: UHF silencieux</French>
+            <Spanish>COMM: UHF squelch</Spanish>
+            <Italian>COMM: UHF squelch</Italian>
+            <Polish>COMM: UHF blokada szumów</Polish>
+            <Portuguese>COMM: UHF squelch</Portuguese>
+            <Russian>COMM: UHF шумоподавитель</Russian>
+            <German>COMM: UHF Rauschsperre</German>
+            <Korean>COMM: UHF 스켈치</Korean>
+            <Japanese>COMM: UHF スケルチ</Japanese>
+            <Chinesesimp>COMM: UHF 静噪</Chinesesimp>
+            <Turkish>COMM: UHF squelch</Turkish>
+            <Dutch>COMM: UHF ruisonderdrukking</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMM_SQL_FM1">
+            <Original>COMM: FM1 squelch</Original>
+            <English>COMM: FM1 squelch</English>
+            <Czech>COMM: FM1 šumová brána</Czech>
+            <French>COMM: FM1 silencieux</French>
+            <Spanish>COMM: FM1 squelch</Spanish>
+            <Italian>COMM: FM1 squelch</Italian>
+            <Polish>COMM: FM1 blokada szumów</Polish>
+            <Portuguese>COMM: FM1 squelch</Portuguese>
+            <Russian>COMM: FM1 шумоподавитель</Russian>
+            <German>COMM: FM1 Rauschsperre</German>
+            <Korean>COMM: FM1 스켈치</Korean>
+            <Japanese>COMM: FM1 スケルチ</Japanese>
+            <Chinesesimp>COMM: FM1 静噪</Chinesesimp>
+            <Turkish>COMM: FM1 squelch</Turkish>
+            <Dutch>COMM: FM1 ruisonderdrukking</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMM_SQL_FM2">
+            <Original>COMM: FM2 squelch</Original>
+            <English>COMM: FM2 squelch</English>
+            <Czech>COMM: FM2 šumová brána</Czech>
+            <French>COMM: FM2 silencieux</French>
+            <Spanish>COMM: FM2 squelch</Spanish>
+            <Italian>COMM: FM2 squelch</Italian>
+            <Polish>COMM: FM2 blokada szumów</Polish>
+            <Portuguese>COMM: FM2 squelch</Portuguese>
+            <Russian>COMM: FM2 шумоподавитель</Russian>
+            <German>COMM: FM2 Rauschsperre</German>
+            <Korean>COMM: FM2 스켈치</Korean>
+            <Japanese>COMM: FM2 スケルチ</Japanese>
+            <Chinesesimp>COMM: FM2 静噪</Chinesesimp>
+            <Turkish>COMM: FM2 squelch</Turkish>
+            <Dutch>COMM: FM2 ruisonderdrukking</Dutch>
+        </Key>
         <Key ID="STR_FZA_AH64_COMM_ICS">
             <Original>COMM: ICS</Original>
             <English>COMM: ICS</English>

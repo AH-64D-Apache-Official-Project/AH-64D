@@ -85,11 +85,15 @@ if (_value) then {
         case "fza_ah64_v30_sightSelectFCR": {
             if !([_heli] call fza_fcr_fnc_usable) exitWith {};
             [_heli, "fza_ah64_sight", SIGHT_FCR, player, false, true] call fza_fnc_setSeatVariable;
+            // The FCR page comes up on the left MPD, unless this crew station has an FCR format up already
+            if ([0, 1] findIf {([_heli, _x] call fza_mpd_fnc_currentPage) in ["fcr", "fcrrmap", "fcrtpm"]} == -1) then {
+                [_heli, 0, "fcr"] call fza_mpd_fnc_setCurrentPage;
+            };
             // Selected by the CPG, or the FCR taken by the pilot, the CPG's link drops
             if (CPG_LINK(_heli)) then {_heli setVariable ["fza_ah64_cpgLink", false, true]};
             // The FCR is shared: the crew station that selects it last owns it, and only the owner scans, slews and slaves it.
-            // Taken from the other crew station, its scan stops.
-            private _seat = [_heli] call fza_fnc_getSeat;
+            // Taken from the other crew station, its scan stops. Without a radar, with a target handed over, no one owns it.
+            private _seat = ["", [_heli] call fza_fnc_getSeat] select (_heli animationPhase "fcr_enable" == 1);
             if (FCR_OWNER(_heli) != _seat) then {[_heli] call fza_fcr_fnc_stopScan};
             _heli setVariable ["fza_ah64_fcrOwner", _seat, true];
             // FCR sight select commands the centerline to the acquisition LOS, the nose with FCR or FXD as the source:

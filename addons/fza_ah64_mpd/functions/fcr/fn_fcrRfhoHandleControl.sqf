@@ -44,8 +44,8 @@ if (_state getOrDefault ["rfho", 0] == 0) exitWith {
 private _buttons = ["r1", "r2", "r3", "r4", "r5", "t5", "t6"];
 private _count = count ([_heli, _state] call fza_comms_fnc_subscribers);
 if (_control == "r4" && {_count < 4}) exitWith {_state set ["rfho", 0]; true};
-// The top buttons stay the page's own until a member needs them
-if (_control in ["t5", "t6"] && {_count < 6}) exitWith {false};
+// The top buttons stay the page's own without a member
+if (_control in ["t5", "t6"] && {_count == 0}) exitWith {false};
 private _pressed = [_heli, _control, _state, _buttons] call fza_comms_fnc_subscriberControl;
 if (_pressed == 0) exitWith {
     if (_control == "b1") then {_state set ["rfho", 0]};

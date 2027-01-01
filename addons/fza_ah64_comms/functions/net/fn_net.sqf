@@ -6,7 +6,8 @@ Description:
     stay there, and follow the aircraft if its call sign changes. The slots between fill themselves from the member
     directory, with everyone or with one company (NET_FILL_START), so the net keeps up with who is in the mission, unless
     the DTC turned that off.
-    A planned member that is not in the mission yet has no aircraft, and gets one when an aircraft takes the call sign.
+    A planned member is the aircraft with its subscriber ID, whatever that is called, and without one the aircraft with its
+    call sign. One that is not in the mission yet has no aircraft.
 
 Parameters:
     _heli - The helicopter
@@ -36,24 +37,40 @@ private _value = {
     [_default, _v] select (_v isEqualType _default)
 };
 private _directory = [_heli] call fza_comms_fnc_directory;
-private _own = ([_heli] call fza_comms_fnc_member) # MEMBER_CALLSIGN;
+// This aircraft first, as a flight's shared DTC has each of them in it, this one too
+private _all = [[_heli] + ([_heli] call fza_comms_fnc_member)] + _directory;
+private _entries = (["Slots", []] call _value) select {
+    private _slot = _x param [0, -1, [0]];
+    _slot >= 0 && {_slot < NET_SLOTS}
+};
+// Where each is in them: -1 not in the mission, -2 in another slot already
+private _found = _entries apply {-1};
+{
+    private _same = _x;
+    {
+        if ((_found # _forEachIndex) != -1) then {continue};
+        _x params ["", ["_member", objNull, [objNull]], ["_callSign", "", [""]], ["_id", "", [""]]];
+        private _at = _all findIf _same;
+        if (_at != -1 && {_at in _found}) then {_at = -2};
+        _found set [_forEachIndex, _at];
+    } forEach _entries;
+} forEach [
+    {!isNull _member && {(_x # DIR_HELI) == _member}},
+    {_id != "" && {(_x # DIR_ID) == _id}},
+    {_callSign != "" && {(_x # DIR_CALLSIGN) == _callSign}}
+];
 private _used = [];
 {
-    _x params [["_slot", -1, [0]], ["_member", objNull, [objNull]], ["_callSign", "", [""]], ["_id", "", [""]]];
-    if (_slot < 0 || {_slot >= NET_SLOTS}) then {continue};
-    // A flight's shared DTC has each of them in it, this one too
-    if (_member == _heli || {isNull _member && {_callSign == _own}}) then {continue};
-    private _at = _directory findIf {(_x # DIR_HELI) == _member || {isNull _member && {_callSign != ""} && {(_x # DIR_CALLSIGN) == _callSign}}};
-    if (_at == -1 && {!isNull _member}) then {_at = _directory findIf {(_x # DIR_CALLSIGN) == _callSign}};
-    if (_at != -1) then {
-        (_directory # _at) params ["_member", "_callSign", "_id"];
-        if (_member in _used) then {continue};
+    _x params ["_slot", "", ["_callSign", "", [""]], ["_id", "", [""]]];
+    private _at = _found # _forEachIndex;
+    if (_at > 0) then {
+        (_all # _at) params ["_member", "_callSign", "_id"];
         _used pushBack _member;
         _slots set [_slot, [_member, _callSign, _id]];
     } else {
-        if (_callSign != "") then {_slots set [_slot, [objNull, _callSign, _id]]};
+        if (_at == -1 && {_callSign != ""}) then {_slots set [_slot, [objNull, _callSign, _id]]};
     };
-} forEach (["Slots", []] call _value);
+} forEach _entries;
 
 private _fill = ["Auto", NET_FILL_START(_net)] call _value;
 if (_fill != NET_FILL_NONE) then {
@@ -72,7 +89,7 @@ private _roles = ["Roles", []] call _value;
 {
     if (_x isEqualTo []) then {continue};
     _x params ["_member", "_callSign", "_id"];
-    ([_roles, _member, _callSign] call fza_comms_fnc_netRole) params ["_team", "_primary"];
+    ([_roles, _member, _callSign, _id] call fza_comms_fnc_netRole) params ["_team", "_primary"];
     _x append [_id != "" && _team, [_primary, PRI_OFF] select (_id == "")];
 } forEach _slots;
 

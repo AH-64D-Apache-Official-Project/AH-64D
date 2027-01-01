@@ -484,7 +484,8 @@
 #define MFD_IND_FCR_CURSOR_AREA      26
 // TGT: the cursor stores the FCR targets it picks, with the store status window (fza_mpd_fnc_fcrTgtDraw)
 #define MFD_IND_FCR_TGT_MODE         27
-// RF HO: 0 closed, 1 choosing who to hand the NTS over to, 2 the same with a notice (fza_mpd_fnc_fcrRfhoDraw)
+// RF HO: 0 closed, 1 choosing who to hand the NTS over to, 2 the same with a notice, -1 the FCR sight on a target handed
+// over to an aircraft without a radar (fza_mpd_fnc_fcrRfhoDraw)
 #define MFD_IND_FCR_RFHO             28
 
 #define MFD_IND_FCR_INSTALLED 19

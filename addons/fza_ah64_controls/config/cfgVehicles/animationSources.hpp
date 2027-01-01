@@ -495,6 +495,10 @@ class AnimationSources
     class plt_comm_fm1: plt_anticollision {initPhase = 0.8;};
     class plt_comm_fm2: plt_anticollision {initPhase = 0.8;};
     class plt_comm_ics: plt_anticollision {initPhase = 1;};
+    class plt_comm_sql_vhf: plt_anticollision {initPhase = 0;};
+    class plt_comm_sql_uhf: plt_anticollision {initPhase = 0;};
+    class plt_comm_sql_fm1: plt_anticollision {initPhase = 0;};
+    class plt_comm_sql_fm2: plt_anticollision {initPhase = 0;};
     class cpg_ihadss_brt: plt_anticollision {initPhase = 1;};
     class cpg_ihadss_con: plt_anticollision {initPhase = 0.78;};
     class cpg_sym_brt: plt_anticollision {initPhase = 1;};
@@ -511,6 +515,10 @@ class AnimationSources
     class cpg_comm_fm1: plt_anticollision {initPhase = 0.8;};
     class cpg_comm_fm2: plt_anticollision {initPhase = 0.8;};
     class cpg_comm_ics: plt_anticollision {initPhase = 1;};
+    class cpg_comm_sql_vhf: plt_anticollision {initPhase = 0;};
+    class cpg_comm_sql_uhf: plt_anticollision {initPhase = 0;};
+    class cpg_comm_sql_fm1: plt_anticollision {initPhase = 0;};
+    class cpg_comm_sql_fm2: plt_anticollision {initPhase = 0;};
     class plt_firesw
     {
         source = "user";

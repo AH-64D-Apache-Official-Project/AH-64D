@@ -5,7 +5,7 @@ Description:
     Checks the communications part of a DTC (fza_dms_fnc_dtcFromJson). It can come from a file or text anyone has
     edited, so whatever isn't valid is left out, and the aircraft has what it starts with there.
 
-    {"callSign":"GUN12", "id":"2",
+    {"callSigns":false,
      "members":[{"callSign":"GUN13", "id":"1C", "name":"ACFT 3"}, ...100],
      "suffixes":["COMMANDER", ...99],
      "presets":[{"unit":"1-1 ARB", "callSign":"H8E", "vhf":130.5, "uhf":300, "fm1":43.075, "fm2":51, "primary":2,
@@ -16,14 +16,15 @@ Description:
     Everything is optional. The presets are the ten on the COM page, of which the first eight can have a net. One with
     "net":0 has none, and only the first four have one without saying. Its open slots are filled with what "auto" says: 0
     nothing, 1 everyone, 2 to 4 A to C company. FM2 is the same as FM1 unless it says otherwise. A
-    member is in the team unless it says not, and primary while there is room.
+    member is in the team unless it says not, and primary while there is room. "callSigns" makes each aircraft that loads
+    it take the call sign it has for that aircraft's subscriber ID.
 
 Parameters:
     _comm - That part, as a hashmap
 
 Returns:
-    Array - [call sign, subscriber ID, presets, each as in fza_comms_presetDir, preset directory, members, as
-    fza_comms_planned, names, as fza_comms_names, suffixes, as fza_comms_suffixes], [] when the DTC has no such part
+    Array - [use its call signs, presets, each as in fza_comms_presetDir, preset directory, members, as fza_comms_planned,
+    names, as fza_comms_names, suffixes, as fza_comms_suffixes], [] when the DTC has no such part
 
 Author:
     Snow(Dryden)
@@ -66,7 +67,7 @@ private _addMember = {
     private _name = [[_x, "name", ""] call _get, SUFFIX_LENGTH] call _textOf;
     private _count = count _members;
     [_callSign, _x call _idOf] call _addMember;
-    if (_name != "" && {count _members > _count}) then {_names pushBack [objNull, _callSign, _name]};
+    if (_name != "" && {count _members > _count}) then {_names pushBack [objNull, _callSign, _members # _count # 1, _name]};
 } forEach ([_comm, "members", []] call _get);
 
 private _netOf = {
@@ -88,7 +89,7 @@ private _netOf = {
         if ([_x, "pri", false] call _get) then {_primary = PRI_ON};
         if !([_x, "pri", true] call _get) then {_primary = PRI_OFF};
         private _team = [_x, "team", true] call _get;
-        if (!_team || {_primary != PRI_AUTO}) then {_roles pushBack [objNull, _callSign, _team, _primary]};
+        if (!_team || {_primary != PRI_AUTO}) then {_roles pushBack [objNull, _callSign, _id, _team, _primary]};
     } forEach ([_raw, "members", []] call _get);
     [
         true,
@@ -128,4 +129,4 @@ private _suffixes = (([_comm, "suffixes", []] call _get) select [0, SUFFIX_COUNT
 };
 if (_suffixes findIf {_x != ""} == -1) then {_suffixes = []};
 
-[_comm call _callSignOf, _comm call _idOf, _presets, _directory, _members, _names, _suffixes]
+[[_comm, "callSigns", false] call _get, _presets, _directory, _members, _names, _suffixes]

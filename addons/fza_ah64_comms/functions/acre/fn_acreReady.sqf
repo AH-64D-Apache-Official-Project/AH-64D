@@ -7,7 +7,7 @@ Description:
     logged once.
 
 Parameters:
-    _need - "racks", "tune", "use", "talk", "volume", "intercom" or "presets"
+    _need - "racks", "tune", "select", "use", "talk", "volume", "intercom" or "presets"
 
 Returns:
     Boolean
@@ -24,14 +24,15 @@ params ["_need"];
 
 private _ready = missionNamespace getVariable "fza_comms_acreNeeds";
 if (isNil "_ready") then {
-    private _data  = ["acre_sys_data_fnc_dataEvent", "acre_sys_data_fnc_isRadioInitialized"];
-    private _racks = ["acre_api_fnc_areVehicleRacksInitialized", "acre_api_fnc_getVehicleRacks", "acre_sys_rack_fnc_getMountedRadio"] + _data;
+    private _racks  = ["acre_api_fnc_areVehicleRacksInitialized", "acre_api_fnc_getVehicleRacks", "acre_api_fnc_getMountedRackRadio", "acre_api_fnc_getRadioOnOffState"];
+    private _select = _racks + ["acre_api_fnc_setCurrentRadio", "acre_api_fnc_getCurrentRadio"];
     private _needs = [
         ["racks",    _racks],
-        ["tune",     _racks + ["acre_main_fnc_fastHashCreate"]],
-        ["use",      _racks + ["acre_sys_rack_fnc_startUsingMountedRadio", "acre_sys_rack_fnc_stopUsingMountedRadio", "acre_api_fnc_setCurrentRadio", "acre_api_fnc_getCurrentRadio"]],
-        ["talk",     _racks + ["acre_sys_core_fnc_handleMultiPttKeyPress", "acre_sys_core_fnc_handleMultiPttKeyPressUp", "acre_api_fnc_setCurrentRadio", "acre_api_fnc_getCurrentRadio"]],
-        ["volume",   _racks + ["acre_sys_data_fnc_processRadioEvent"]],
+        ["tune",     _racks + ["acre_sys_data_fnc_dataEvent"]],
+        ["select",   _select],
+        ["use",      _racks + ["acre_sys_rack_fnc_startUsingMountedRadio", "acre_sys_rack_fnc_stopUsingMountedRadio"]],
+        ["talk",     _select + ["acre_sys_core_fnc_handleMultiPttKeyPress", "acre_sys_core_fnc_handleMultiPttKeyPressUp"]],
+        ["volume",   _racks + ["acre_sys_data_fnc_dataEvent", "acre_sys_data_fnc_processRadioEvent"]],
         ["intercom", ["acre_sys_intercom_fnc_getStationConfiguration", "acre_sys_intercom_fnc_setStationConfiguration", "acre_sys_intercom_fnc_handlePttKeyPress", "acre_sys_intercom_fnc_handlePttKeyPressUp"]],
         ["presets",  ["acre_api_fnc_getPreset", "acre_api_fnc_getPresetChannelData"]]
     ];

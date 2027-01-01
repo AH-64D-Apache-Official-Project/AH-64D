@@ -27,15 +27,15 @@ if (isNull _heli || {!(["racks"] call fza_comms_fnc_acreReady)}) exitWith {""};
 // The aircraft's racks keep the radios they came with, unless a mission changes them
 private _known = "fza_comms_acreId_" + str _radio;
 private _id = _heli getVariable [_known, ""];
-private _works = {_id != "" && {["acre_sys_data_fnc_isRadioInitialized", [_id], false] call fza_comms_fnc_acreCall}};
+private _works = {_id != "" && {(["acre_api_fnc_getRadioOnOffState", [_id], -1, [true]] call fza_comms_fnc_acreCall) isNotEqualTo -1}};
 if (call _works) exitWith {_id};
 
 _id = "";
 call {
     if !(["acre_api_fnc_areVehicleRacksInitialized", [_heli], false] call fza_comms_fnc_acreCall) exitWith {};
     private _rack = (["acre_api_fnc_getVehicleRacks", [_heli], []] call fza_comms_fnc_acreCall) param [_radio, ""];
-    if (!(_rack isEqualType "") || {_rack == ""} || {!(["acre_sys_data_fnc_isRadioInitialized", [_rack], false] call fza_comms_fnc_acreCall)}) exitWith {};
-    _id = ["acre_sys_rack_fnc_getMountedRadio", [_rack], ""] call fza_comms_fnc_acreCall;
+    if (!(_rack isEqualType "") || {_rack == ""} || {!(["acre_sys_data_fnc_isRadioInitialized", [_rack], true] call fza_comms_fnc_acreCall)}) exitWith {};
+    _id = ["acre_api_fnc_getMountedRackRadio", [_rack], ""] call fza_comms_fnc_acreCall;
 };
 if !(call _works) exitWith {""};
 _heli setVariable [_known, _id];

@@ -1410,10 +1410,9 @@
   .comm-assign.out, .comm-assign .comm-num { color: var(--text-dim); }
   .comm-assign .comm-num { text-align: right; }
   .comm-assign.first { border-top: 1px solid var(--border2); margin-top: 4px; padding-top: 5px; }
-  .comm-mbr { display: grid; grid-template-columns: 2ch 8ch 4ch 1fr 4ch 4ch 3ch; gap: 4px; align-items: center; font-size: 13px; }
+  .comm-mbr { display: grid; grid-template-columns: 2ch 8ch 4ch 1fr 4ch 3ch; gap: 4px; align-items: center; font-size: 13px; }
   .comm-mbr .comm-num { font-size: 11px; text-align: right; color: var(--text-dim); }
   .comm-mbr.open input { color: var(--text-dim); }
-  .comm-mbr.own .comm-who { color: var(--accent); padding-left: 4px; }
   .comm-mbr.in input:not(.comm-who) { border-color: var(--accent); }
   .comm-mbr.head { color: var(--text-dim); padding-right: 8px; }
   .comm-mbr.head span { font-size: 11px; white-space: nowrap; }
@@ -1428,6 +1427,7 @@
   .comm-mbr input.comm-who:hover, .comm-mbr input.comm-who:focus { border-color: var(--border); background: var(--input-bg); }
   .comm-mbr input.comm-who::placeholder { text-transform: none; color: var(--text-dim); opacity: 1; }
   .comm-mbr.here input.comm-who::placeholder { color: var(--text); }
+  .comm-mbr.own input[readonly], .comm-mbr.own input.comm-who::placeholder { color: var(--accent); }
   .comm-mbr button { font-size: 11px; line-height: 14px; min-height: 20px; padding: 2px 0; letter-spacing: 0; color: var(--text-dim); }
   .comm-mbr button.on { background: #163816; border-color: var(--accent); color: var(--text-bright); }
   .comm-mbr button.auto { border-style: dashed; border-color: var(--accent); }

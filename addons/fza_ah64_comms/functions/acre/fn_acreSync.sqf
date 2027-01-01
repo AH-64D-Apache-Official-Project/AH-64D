@@ -63,10 +63,10 @@ private _current = "";
         ["acre_sys_rack_fnc_stopUsingMountedRadio", [_heli, player, _id]] call fza_comms_fnc_acreCall;
         _changed = true;
     };
-    if (_monitored) then {[_id, [_heli, _radio, _seat] call fza_comms_fnc_volume] call fza_comms_fnc_acreVolume};
+    if (_monitored) then {[_id, [_heli, _radio, _seat] call fza_comms_fnc_volume, _tunes] call fza_comms_fnc_acreVolume};
 } forEach COMMS_RADIO_NAMES;
 
-if (!_uses || {_current == ""}) exitWith {};
+if (_current == "" || {!(["select"] call fza_comms_fnc_acreReady)}) exitWith {};
 private _taken = diag_tickTime < fza_comms_selectUntil
     && {(["acre_api_fnc_getCurrentRadio", [], ""] call fza_comms_fnc_acreCall) != _current}
     && {!ACRE_KEY_HELD};
