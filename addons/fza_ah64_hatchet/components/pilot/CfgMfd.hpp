@@ -30,6 +30,7 @@ CFG_BUTTON_DOWN(RMPDwpn, "ctrlref_rmpd_wpn", "$STR_FZA_AH64_RMPD_WPN",        0.
 CFG_BUTTON_DOWN(RMPDtsd, "ctrlref_rmpd_tsd", "$STR_FZA_AH64_RMPD_TSD",        0.015, [ARR_3(_this#0, 'rmpd', 'tsd')] call fza_fnc_coreCockpitInteract, "");
 CFG_BUTTON_DOWN(RMPDac,  "ctrlref_rmpd_ac",  "$STR_FZA_AH64_RMPD_AC",        0.015, [ARR_3(_this#0, 'rmpd', 'ac')] call fza_fnc_coreCockpitInteract, "");
 CFG_BUTTON_DOWN(RMPDvid, "ctrlref_rmpd_vid", "$STR_FZA_AH64_RMPD_VID",       0.015, [ARR_3(_this#0, 'rmpd', 'vid')] call fza_fnc_coreCockpitInteract, "");
+CFG_BUTTON_DOWN(RMPDcom, "ctrlref_rmpd_com", "$STR_FZA_AH64_RMPD_COM",       0.015, [ARR_3(_this#0, 'rmpd', 'com')] call fza_fnc_coreCockpitInteract, "");
 CFG_KNOB(RMPDbrt, "plt_rmpd_brt", "$STR_FZA_AH64_RMPD_BRIGHTNESS", 0.015, 0.05);
 CFG_KNOB(RMPDvidKnob, "plt_rmpd_vid", "$STR_FZA_AH64_RMPD_VID_KNOB", 0.015, 0.0625);
 CFG_LEVER(RMPDmode, "plt_rmpd_mode", "$STR_FZA_AH64_RMPD_MODE_KNOB", 0.015, 3, ARR_3(0, 0.5, 1), ARR_3("$STR_FZA_AH64_MODE_DAY", "$STR_FZA_AH64_MODE_NIGHT", "$STR_FZA_AH64_MODE_MONO"));
@@ -64,6 +65,7 @@ CFG_BUTTON_DOWN(LMPDwpn, "ctrlref_lmpd_wpn", "$STR_FZA_AH64_LMPD_WPN",        0.
 CFG_BUTTON_DOWN(LMPDtsd, "ctrlref_lmpd_tsd", "$STR_FZA_AH64_LMPD_TSD",        0.015, [ARR_3(_this#0, 'lmpd', 'tsd')] call fza_fnc_coreCockpitInteract, "");
 CFG_BUTTON_DOWN(LMPDac,  "ctrlref_lmpd_ac",  "$STR_FZA_AH64_LMPD_AC",        0.015, [ARR_3(_this#0, 'lmpd', 'ac')] call fza_fnc_coreCockpitInteract, "");
 CFG_BUTTON_DOWN(LMPDvid, "ctrlref_lmpd_vid", "$STR_FZA_AH64_LMPD_VID",       0.015, [ARR_3(_this#0, 'lmpd', 'vid')] call fza_fnc_coreCockpitInteract, "");
+CFG_BUTTON_DOWN(LMPDcom, "ctrlref_lmpd_com", "$STR_FZA_AH64_LMPD_COM",       0.015, [ARR_3(_this#0, 'lmpd', 'com')] call fza_fnc_coreCockpitInteract, "");
 CFG_KNOB(LMPDbrt, "plt_lmpd_brt", "$STR_FZA_AH64_LMPD_BRIGHTNESS", 0.015, 0.05);
 CFG_KNOB(LMPDvidKnob, "plt_lmpd_vid", "$STR_FZA_AH64_LMPD_VID_KNOB", 0.015, 0.0625);
 CFG_LEVER(LMPDmode, "plt_lmpd_mode", "$STR_FZA_AH64_LMPD_MODE_KNOB", 0.015, 3, ARR_3(0, 0.5, 1), ARR_3("$STR_FZA_AH64_MODE_DAY", "$STR_FZA_AH64_MODE_NIGHT", "$STR_FZA_AH64_MODE_MONO"));

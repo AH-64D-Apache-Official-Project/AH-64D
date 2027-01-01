@@ -48,6 +48,22 @@ class UserActionsConflictGroups {
             "fza_ah64_iatPolarityAuto",
             "fza_ah64_iatPolarityBlack",
             "fza_ah64_flashlight",
+            "fza_ah64_commsRadio",
+            "fza_ah64_commsIcs",
+            "fza_ah64_commsRtsNext",
+            "fza_ah64_commsRtsPrevious",
+            "fza_ah64_commsIdmUp",
+            "fza_ah64_commsIdmDown",
+            "fza_ah64_commsRtsVhf",
+            "fza_ah64_commsRtsUhf",
+            "fza_ah64_commsRtsFm1",
+            "fza_ah64_commsRtsFm2",
+            "fza_ah64_commsMonitorVhf",
+            "fza_ah64_commsMonitorUhf",
+            "fza_ah64_commsMonitorFm1",
+            "fza_ah64_commsMonitorFm2",
+            "fza_ah64_commsLast",
+            "fza_ah64_commsGuard",
             "fza_ah64_radialMenu",
             "fza_ah64_radialUp",
             "fza_ah64_radialDown",
@@ -82,5 +98,6 @@ class UserActionsConflictGroups {
         fza_ah64_wasGun[] = {"fza_ah64_wasGun", "SwitchWeaponGrp1"};
         fza_ah64_wasRkt[] = {"fza_ah64_wasRkt", "SwitchWeaponGrp2"};
         fza_ah64_wasMsl[] = {"fza_ah64_wasMsl", "SwitchWeaponGrp3"};
+        fza_ah64_commsIcs[] = {"fza_ah64_commsIcs", "SwitchWeaponGrp4"};
     };
 };

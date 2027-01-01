@@ -9,7 +9,7 @@ class AcreIntercoms
         masterPositions[]   = {"crew"};  // Seats with master stations have the possibility of broadcasting a message in that network
         limitedPositions[]  = {"cargo"}; // Despite not having regular access to the network, units in cargo positions can have limited connections to communicate with the crew. These positions do not transmit automatically in the limited network; units in this position must toggle the functionality manually.
         numLimitedPositions = 3;         // This is the number of simultaneous connections that units defined in the previous array can have
-        connectedByDefault  = 0;         // The intercom initial configuration is enabled upon entering a vehicle
+        connectedByDefault  = 1;         // The intercom initial configuration is enabled upon entering a vehicle
     };
 };
 
@@ -51,10 +51,10 @@ class AcreRacks
         displayName         = "ARC-201D (FM1)";    // Name is displayed in the interaction menu.
         shortName           = "FM1";
         allowedPositions[]  = {"driver","gunner"}; // Who can configure the radio and open the radio GUI. Same wildcards as the intercom. It also allows transmitting/receiving
-        componentName       = "ACRE_SEM90";
+        componentName       = "ACRE_VRC103";
         disabledPositions[] = {};
         defaultComponents[] = {};                  // Use this to attach simple components like Antennas. Not yet fully implemented
-        mountedRadio        = "ACRE_SEM70";        // Predefined mounted radio
+        mountedRadio        = "ACRE_PRC117F";       // Predefined mounted radio
         isRadioRemovable    = 0;
         intercom[]          = {};                  // All units in intercom will be able to hear/send transmittions (ACE3 interaction menu) but they cannot manipulate the radio (GUI interface)
     };
@@ -63,10 +63,10 @@ class AcreRacks
         displayName         = "ARC-201D (FM2)";    // Name is displayed in the interaction menu.
         shortName           = "FM2";
         allowedPositions[]  = {"driver","gunner"}; // Who can configure the radio and open the radio GUI. Same wildcards as the intercom. It also allows transmitting/receiving
-        componentName       = "ACRE_SEM90";
+        componentName       = "ACRE_VRC103";
         disabledPositions[] = {};
         defaultComponents[] = {};                  // Use this to attach simple components like Antennas. Not yet fully implemented
-        mountedRadio        = "ACRE_SEM70";        // Predefined mounted radio
+        mountedRadio        = "ACRE_PRC117F";       // Predefined mounted radio
         isRadioRemovable    = 0;
         intercom[]          = {};                  // All units in intercom will be able to hear/send transmittions (ACE3 interaction menu) but they cannot manipulate the radio (GUI interface)
     };

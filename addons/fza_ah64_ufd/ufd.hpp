@@ -43,6 +43,14 @@ class Draw
         UFD_LINE(6);
         UFD_LINE(7);
         UFD_LINE(8);
+        UFD_RADIO_MARKS(5,user25);
+        UFD_RADIO_MARKS(6,user26);
+        UFD_RADIO_MARKS(7,user27);
+        UFD_RADIO_MARKS(8,user28);
+        UFD_IDM_MARKS(5,1,user29);
+        UFD_IDM_MARKS(6,2,user29);
+        UFD_IDM_MARKS(7,3,user29);
+        UFD_IDM_MARKS(8,4,user29);
         // user0 is 1 while the UFD boots and 2 once the bottom row has loaded
         class Row9
         {

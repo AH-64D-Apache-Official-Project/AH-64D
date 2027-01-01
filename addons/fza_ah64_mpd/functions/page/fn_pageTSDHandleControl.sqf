@@ -8,14 +8,33 @@ private _subPage = _state get "subPageVarPage" select 0;
 if ([_heli, _mpdIndex, _control, _subPage == 0] call fza_mpd_fnc_acqHandleControl) exitWith {};
 if ((_state get "subPageVarPage") isEqualTo TSD_RTE_RTM) exitWith {_this call fza_mpd_fnc_tsdRTMHandleControl};
 
+// RPT has the left side and most of the bottom for itself, and T5, T6 and the right side for the members to send a report to.
+// It opens from the pages that draw it.
+if (_subPage == 7 && {_control in ["t1", "l1", "l2", "l3", "l4", "l5", "l6", "b2", "b4", "b5", "b6"]
+    || {(_state getOrDefault ["rpt", 0]) != 0 && {_control in ["t5", "t6", "r1", "r2", "r3", "r4", "r5", "r6"]}}}) exitWith {
+    _this call fza_mpd_fnc_tsdRptHandleControl;
+};
+if (_control == "t1" && {_subPage in [0, 2, 3, 4, 5]}) exitWith {
+    _state set ["caq", 0];
+    _state set ["showScale", 0];
+    _state set ["rpt", 0];
+    _state set ["rptQuery", 0];
+    _state set ["rptOption", 0];
+    _state set ["rptPicks", []];
+    _state set ["subs", []];
+    _state set ["subsAll", false];
+    _state set ["nextDraw", 0];
+    _state set ["subPageVarPage", TSD_RPT];
+};
+
 if (_this call fza_mpd_fnc_tsdScaleHandleControl) exitWith {};
-// CTR, on the pages that draw it: the top level, WPT, THRT and PAN
-if (_control == "r3" && {_subPage in [0, 2, 4, 5]}) exitWith {
+// CTR, on the pages that draw it: the top level, WPT, THRT, PAN and RPT
+if (_control == "r3" && {_subPage in [0, 2, 4, 5, 7]}) exitWith {
     _persistState set ["ctr", 1 - (_persistState get "ctr")];
 };
 
 // ZOOM, on the same pages as CTR: the map 20 percent larger about the ownship (fza_mpd_fnc_tsdScale), or back
-if (_control == "r1" && {_subPage in [0, 2, 4, 5]}) exitWith {
+if (_control == "r1" && {_subPage in [0, 2, 4, 5, 7]}) exitWith {
     _persistState set ["zoom", 1 - (_persistState getOrDefault ["zoom", 0])];
 };
 
@@ -27,7 +46,7 @@ private _freeze = {
 };
 
 // FRZ, on the same pages as CTR: freeze the map, or back to the live map
-if (_control == "r5" && {_subPage in [0, 2, 4, 5]} && {_state get "showScale" == 0}) exitWith {
+if (_control == "r5" && {_subPage in [0, 2, 4, 5, 7]} && {_state get "showScale" == 0}) exitWith {
     if ((_persistState getOrDefault ["frozen", []]) isEqualTo []) then {
         call _freeze;
     } else {
@@ -37,7 +56,7 @@ if (_control == "r5" && {_subPage in [0, 2, 4, 5]} && {_state get "showScale" ==
 };
 
 // PAN, from the pages that draw it: the PAN page, the map frozen to pan it with the cursor
-if (_control == "t3" && {_subPage in [0, 2, 3, 4] || {_subPage == 6 && {(_state get "subPageVarPage") # 1 < 2}}}) exitWith {
+if (_control == "t3" && {_subPage in [0, 2, 3, 4, 7] || {_subPage == 6 && {(_state get "subPageVarPage") # 1 < 2}}}) exitWith {
     call _freeze;
     _state set ["caq", 0];
     _state set ["znDraft", []];
@@ -45,7 +64,7 @@ if (_control == "t3" && {_subPage in [0, 2, 3, 4] || {_subPage == 6 && {(_state 
 };
 
 // ZN, from the pages that draw it: the zones drawn with the cursor on the frozen map
-if (_control == "b3" && {_subPage in [0, 2, 3, 4, 5]}) exitWith {
+if (_control == "b3" && {_subPage in [0, 2, 3, 4, 5, 7]}) exitWith {
     call _freeze;
     _state set ["caq", 0];
     _state set ["znDraft", []];
@@ -84,6 +103,11 @@ if (!_znOwns) then {switch (_control) do {
 switch _subPage do {
     case 0: { // Root
         switch (_control) do {
+            case "l4": {
+                // REC: store the newest received message (fza_comms_fnc_msgApply)
+                private _id = [_heli] call fza_comms_fnc_msgToStore;
+                if (_id != "") then {[_heli, _id] call fza_comms_fnc_msgStore};
+            };
             case "l5": {
                 // JAM, while the radar jammer is on: between STBY and OPER
                 private _rJamMode = _heli getVariable ["fza_ah64_ase_rJamMode", ASE_RJAM_STATE_OFF];

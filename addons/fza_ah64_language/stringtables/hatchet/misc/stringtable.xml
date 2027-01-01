@@ -324,5 +324,141 @@
             <Turkish>VIDEO: SYM BRT</Turkish>
             <Dutch>VIDEO: SYM BRT</Dutch>
         </Key>
+        <Key ID="STR_FZA_AH64_COMM_VHF">
+            <Original>COMM: VHF</Original>
+            <English>COMM: VHF</English>
+            <Czech>COMM: VHF</Czech>
+            <French>COMM: VHF</French>
+            <Spanish>COMM: VHF</Spanish>
+            <Italian>COMM: VHF</Italian>
+            <Polish>COMM: VHF</Polish>
+            <Portuguese>COMM: VHF</Portuguese>
+            <Russian>COMM: VHF</Russian>
+            <German>COMM: VHF</German>
+            <Korean>COMM: VHF</Korean>
+            <Japanese>COMM: VHF</Japanese>
+            <Chinesesimp>COMM: VHF</Chinesesimp>
+            <Turkish>COMM: VHF</Turkish>
+            <Dutch>COMM: VHF</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMM_UHF">
+            <Original>COMM: UHF</Original>
+            <English>COMM: UHF</English>
+            <Czech>COMM: UHF</Czech>
+            <French>COMM: UHF</French>
+            <Spanish>COMM: UHF</Spanish>
+            <Italian>COMM: UHF</Italian>
+            <Polish>COMM: UHF</Polish>
+            <Portuguese>COMM: UHF</Portuguese>
+            <Russian>COMM: UHF</Russian>
+            <German>COMM: UHF</German>
+            <Korean>COMM: UHF</Korean>
+            <Japanese>COMM: UHF</Japanese>
+            <Chinesesimp>COMM: UHF</Chinesesimp>
+            <Turkish>COMM: UHF</Turkish>
+            <Dutch>COMM: UHF</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMM_FM1">
+            <Original>COMM: FM1</Original>
+            <English>COMM: FM1</English>
+            <Czech>COMM: FM1</Czech>
+            <French>COMM: FM1</French>
+            <Spanish>COMM: FM1</Spanish>
+            <Italian>COMM: FM1</Italian>
+            <Polish>COMM: FM1</Polish>
+            <Portuguese>COMM: FM1</Portuguese>
+            <Russian>COMM: FM1</Russian>
+            <German>COMM: FM1</German>
+            <Korean>COMM: FM1</Korean>
+            <Japanese>COMM: FM1</Japanese>
+            <Chinesesimp>COMM: FM1</Chinesesimp>
+            <Turkish>COMM: FM1</Turkish>
+            <Dutch>COMM: FM1</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMM_FM2">
+            <Original>COMM: FM2</Original>
+            <English>COMM: FM2</English>
+            <Czech>COMM: FM2</Czech>
+            <French>COMM: FM2</French>
+            <Spanish>COMM: FM2</Spanish>
+            <Italian>COMM: FM2</Italian>
+            <Polish>COMM: FM2</Polish>
+            <Portuguese>COMM: FM2</Portuguese>
+            <Russian>COMM: FM2</Russian>
+            <German>COMM: FM2</German>
+            <Korean>COMM: FM2</Korean>
+            <Japanese>COMM: FM2</Japanese>
+            <Chinesesimp>COMM: FM2</Chinesesimp>
+            <Turkish>COMM: FM2</Turkish>
+            <Dutch>COMM: FM2</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMM_ICS">
+            <Original>COMM: ICS</Original>
+            <English>COMM: ICS</English>
+            <Czech>COMM: ICS</Czech>
+            <French>COMM: ICS</French>
+            <Spanish>COMM: ICS</Spanish>
+            <Italian>COMM: ICS</Italian>
+            <Polish>COMM: ICS</Polish>
+            <Portuguese>COMM: ICS</Portuguese>
+            <Russian>COMM: ICS</Russian>
+            <German>COMM: ICS</German>
+            <Korean>COMM: ICS</Korean>
+            <Japanese>COMM: ICS</Japanese>
+            <Chinesesimp>COMM: ICS</Chinesesimp>
+            <Turkish>COMM: ICS</Turkish>
+            <Dutch>COMM: ICS</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_ICS_PTT">
+            <Original>PTT</Original>
+            <English>PTT</English>
+            <Czech>PTT</Czech>
+            <French>PTT</French>
+            <Spanish>PTT</Spanish>
+            <Italian>PTT</Italian>
+            <Polish>PTT</Polish>
+            <Portuguese>PTT</Portuguese>
+            <Russian>PTT</Russian>
+            <German>PTT</German>
+            <Korean>PTT</Korean>
+            <Japanese>PTT</Japanese>
+            <Chinesesimp>PTT</Chinesesimp>
+            <Turkish>PTT</Turkish>
+            <Dutch>PTT</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_ICS_VOX">
+            <Original>VOX</Original>
+            <English>VOX</English>
+            <Czech>VOX</Czech>
+            <French>VOX</French>
+            <Spanish>VOX</Spanish>
+            <Italian>VOX</Italian>
+            <Polish>VOX</Polish>
+            <Portuguese>VOX</Portuguese>
+            <Russian>VOX</Russian>
+            <German>VOX</German>
+            <Korean>VOX</Korean>
+            <Japanese>VOX</Japanese>
+            <Chinesesimp>VOX</Chinesesimp>
+            <Turkish>VOX</Turkish>
+            <Dutch>VOX</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_ICS_HOT_MIC">
+            <Original>HOT MIC</Original>
+            <English>HOT MIC</English>
+            <Czech>HOT MIC</Czech>
+            <French>HOT MIC</French>
+            <Spanish>HOT MIC</Spanish>
+            <Italian>HOT MIC</Italian>
+            <Polish>HOT MIC</Polish>
+            <Portuguese>HOT MIC</Portuguese>
+            <Russian>HOT MIC</Russian>
+            <German>HOT MIC</German>
+            <Korean>HOT MIC</Korean>
+            <Japanese>HOT MIC</Japanese>
+            <Chinesesimp>HOT MIC</Chinesesimp>
+            <Turkish>HOT MIC</Turkish>
+            <Dutch>HOT MIC</Dutch>
+        </Key>
     </Package>
 </Project>

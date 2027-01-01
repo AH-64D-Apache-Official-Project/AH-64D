@@ -72,6 +72,16 @@ class CfgVehicles {
                 typeName     = "STRING";
                 condition    = "objectVehicle";
             };
+            class fza_ah64_callSign {
+                displayName  = "$STR_FZA_AH64_CALL_SIGN";
+                tooltip      = "$STR_FZA_AH64_CALL_SIGN_INFO";
+                property     = "fza_ah64_callSign";
+                control      = "Edit";
+                expression   = "_this setVariable ['fza_comms_callSignSet', _value];";
+                defaultValue = "''";
+                typeName     = "STRING";
+                condition    = "objectVehicle";
+            };
         };
     };
 };

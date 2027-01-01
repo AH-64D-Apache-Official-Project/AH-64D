@@ -1,5 +1,6 @@
 #include "\fza_ah64_mpd\headers\mfdConstants.h"
 #include "\fza_ah64_dms\headers\constants.h"
+#include "\fza_ah64_comms\headers\comms.h"
 params["_heli", "_mpdIndex", "_state", "_persistState"];
 
 // Point altitudes read like the aircraft's barometric altitude
@@ -119,24 +120,81 @@ switch (_pageType) do {
     };
     case 6: {
         _heli setUserMFDValue[MFD_INDEX_OFFSET(MFD_IND_COORD_PAGE_TYPE), 6];
-        private _variable = _heli getVariable "fza_dms_shotAt";
-        private _posHeli = getPos _heli;
-        _state set ["pageNumberMax", ((abs ceil ( count((_heli getVariable "fza_dms_shotAt") select {_x isNotEqualTo -1}) / 6)) max 1)];
-
-        for "_i" from 0 to 5 step 1 do {
-            private _pointValue = (_i + (6 *_pageNumber)) - 6;
-            private _pointInfo = _variable # (_pointValue min 16);
-            private _mfdTextIndex = (_i * 3 + 2);
-            _pointInfo params ["_shotNum", "_ident", "_missileType", "_triggerTime", "_shotPos", "_ind", "_old", "_overwriteValue"];
-
-            if (_pointInfo isNotEqualTo -1) then {
-                private _shotGrid = [_shotPos] call fza_dms_fnc_posToGrid;
-                _heli setUserMFDText[MFD_INDEX_OFFSET(_mfdTextIndex), [[format["%1     %2 %3L %4", ([(_pointValue + 1), 2] call CBA_fnc_formatNumber), [_missileType, 3, true] call fza_fnc_padString, _triggerTime, _ind], 28, true] call fza_fnc_padString, 29] call fza_fnc_padString];
-                _heli setUserMFDText[MFD_INDEX_OFFSET(_mfdTextIndex + 1), [format["W84 47 13S FU %1 %2", _shotGrid select [0,4], _shotGrid select [4,4]], 28] call fza_fnc_padString];
-                _pointsArray pushBack [MPD_POSMODE_SCREEN, [0.35,(0.20 + (0.1185 * _i)),0], "", POINT_TYPE_FCR, _i, _ident];
-            };
-
+        // Those in the file, this aircraft's own first, each with its slot's number
+        private _shots = [];
+        {
+            if (_x isNotEqualTo -1) then {_shots pushBack [_forEachIndex + 1, _x]};
+        } forEach (_heli getVariable ["fza_dms_shotAt", []]);
+        _pageNumberMax = (ceil (count _shots / 6)) max 1;
+        _state set ["pageNumberMax", _pageNumberMax];
+        if (_pageNumber > _pageNumberMax) then {
+            _pageNumber = _pageNumberMax;
+            _state set ["pageNumber", _pageNumber];
         };
+
+        {
+            _x params ["_number", "_shot"];
+            _shot params ["", "_ident", "_missileType", "_triggerTime", "_shotPos", "_ind"];
+            private _mfdTextIndex = _forEachIndex * 3 + 2;
+            private _shotGrid = [_shotPos] call fza_dms_fnc_posToGrid;
+            _heli setUserMFDText[MFD_INDEX_OFFSET(_mfdTextIndex), [[format["%1     %2 %3L %4", ([_number, 2] call CBA_fnc_formatNumber), [_missileType, 3, true] call fza_fnc_padString, _triggerTime, _ind], 28, true] call fza_fnc_padString, 29] call fza_fnc_padString];
+            _heli setUserMFDText[MFD_INDEX_OFFSET(_mfdTextIndex + 1), [format["W84 47 13S FU %1 %2", _shotGrid select [0,4], _shotGrid select [4,4]], 28] call fza_fnc_padString];
+            _pointsArray pushBack [MPD_POSMODE_SCREEN, [0.35,(0.20 + (0.1185 * _forEachIndex)),0], "", POINT_TYPE_FCR, _forEachIndex, _ident];
+        } forEach (_shots select [(_pageNumber - 1) * 6, 6]);
+    };
+    case 7: {
+        _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_COORD_PAGE_TYPE), 7];
+        _state set ["pageNumberMax", 1];
+        private _type = _state getOrDefault ["farmType", 1];
+        _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_COORD_FARM_TYPE), _type];
+        _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_COORD_FARM_OPEN), _state getOrDefault ["farmOpen", 0]];
+        _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_COORD_FARM_TYPE), ["BASIC", "PP", "EXPEN", "MSL"] # (_type - 1)];
+
+        // The open TYPE list has the page to itself
+        if (_state getOrDefault ["farmOpen", 0] == 1) exitWith {};
+
+        // A line of the table, 38 characters: [text or number, width, spaces after] for each column, a number under 0 being none
+        private _line = {
+            [(_this apply {
+                _x params ["_value", "_width", ["_after", 0]];
+                private _shown = if (_value isEqualType "") then {
+                    [_value, _width, true] call fza_fnc_padString
+                } else {
+                    [if (_value < 0) then {"NA"} else {_value toFixed 0}, _width] call fza_fnc_padString
+                };
+                _shown + ("  " select [0, _after])
+            }) joinString " ", 38, true] call fza_fnc_padString
+        };
+        private _titles = [
+            [["FUEL", 4], [" GUN", 4], ["RKT", 3], ["RF", 2], ["SAL", 3]],
+            [["PRESENT POSITION", 16], ["  ALT", 5]],
+            [["FLARE", 5], ["CHAFF", 5], ["OTHER", 5]],
+            [["TOT", 3], ["RF", 2], ["SAL1", 4], ["SAL2", 4], ["OTHER", 5]]
+        ] # (_type - 1);
+        _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_COORD_LINE_0), ([[" C/S", 5], ["  TIME", 9]] + _titles) call _line];
+        {
+            private _slot = MFD_TEXT_COORD_LINE_1 + 2 * _forEachIndex;
+            private _pos = _x # FARM_POS;
+            private _columns = switch (_type) do {
+                case 1: {
+                    private _sal = if ((_x # FARM_SAL1) < 0) then {-1} else {(_x # FARM_SAL1) + (_x # FARM_SAL2)};
+                    [[_x # FARM_FUEL, 4], [_x # FARM_GUN, 4], [_x # FARM_RKT, 3], [_x # FARM_RF, 2], [_sal, 3]]
+                };
+                case 2: {
+                    private _grid = [_pos] call fza_dms_fnc_posToGrid;
+                    _heli setUserMFDText [MFD_INDEX_OFFSET(_slot + 1), [["", 5], ["", 9], [[_pos] call fza_dms_fnc_posToLatLong call fza_dms_fnc_latLongToString, 22]] call _line];
+                    [[format ["13S FU %1 %2", _grid select [0, 4], _grid select [4, 4]], 16], [(_pos # 2) * SCALE_METERS_FEET + _altBase max 0, 5]]
+                };
+                case 3: {[[_x # FARM_FLARE, 4, 1], [_x # FARM_CHAFF, 4, 1], [0, 3, 2]]};
+                case 4: {
+                    private _missiles = [_x # FARM_RF, _x # FARM_SAL1, _x # FARM_SAL2, _x # FARM_OTHER];
+                    private _total = 0;
+                    {_total = _total + _x} forEach _missiles;
+                    [[if (_missiles # 0 < 0) then {-1} else {_total}, 3], [_missiles # 0, 2], [_missiles # 1, 3, 1], [_missiles # 2, 3, 1], [_missiles # 3, 3, 2]]
+                };
+            };
+            _heli setUserMFDText [MFD_INDEX_OFFSET(_slot), ([[_x # FARM_CALLSIGN, 5], [(_x # FARM_TIME) + "L", 9]] + _columns) call _line];
+        } forEach (_heli getVariable ["fza_comms_farm", []]);
     };
 };
 _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_COORD_PAGENUM), format ["%1/%2", _state get "pageNumber", _state get "pageNumberMax"]];

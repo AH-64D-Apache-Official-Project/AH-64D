@@ -1,0 +1,42 @@
+/* ----------------------------------------------------------------------------
+Function: fza_comms_fnc_acreRadio
+
+Description:
+    The ACRE radio in one of the aircraft's racks. ACRE builds the racks some time after a player first boards,
+    so until then, and without ACRE, there is none.
+
+Parameters:
+    _heli  - The helicopter
+    _radio - 0 VHF, 1 UHF, 2 FM1, 3 FM2
+
+Returns:
+    String - the radio's ID, "" when there is none
+
+Examples:
+    --- Code
+    [_heli, 0] call fza_comms_fnc_acreRadio
+    ---
+
+Author:
+    Snow(Dryden)
+---------------------------------------------------------------------------- */
+params ["_heli", "_radio"];
+
+if (isNull _heli || {!(["racks"] call fza_comms_fnc_acreReady)}) exitWith {""};
+
+// The aircraft's racks keep the radios they came with, unless a mission changes them
+private _known = "fza_comms_acreId_" + str _radio;
+private _id = _heli getVariable [_known, ""];
+private _works = {_id != "" && {["acre_sys_data_fnc_isRadioInitialized", [_id], false] call fza_comms_fnc_acreCall}};
+if (call _works) exitWith {_id};
+
+_id = "";
+call {
+    if !(["acre_api_fnc_areVehicleRacksInitialized", [_heli], false] call fza_comms_fnc_acreCall) exitWith {};
+    private _rack = (["acre_api_fnc_getVehicleRacks", [_heli], []] call fza_comms_fnc_acreCall) param [_radio, ""];
+    if (!(_rack isEqualType "") || {_rack == ""} || {!(["acre_sys_data_fnc_isRadioInitialized", [_rack], false] call fza_comms_fnc_acreCall)}) exitWith {};
+    _id = ["acre_sys_rack_fnc_getMountedRadio", [_rack], ""] call fza_comms_fnc_acreCall;
+};
+if !(call _works) exitWith {""};
+_heli setVariable [_known, _id];
+_id

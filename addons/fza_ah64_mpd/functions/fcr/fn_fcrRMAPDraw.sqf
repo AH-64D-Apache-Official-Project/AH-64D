@@ -66,7 +66,7 @@ if (_fcrScanState != FCR_MODE_OFF && !_cueingRmap) then {
     _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_FCR_LINE_SHOW), 0];
 };
 
-[_heli, _mpdIndex] call fza_mpd_fnc_fcrStatusDraw;
+[_heli, _mpdIndex, false, _state] call fza_mpd_fnc_fcrStatusDraw;
 
 // ---- Terrain sampling ----
 

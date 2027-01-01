@@ -84,14 +84,14 @@ if (!isNil "acre_api_fnc_setCustomSignalFunc" && {!isNil "acre_sys_signal_fnc_ge
     if (_strength > 0) then {
         if (!call _ours) then {
             fza_ase_commsAcreBase = missionNamespace getVariable "acre_sys_signal_customSignalFunc";
-            [fza_ase_commsAcreWrapper] call acre_api_fnc_setCustomSignalFunc;
+            ["acre_api_fnc_setCustomSignalFunc", [fza_ase_commsAcreWrapper]] call fza_comms_fnc_acreCall;
         };
         fza_ase_commsAcreOn = true;
     } else {
         if (fza_ase_commsAcreOn) then {
             fza_ase_commsAcreOn = false;
             if (call _ours) then {
-                [missionNamespace getVariable ["fza_ase_commsAcreBase", {}]] call acre_api_fnc_setCustomSignalFunc;
+                ["acre_api_fnc_setCustomSignalFunc", [missionNamespace getVariable ["fza_ase_commsAcreBase", {}]]] call fza_comms_fnc_acreCall;
                 fza_ase_commsAcreBase = nil;
             };
         };
@@ -152,11 +152,10 @@ if (_strength > 0) then {
         };
         case (!isNil "acre_api_fnc_getCurrentRadioList"): {
             {
-                if (([[_x] call acre_api_fnc_getRadioOnOffState] param [0, 0]) in [1, true]) then {
-                    private _level = if (isNil "acre_api_fnc_getRadioVolume") then {1} else {[[_x] call acre_api_fnc_getRadioVolume] param [0, 0, [0]]};
-                    _radio = _radio max _level;
+                if ((["acre_api_fnc_getRadioOnOffState", [_x], 0, [true]] call fza_comms_fnc_acreCall) in [1, true]) then {
+                    _radio = _radio max (["acre_api_fnc_getRadioVolume", [_x], 1] call fza_comms_fnc_acreCall);
                 };
-            } forEach ([[] call acre_api_fnc_getCurrentRadioList] param [0, [], [[]]]);
+            } forEach (["acre_api_fnc_getCurrentRadioList", [], []] call fza_comms_fnc_acreCall);
             // A lowered headset plays its radios at ACRE's 0.15
             if ((missionNamespace getVariable ["acre_sys_core_lowered", false]) isEqualTo true) then {_radio = _radio * 0.15;};
         };

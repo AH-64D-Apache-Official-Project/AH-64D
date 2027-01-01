@@ -18,7 +18,7 @@ Author:
 ---------------------------------------------------------------------------- */
 params ["_heli"];
 
-private _shotAtArray = _heli getVariable "fza_dms_shotAt";
+private _shotAtArray = +(_heli getVariable "fza_dms_shotAt");
 {
     _x params ["_index", "_ident", "_missileType", "_triggerTime", "_shotPos", "_owner", "_overlay"];
     if (_x isEqualTo -1) then {continue;};

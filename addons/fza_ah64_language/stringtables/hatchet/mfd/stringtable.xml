@@ -53,6 +53,23 @@
             <Turkish>SOL MPD VID</Turkish>
             <Dutch>LINKER MPD VID</Dutch>
         </Key>
+        <Key ID="STR_FZA_AH64_LMPD_COM">
+            <Original>LEFT MPD COM</Original>
+            <English>LEFT MPD COM</English>
+            <Czech>LEVÉ MPD COM</Czech>
+            <French>MPD GAUCHE COM</French>
+            <Spanish>MPD IZQUIERDO COM</Spanish>
+            <Italian>MPD SINISTRA COM</Italian>
+            <Polish>LEWE MPD COM</Polish>
+            <Portuguese>MPD ESQUERDO COM</Portuguese>
+            <Russian>ЛЕВЫЙ МПД COM</Russian>
+            <German>LINKES MPD COM</German>
+            <Korean>좌측 MPD COM</Korean>
+            <Japanese>左MPD COM</Japanese>
+            <Chinesesimp>左侧MPD COM</Chinesesimp>
+            <Turkish>SOL MPD COM</Turkish>
+            <Dutch>LINKER MPD COM</Dutch>
+        </Key>
         <Key ID="STR_FZA_AH64_LMPD_B1_MENU">
             <Original>LEFT MPD B1/MENU</Original>
             <English>LEFT MPD B1/MENU</English>
@@ -580,6 +597,23 @@
             <Chinesesimp>右侧MPD VID</Chinesesimp>
             <Turkish>SAĞ MPD VID</Turkish>
             <Dutch>RECHTER MPD VID</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_RMPD_COM">
+            <Original>RIGHT MPD COM</Original>
+            <English>RIGHT MPD COM</English>
+            <Czech>PRAVÉ MPD COM</Czech>
+            <French>MPD DROIT COM</French>
+            <Spanish>MPD DERECHO COM</Spanish>
+            <Italian>MPD DESTRA COM</Italian>
+            <Polish>PRAWE MPD COM</Polish>
+            <Portuguese>MPD DIREITO COM</Portuguese>
+            <Russian>ПРАВЫЙ МПД COM</Russian>
+            <German>RECHTES MPD COM</German>
+            <Korean>우측 MPD COM</Korean>
+            <Japanese>右MPD COM</Japanese>
+            <Chinesesimp>右侧MPD COM</Chinesesimp>
+            <Turkish>SAĞ MPD COM</Turkish>
+            <Dutch>RECHTER MPD COM</Dutch>
         </Key>
         <Key ID="STR_FZA_AH64_RMPD_B1_MENU">
             <Original>RIGHT MPD B1/MENU</Original>

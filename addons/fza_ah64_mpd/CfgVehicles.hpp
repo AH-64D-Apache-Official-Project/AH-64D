@@ -309,6 +309,45 @@ class CfgVehicles {
                     shotatdel = 0;
                 };
             };
+            class COM {
+                index = MPD_PAGE_COM;
+                draw  = "fza_mpd_fnc_pageCOMDraw";
+                handleControl = "fza_mpd_fnc_pageCOMHandleControl";
+                class InitState {
+                    sub = COM_SUB_PRESETS;
+                    preset = 0;
+                    options = 0;
+                    pageNumber = 0;
+                    item = 0;
+                    store = 0;
+                    search = "";
+                };
+            };
+            class NET {
+                index = MPD_PAGE_NET;
+                draw  = "fza_mpd_fnc_pageNETDraw";
+                handleControl = "fza_mpd_fnc_pageNETHandleControl";
+                class InitState {
+                    sub = NET_SUB_MEMBERS;
+                    preset = 1;
+                    slot = -1;
+                    suffix = 0;
+                    pageNumber = 0;
+                    options = 0;
+                    store = 0;
+                    search = "";
+                };
+            };
+            class MSG {
+                index = MPD_PAGE_MSG;
+                draw  = "fza_mpd_fnc_pageMSGDraw";
+                handleControl = "fza_mpd_fnc_pageMSGHandleControl";
+                class InitState {
+                    sub = MSG_SUB_REC;
+                    chosen = "";
+                    pageNumber = -1;
+                };
+            };
             // The game pages (ASTEROIDS..CHECKERS) are added by fza_ah64_minigames, DOOM by fza_compat_doom
         };
     };

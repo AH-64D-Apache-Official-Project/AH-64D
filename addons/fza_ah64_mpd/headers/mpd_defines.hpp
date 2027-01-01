@@ -588,6 +588,7 @@ Parameters:
 #define MPD_TEXT_L(name, startX, startY, config) MPD_TEXT_SEL(name, startX, startY, align = "left"; config, MPD_BOLD_COND_L(startX, startY))
 // Text that is never part of a VAB's label, as a list along an edge
 #define MPD_TEXT_PLAIN_R(name, startX, startY, config) MPD_TEXT(name, "Null", startX, startY, align = "right"; config)
+#define MPD_TEXT_PLAIN_C(name, startX, startY, config) MPD_TEXT(name, "Null", startX, startY, align = "center"; config)
 // Beside the MPD_TEXT_x of red or yellow text, with the same arguments: makes it bold, which is what marks it with MONO
 #define MPD_STRONG_R(name, startX, startY, config) MPD_STRONG_TEXT(name, "Null", startX, startY, align = "right"; config)
 #define MPD_STRONG_C(name, startX, startY, config) MPD_STRONG_TEXT(name, "Null", startX, startY, align = "center"; config)

@@ -490,6 +490,11 @@ class AnimationSources
     class plt_rmpd_mode: plt_anticollision {initPhase = 0;};
     class plt_comm_master: plt_anticollision {initPhase = 0.6;};
     class plt_comm_rlwr: plt_anticollision {initPhase = 1;};
+    class plt_comm_vhf: plt_anticollision {initPhase = 0.8;};
+    class plt_comm_uhf: plt_anticollision {initPhase = 0.8;};
+    class plt_comm_fm1: plt_anticollision {initPhase = 0.8;};
+    class plt_comm_fm2: plt_anticollision {initPhase = 0.8;};
+    class plt_comm_ics: plt_anticollision {initPhase = 1;};
     class cpg_ihadss_brt: plt_anticollision {initPhase = 1;};
     class cpg_ihadss_con: plt_anticollision {initPhase = 0.78;};
     class cpg_sym_brt: plt_anticollision {initPhase = 1;};
@@ -501,6 +506,11 @@ class AnimationSources
     class cpg_rmpd_mode: plt_anticollision {initPhase = 0;};
     class cpg_comm_master: plt_anticollision {initPhase = 0.6;};
     class cpg_comm_rlwr: plt_anticollision {initPhase = 1;};
+    class cpg_comm_vhf: plt_anticollision {initPhase = 0.8;};
+    class cpg_comm_uhf: plt_anticollision {initPhase = 0.8;};
+    class cpg_comm_fm1: plt_anticollision {initPhase = 0.8;};
+    class cpg_comm_fm2: plt_anticollision {initPhase = 0.8;};
+    class cpg_comm_ics: plt_anticollision {initPhase = 1;};
     class plt_firesw
     {
         source = "user";

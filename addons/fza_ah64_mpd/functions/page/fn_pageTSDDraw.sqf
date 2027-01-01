@@ -84,6 +84,7 @@ switch (_state get "subPageVarPage" select 0) do {
             _rJamState = [ASE_RJAM_STATE_WARM_STBY, ASE_RJAM_STATE_WARM_OPER] select (_rJamState == ASE_RJAM_STATE_OPER);
         };
         _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_TSD_ROOT_RJAM), _rJamState];
+        _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_TSD_ROOT_REC), BOOLTONUM(([_heli] call fza_comms_fnc_msgToStore) != "")];
     };
     case 1: {   //SHOW
         _this call fza_mpd_fnc_tsdShowDraw;
@@ -102,6 +103,9 @@ switch (_state get "subPageVarPage" select 0) do {
     };
     case 6: {   //ZN
         _this call fza_mpd_fnc_tsdZNDraw;
+    };
+    case 7: {   //RPT
+        [_heli, _mpdIndex, _state] call fza_mpd_fnc_tsdRptDraw;
     };
 };
 
@@ -151,8 +155,8 @@ _state set ["cursorPoints", _pointsArray apply {[_x # 1, _x # 4]}];
 // Zone, area and line labels; their lines are drawn by the page (fza_mpd_fnc_tsdHtmlDraw)
 _pointsArray append ([[_heli, _state, _persistState, _phase] call fza_mpd_fnc_tsdZoneItems] call fza_mpd_fnc_tsdZoneLabels);
 
-// Shot at, in one pass over the fixed slots: the ones before launch under the FCR targets, the rest over them. The
-// slot is the point's ID.
+// Shot at, in one pass over the fixed slots: the ones before launch under the FCR targets, the rest over them, and those
+// received from other aircraft dim. The slot is the point's ID.
 private _shotUnder = [];
 private _shotOver  = [];
 if (_showAtkShot) then {
@@ -160,6 +164,10 @@ if (_showAtkShot) then {
         if (_x isEqualTo -1) then {continue;};
         private _shotPos = _x # 4;
         private _overlay = _x # 6;
+        if ((_x # 5) == "IDM") then {
+            _shotUnder pushBack [MPD_POSMODE_WORLD, _shotPos, "", POINT_TYPE_SHOT, _forEachIndex, ["FCR_TSD_SHOTAT_LOW", "FCR_TSD_SC25_50_GREEN_LOW"] select (_rangesetting >= 25000)];
+            continue;
+        };
         if (_overlay == 0 && {_rangesetting < 25000}) then {
             _shotUnder pushBack [MPD_POSMODE_WORLD, _shotPos, "", POINT_TYPE_SHOT, _forEachIndex, "FCR_TSD_SHOTAT"];
         };
@@ -179,6 +187,23 @@ if (_showObstacles && _rangesetting < 25000) then {
     } forEach (_heli getVariable ["fza_ah64_fcrTPMObsDisplay", []]);
 };
 
+// The FCR targets drawn, for CAQ (fza_mpd_fnc_cursorPoint): where each is, an ID, and the target
+private _cursorFcr = [];
+
+// Targets another aircraft has sent, dim, until this one's radar scans again (fza_fcr_fnc_armScanStart)
+{
+    _x params ["_pos", "_type", "_moving"];
+    private _ident = "FCR_TSD_SC25_50_YELLOW_LOW";
+    if (_rangesetting < 25000) then {
+        // At any range, as it isn't this aircraft's radar that sees them
+        private _distance_m = ((_heli distance2D _pos) max FCR_LIMIT_MIN_RANGE) min FCR_LIMIT_STATIONARY_RANGE;
+        _ident = ([_type, _distance_m, _moving] call fza_mpd_fnc_buildFCRIdent) + "_LOW";
+    };
+    private _id = FCR_TARGET_FILE + _forEachIndex;
+    _pointsArray pushBack [MPD_POSMODE_WORLD, _pos, "", POINT_TYPE_FCR, _id, _ident];
+    _cursorFcr pushBack [_pos, [POINT_TYPE_FCR, _id], objNull];
+} forEach (_heli getVariable ["fza_comms_targets", []]);
+
 //FCR Points: the top targets, and in the attack phase with TOTAL TGTS/OBSTACLES the low priority ones as well
 _heli getVariable "fza_ah64_fcrLastScan" params ["_dir", "_scanPos"];
 private _displayTargets = (_heli getVariable "fza_ah64_fcrDisplayTargets") select [0, [FCR_PAGE_NAV_PHASE_DISPLAY_TARGETS, FCR_TARGET_FILE] select (_phase == 1 && _showObstacles)];
@@ -187,9 +212,9 @@ private _systemWas      = [_heli] call fza_fnc_wasHeld;
 private _nts  = (_heli getVariable "fza_ah64_fcrNts") # 0;
 private _ntsIndex  = _displayTargets findIf {_x # 3 == _nts};
 private _antsIndex = [_displayTargets, _ntsIndex] call fza_fcr_fnc_antsIndex;
+// Those picked for RPT's TGT report are drawn bold
+private _picks = [[], _state getOrDefault ["rptPicks", []]] select ((_state get "subPageVarPage") # 0 == 7);
 
-// The FCR targets drawn, for CAQ (fza_mpd_fnc_cursorPoint): where each is, an ID, and the target
-private _cursorFcr = [];
 {
     _x params ["_pos", "_type", "_moving", "_target"];
     private _ident = "";
@@ -213,7 +238,7 @@ private _cursorFcr = [];
         if (_chars isNotEqualTo []) then {_ident = [_ident, _chars] call fza_mpd_fnc_rfiMergedIdent};
     };
 
-    _pointsArray pushBack [MPD_POSMODE_WORLD, _pos, "", POINT_TYPE_FCR, _forEachIndex, _ident];
+    _pointsArray pushBack [MPD_POSMODE_WORLD, _pos, "", POINT_TYPE_FCR, _forEachIndex, _ident, _target in _picks];
     _cursorFcr pushBack [_pos, [POINT_TYPE_FCR, _forEachIndex], _target];
 } forEach _displayTargets;
 _state set ["cursorFcr", _cursorFcr];

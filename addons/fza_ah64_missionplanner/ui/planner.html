@@ -523,11 +523,63 @@
        PLACEHOLDER TABS
   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
   <div class="tab-panel placeholder-panel" id="panel-comms">
-    <div class="tab-sidebar">
+    <div class="tab-sidebar dtc-sidebar">
       <div class="tab-sidebar-title">Communications</div>
-      <div>[ TAB INFO PLACEHOLDER ]</div>
+      <div class="dtc-tools">
+        <button type="button" id="btnCommCopy">Copy From a Saved DTC</button>
+        <button type="button" id="btnCommClear">Clear Comms</button>
+      </div>
+      <div class="dtc-list-title">Member Directory <span id="commCount"></span></div>
+      <div class="comm-rule">NOTE: 5 characters per call sign. The first and last 2 show on the TSD.</div>
+      <div class="comm-rule">NOTE: IDs are 0-39, A-Z, 1A-1Z, 2A-2Z and 3A-3I.</div>
+      <div class="comm-hint" id="commDirHint"></div>
+      <div class="comm-mbr head"><span></span><span>CALL SIGN</span><span>ID</span><span>NAME</span><span>OWN</span><span>NET</span><span></span></div>
+      <div class="comm-mbr" id="commAdd">
+        <span></span>
+        <input type="text" id="commAddCallSign" maxlength="5" autocomplete="off" spellcheck="false" placeholder="NEW">
+        <input type="text" id="commAddId" maxlength="2" autocomplete="off" spellcheck="false">
+        <button type="button" id="btnCommAdd">Add Member</button>
+        <button type="button" id="btnCommAddNet" title="Put new members in the selected net">NET</button>
+      </div>
+      <div class="comm-note" id="commMemberNote"></div>
+      <input type="text" id="commSearch" maxlength="20" autocomplete="off" spellcheck="false" placeholder="SEARCH CALL SIGN OR NAME">
+      <div class="dtc-lists">
+        <div class="dtc-list" id="commDirectory"></div>
+      </div>
     </div>
-    <div class="tab-map-placeholder">[ ARMA INTERACTIVE MAP PLACEHOLDER ]</div>
+    <div class="comm-main">
+      <div class="tab-sidebar-title">Presets / Preset Directory</div>
+      <div class="comm-pages" id="commPages"></div>
+      <div class="comm-rule" id="commRule1"></div>
+      <div class="comm-rule" id="commRule2"></div>
+      <div class="comm-hint" id="commPageHint"></div>
+      <div id="commPresets"></div>
+      <div id="commSuffixes"></div>
+      <div class="comm-note" id="commNote"></div>
+    </div>
+    <div class="tab-sidebar comm-net">
+      <div class="tab-sidebar-title" id="commNetTitle"></div>
+      <div class="comm-hint" id="commNetHint"></div>
+      <div class="comm-option" id="commNetOption"><button type="button" class="comm-box" data-comm-option="net"></button><span>Longbow net</span></div>
+      <div id="commNet">
+        <div class="comm-option"><button type="button" class="comm-box" data-comm-option="ack"></button><span>Auto acknowledge</span></div>
+        <div class="comm-option">
+          <span class="comm-fill" title="Who the open slots of the net are given to">Fill slots</span>
+          <button type="button" data-comm-option="auto" data-auto="0" title="Only the members put in it">OFF</button><button type="button" data-comm-option="auto" data-auto="1" title="Every friendly aircraft in the mission">ALL</button><button type="button" data-comm-option="auto" data-auto="2" title="A company's aircraft in the mission, IDs 1A to 1Z">A</button><button type="button" data-comm-option="auto" data-auto="3" title="B company's aircraft in the mission, IDs 2A to 2Z">B</button><button type="button" data-comm-option="auto" data-auto="4" title="C company's aircraft in the mission, IDs 3A to 3I">C</button>
+        </div>
+        <div class="comm-option">
+          <button type="button" data-comm-option="retries" data-retries="0">0</button><button type="button" data-comm-option="retries" data-retries="1">1</button><button type="button" data-comm-option="retries" data-retries="2">2</button>
+          <span>Retries</span>
+        </div>
+        <button type="button" class="dtc-inline" data-comm-option="clear">Clear Members</button>
+        <div class="dtc-list-title">Member Assign <span id="commNetCount"></span></div>
+        <div class="comm-note" id="commNetNote"></div>
+        <div class="comm-assign head"><span></span><span>PRI</span><span>TM</span><span>CALL SIGN</span></div>
+        <div class="dtc-lists">
+          <div class="dtc-list" id="commAssign"></div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="tab-panel placeholder-panel" id="panel-wp">
     <div class="tab-sidebar dtc-sidebar">
@@ -734,6 +786,19 @@
   </div>
 </div>
 
+<div id="commModal" class="modal-backdrop" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="commModalTitle">
+    <div class="modal-head">
+      <div id="commModalTitle" class="modal-title">COPY COMMUNICATIONS</div>
+      <button id="btnCommModalClose" type="button" class="modal-close">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="save-list" id="commSaveList"></div>
+      <div class="modal-hint">Click a DTC to copy its call sign, presets and nets into this one. They are good on any map; its points, areas and routes are left.</div>
+    </div>
+  </div>
+</div>
+
 <div id="applyModal" class="modal-backdrop confirm-modal apply-modal" aria-hidden="true">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
     <div class="modal-head">
@@ -761,6 +826,7 @@
 <script src="weights_perf.js"></script>
 <script src="dtc_model.js"></script>
 <script src="dtc_ui.js"></script>
+<script src="comm_ui.js"></script>
 <script src="apply.js"></script>
 <script>
 // â”€â”€ TAB SWITCHING â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€

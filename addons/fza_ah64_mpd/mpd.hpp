@@ -33,11 +33,13 @@ class Bones {
     #include "pages\fcr_bones.hpp"
     #include "pages\wpn_bones.hpp"
     #include "pages\abr_bones.hpp"
+    #include "pages\com_bones.hpp"
     #include "pages\cursor_bones.hpp"
 };
 // HUD-Elements definitions
 class Draw
 {
+    #include "pages\com\macros.hpp"
 #ifdef MPD_MASK_PASS
 // The text's black boxes are only drawn while something is under the page to hide (fza_mpd_fnc_update)
 class MaskGate {
@@ -141,10 +143,29 @@ class MaskGate {
         condition = C_COND(C_EQ(C_USER(MFD_IND_PAGE), MPD_PAGE_VID));
         #include "pages\vid_draw.hpp"
     };
+
+    class COM{
+        condition = C_COND(C_EQ(C_USER(MFD_IND_PAGE), MPD_PAGE_COM));
+        #include "pages\com_draw.hpp"
+    };
+
+    class NET{
+        condition = C_COND(C_EQ(C_USER(MFD_IND_PAGE), MPD_PAGE_NET));
+        #include "pages\net_draw.hpp"
+    };
+
+    class MSG{
+        condition = C_COND(C_EQ(C_USER(MFD_IND_PAGE), MPD_PAGE_MSG));
+        #include "pages\msg_draw.hpp"
+    };
     // After the pages, as the ACQ button below: the FCR formats' TGT store window, while TGT is selected
     class FcrTgtStore {
         condition = C_COND(C_AND(C_AND(C_OR(C_EQ(C_USER(MFD_IND_PAGE), MPD_PAGE_FCR), C_EQ(C_USER(MFD_IND_PAGE), MPD_PAGE_FCRRMAP)), C_NOT(C_EQ(C_MPD_USER(MFD_IND_FCR_MODE), 0))), C_MPD_USER(MFD_IND_FCR_TGT_MODE)));
         #include "pages\fcr\tgt_store.hpp"
+    };
+    class FcrRfho {
+        condition = C_COND(C_AND(C_OR(C_EQ(C_USER(MFD_IND_PAGE), MPD_PAGE_FCR), C_EQ(C_USER(MFD_IND_PAGE), MPD_PAGE_FCRRMAP)), C_MORE(C_MPD_USER(MFD_IND_FCR_RFHO), 0.5)));
+        #include "pages\fcr\rfho.hpp"
     };
     // After the pages, as a class of its own, so its black backing hides the page's lines under it: inside one of these
     // Draw classes the MPD draws polygons before lines. The ACQ button at R6, while the list is closed.
@@ -167,7 +188,7 @@ class MaskGate {
             MPD_ACQ_SRC(Acq, MFD_IND_TSD_ACQ_BOX, MFD_TEXT_IND_TSD_ACQ_SRC, "Tsd_Acq")
         };
         class Fcr {
-            condition = C_COND(C_AND(C_OR(C_EQ(C_USER(MFD_IND_PAGE), MPD_PAGE_FCR), C_EQ(C_USER(MFD_IND_PAGE), MPD_PAGE_FCRRMAP)), C_NOT(C_MPD_USER(MFD_IND_FCR_TGT_MODE))));
+            condition = C_COND(C_AND(C_OR(C_EQ(C_USER(MFD_IND_PAGE), MPD_PAGE_FCR), C_EQ(C_USER(MFD_IND_PAGE), MPD_PAGE_FCRRMAP)), C_AND(C_NOT(C_MPD_USER(MFD_IND_FCR_TGT_MODE)), C_LESS(C_MPD_USER(MFD_IND_FCR_RFHO), 0.5))));
             MPD_ACQ_SRC(Acq, MFD_IND_FCR_ACQ_BOX, MFD_TEXT_IND_FCR_ACQ_SRC, "Fcr_Acq")
         };
     };

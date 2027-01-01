@@ -13,6 +13,11 @@ class Pan {
     #include "tsd\pan.hpp"
 };
 
+class Rpt {
+    condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_TSD_SUBPAGE), 7));
+    #include "tsd\rpt.hpp"
+};
+
 class Zn {
     condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_TSD_SUBPAGE), 6));
     #include "tsd\zn\common.hpp"

@@ -57,6 +57,8 @@
 // An FCR target chosen by CAQ is stored at T50
 #define POINT_INDEX_TG_FCR_CAQ 50
 #define POINT_COUNT_SHOT 128
+// The first ones are the aircraft's own, the rest those it was told of
+#define POINT_COUNT_SHOT_OWN 16
 
 #define POINT_GET_ARMA_POS 1
 #define POINT_GET_FREE_TEXT 2
@@ -79,6 +81,7 @@
 #define MPD_ICON_COLOR_RED {1.0, 0.0, 0.2, 1}
 #define MPD_ICON_COLOR_YELLOW {1.0, 1.0, 0.0, 1}
 #define MPD_ICON_COLOR_YELLOW_DIM {0.55, 0.55, 0.0, 1}
+#define MPD_ICON_COLOR_GREEN_DIM {0.0, 0.55, 0.28, 1}
 
 #define MPD_POSMODE_WORLD true
 #define MPD_POSMODE_SCREEN false

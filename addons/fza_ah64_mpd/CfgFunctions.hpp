@@ -55,6 +55,9 @@ class CfgFunctions
         class fcr {
             file = "\fza_ah64_mpd\functions\fcr";
             class fcrCursorHover {RECOMPILE_FLAG;};
+            class fcrRfhoData {RECOMPILE_FLAG;};
+            class fcrRfhoDraw {RECOMPILE_FLAG;};
+            class fcrRfhoHandleControl {RECOMPILE_FLAG;};
             class fcrTgtDraw {RECOMPILE_FLAG;};
             class fcrTgtHandleControl {RECOMPILE_FLAG;};
             class fcrTgtStore {RECOMPILE_FLAG;};
@@ -78,6 +81,9 @@ class CfgFunctions
             class tsdPanHandleControl {RECOMPILE_FLAG;};
             class tsdPanHold {RECOMPILE_FLAG;};
             class tsdPanRoute {RECOMPILE_FLAG;};
+            class tsdRptDraw {RECOMPILE_FLAG;};
+            class tsdRptHandleControl {RECOMPILE_FLAG;};
+            class tsdRptTargets {RECOMPILE_FLAG;};
             class tsdScale {RECOMPILE_FLAG;};
             class tsdScreenToWorld {RECOMPILE_FLAG;};
             class tsdWorldToScreen {RECOMPILE_FLAG;};
@@ -122,6 +128,8 @@ class CfgFunctions
             class pageCHANHandleControl {RECOMPILE_FLAG;};
             class pageCODEDraw {RECOMPILE_FLAG;};
             class pageCODEHandleControl {RECOMPILE_FLAG;};
+            class pageCOMDraw {RECOMPILE_FLAG;};
+            class pageCOMHandleControl {RECOMPILE_FLAG;};
             class pageCOORDDraw {RECOMPILE_FLAG;};
             class pageCOORDHandleControl {RECOMPILE_FLAG;};
             class pageDMSDraw {RECOMPILE_FLAG;};
@@ -144,6 +152,10 @@ class CfgFunctions
             class pageMENUHandleControl {RECOMPILE_FLAG;};
             class pageMinigamesDraw {RECOMPILE_FLAG;};
             class pageMinigamesHandleControl {RECOMPILE_FLAG;};
+            class pageMSGDraw {RECOMPILE_FLAG;};
+            class pageMSGHandleControl {RECOMPILE_FLAG;};
+            class pageNETDraw {RECOMPILE_FLAG;};
+            class pageNETHandleControl {RECOMPILE_FLAG;};
             class pageTSDDraw {RECOMPILE_FLAG;};
             class pageTSDHandleControl {RECOMPILE_FLAG;};
             class pageVERDraw {RECOMPILE_FLAG;};

@@ -1264,5 +1264,430 @@
             <Turkish>El fenerinizi açar veya kapatır. Baktığınız yeri aydınlatır ve yalnızca siz görürsünüz.</Turkish>
             <Dutch>Zet uw zaklamp aan of uit. Hij schijnt waar u kijkt en alleen u ziet hem.</Dutch>
         </Key>
+        <Key ID="STR_FZA_AH64_COMMS_RADIO">
+            <Original>Radio Transmit (Hold)</Original>
+            <English>Radio Transmit (Hold)</English>
+            <Czech>Vysílání rádiem (držet)</Czech>
+            <French>Émission radio (maintenir)</French>
+            <Spanish>Transmitir por radio (mantener)</Spanish>
+            <Italian>Trasmissione radio (tenere premuto)</Italian>
+            <Polish>Nadawanie przez radio (przytrzymaj)</Polish>
+            <Portuguese>Transmitir pelo rádio (manter)</Portuguese>
+            <Russian>Передача по радио (удерживать)</Russian>
+            <German>Funk senden (halten)</German>
+            <Korean>무전 송신 (누르고 있기)</Korean>
+            <Japanese>無線送信（長押し）</Japanese>
+            <Chinesesimp>无线电发射（按住）</Chinesesimp>
+            <Turkish>Telsizden konuş (basılı tut)</Turkish>
+            <Dutch>Radio zenden (ingedrukt houden)</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_RADIO_INFO">
+            <Original>Transmits on the radio your crew station has selected (RTS). Needs ACRE.</Original>
+            <English>Transmits on the radio your crew station has selected (RTS). Needs ACRE.</English>
+            <Czech>Vysílá na rádiu zvoleném vaším stanovištěm (RTS). Vyžaduje ACRE.</Czech>
+            <French>Émet sur la radio sélectionnée à votre poste (RTS). Nécessite ACRE.</French>
+            <Spanish>Transmite por la radio seleccionada en su puesto (RTS). Requiere ACRE.</Spanish>
+            <Italian>Trasmette sulla radio selezionata nella vostra postazione (RTS). Richiede ACRE.</Italian>
+            <Polish>Nadaje na radiu wybranym na twoim stanowisku (RTS). Wymaga ACRE.</Polish>
+            <Portuguese>Transmite no rádio selecionado no seu posto (RTS). Requer ACRE.</Portuguese>
+            <Russian>Передача на радиостанции, выбранной на вашем рабочем месте (RTS). Требуется ACRE.</Russian>
+            <German>Sendet auf dem an Ihrem Platz gewählten Funkgerät (RTS). Benötigt ACRE.</German>
+            <Korean>현재 좌석에서 선택한 무전기(RTS)로 송신합니다. ACRE가 필요합니다.</Korean>
+            <Japanese>自席で選択した無線機（RTS）で送信します。ACREが必要です。</Japanese>
+            <Chinesesimp>使用您座位所选的无线电（RTS）发射。需要 ACRE。</Chinesesimp>
+            <Turkish>Mürettebat yerinizde seçili telsizden (RTS) yayın yapar. ACRE gerektirir.</Turkish>
+            <Dutch>Zendt uit op de radio die op uw plaats is gekozen (RTS). Vereist ACRE.</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_ICS">
+            <Original>Intercom Transmit (Hold)</Original>
+            <English>Intercom Transmit (Hold)</English>
+            <Czech>Vysílání interkomem (držet)</Czech>
+            <French>Émission interphone (maintenir)</French>
+            <Spanish>Transmitir por intercomunicador (mantener)</Spanish>
+            <Italian>Trasmissione interfono (tenere premuto)</Italian>
+            <Polish>Nadawanie przez interkom (przytrzymaj)</Polish>
+            <Portuguese>Transmitir pelo intercomunicador (manter)</Portuguese>
+            <Russian>Передача по СПУ (удерживать)</Russian>
+            <German>Bordsprechanlage senden (halten)</German>
+            <Korean>인터콤 송신 (누르고 있기)</Korean>
+            <Japanese>インターコム送信（長押し）</Japanese>
+            <Chinesesimp>机内通话（按住）</Chinesesimp>
+            <Turkish>Dahili konuşma (basılı tut)</Turkish>
+            <Dutch>Intercom zenden (ingedrukt houden)</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_ICS_INFO">
+            <Original>Talks on the intercom while the communication panel's ICS switch is in PTT. Needs ACRE.</Original>
+            <English>Talks on the intercom while the communication panel's ICS switch is in PTT. Needs ACRE.</English>
+            <Czech>Mluví do interkomu, když je přepínač ICS na komunikačním panelu v poloze PTT. Vyžaduje ACRE.</Czech>
+            <French>Parle sur l'interphone quand l'interrupteur ICS du panneau de communication est sur PTT. Nécessite ACRE.</French>
+            <Spanish>Habla por el intercomunicador con el interruptor ICS del panel de comunicaciones en PTT. Requiere ACRE.</Spanish>
+            <Italian>Parla sull'interfono quando l'interruttore ICS del pannello comunicazioni è su PTT. Richiede ACRE.</Italian>
+            <Polish>Rozmowa przez interkom, gdy przełącznik ICS na panelu łączności jest w położeniu PTT. Wymaga ACRE.</Polish>
+            <Portuguese>Fala no intercomunicador com o interruptor ICS do painel de comunicações em PTT. Requer ACRE.</Portuguese>
+            <Russian>Разговор по СПУ, когда переключатель ICS на пульте связи стоит в PTT. Требуется ACRE.</Russian>
+            <German>Spricht auf der Bordsprechanlage, wenn der ICS-Schalter am Funkbedienfeld auf PTT steht. Benötigt ACRE.</German>
+            <Korean>통신 패널의 ICS 스위치가 PTT일 때 인터콤으로 말합니다. ACRE가 필요합니다.</Korean>
+            <Japanese>通信パネルのICSスイッチがPTTのとき、インターコムで話します。ACREが必要です。</Japanese>
+            <Chinesesimp>通信面板的 ICS 开关处于 PTT 时进行机内通话。需要 ACRE。</Chinesesimp>
+            <Turkish>Haberleşme panelindeki ICS anahtarı PTT konumundayken dahili hatta konuşur. ACRE gerektirir.</Turkish>
+            <Dutch>Spreekt op de intercom als de ICS-schakelaar van het communicatiepaneel op PTT staat. Vereist ACRE.</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_RTS_NEXT">
+            <Original>RTS: Next Radio</Original>
+            <English>RTS: Next Radio</English>
+            <Czech>RTS: Další rádio</Czech>
+            <French>RTS : radio suivante</French>
+            <Spanish>RTS: radio siguiente</Spanish>
+            <Italian>RTS: radio successiva</Italian>
+            <Polish>RTS: Następne radio</Polish>
+            <Portuguese>RTS: Próximo rádio</Portuguese>
+            <Russian>RTS: Следующая радиостанция</Russian>
+            <German>RTS: Nächstes Funkgerät</German>
+            <Korean>RTS: 다음 무전기</Korean>
+            <Japanese>RTS: 次の無線機</Japanese>
+            <Chinesesimp>RTS：下一部无线电</Chinesesimp>
+            <Turkish>RTS: Sonraki telsiz</Turkish>
+            <Dutch>RTS: Volgende radio</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_RTS_NEXT_INFO">
+            <Original>Selects the next radio to transmit on: VHF, UHF, FM1, FM2.</Original>
+            <English>Selects the next radio to transmit on: VHF, UHF, FM1, FM2.</English>
+            <Czech>Zvolí další rádio pro vysílání: VHF, UHF, FM1, FM2.</Czech>
+            <French>Sélectionne la radio d'émission suivante : VHF, UHF, FM1, FM2.</French>
+            <Spanish>Selecciona la siguiente radio para transmitir: VHF, UHF, FM1, FM2.</Spanish>
+            <Italian>Seleziona la radio successiva per trasmettere: VHF, UHF, FM1, FM2.</Italian>
+            <Polish>Wybiera następne radio do nadawania: VHF, UHF, FM1, FM2.</Polish>
+            <Portuguese>Seleciona o próximo rádio para transmitir: VHF, UHF, FM1, FM2.</Portuguese>
+            <Russian>Выбирает следующую радиостанцию для передачи: VHF, UHF, FM1, FM2.</Russian>
+            <German>Wählt das nächste Funkgerät zum Senden: VHF, UHF, FM1, FM2.</German>
+            <Korean>송신할 다음 무전기를 선택합니다: VHF, UHF, FM1, FM2.</Korean>
+            <Japanese>送信に使う次の無線機を選択します：VHF、UHF、FM1、FM2。</Japanese>
+            <Chinesesimp>选择下一部用于发射的无线电：VHF、UHF、FM1、FM2。</Chinesesimp>
+            <Turkish>Yayın yapılacak sonraki telsizi seçer: VHF, UHF, FM1, FM2.</Turkish>
+            <Dutch>Kiest de volgende radio om op te zenden: VHF, UHF, FM1, FM2.</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_RTS_PREVIOUS">
+            <Original>RTS: Previous Radio</Original>
+            <English>RTS: Previous Radio</English>
+            <Czech>RTS: Předchozí rádio</Czech>
+            <French>RTS : radio précédente</French>
+            <Spanish>RTS: radio anterior</Spanish>
+            <Italian>RTS: radio precedente</Italian>
+            <Polish>RTS: Poprzednie radio</Polish>
+            <Portuguese>RTS: Rádio anterior</Portuguese>
+            <Russian>RTS: Предыдущая радиостанция</Russian>
+            <German>RTS: Vorheriges Funkgerät</German>
+            <Korean>RTS: 이전 무전기</Korean>
+            <Japanese>RTS: 前の無線機</Japanese>
+            <Chinesesimp>RTS：上一部无线电</Chinesesimp>
+            <Turkish>RTS: Önceki telsiz</Turkish>
+            <Dutch>RTS: Vorige radio</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_RTS_PREVIOUS_INFO">
+            <Original>Selects the previous radio to transmit on: FM2, FM1, UHF, VHF.</Original>
+            <English>Selects the previous radio to transmit on: FM2, FM1, UHF, VHF.</English>
+            <Czech>Zvolí předchozí rádio pro vysílání: FM2, FM1, UHF, VHF.</Czech>
+            <French>Sélectionne la radio d'émission précédente : FM2, FM1, UHF, VHF.</French>
+            <Spanish>Selecciona la radio anterior para transmitir: FM2, FM1, UHF, VHF.</Spanish>
+            <Italian>Seleziona la radio precedente per trasmettere: FM2, FM1, UHF, VHF.</Italian>
+            <Polish>Wybiera poprzednie radio do nadawania: FM2, FM1, UHF, VHF.</Polish>
+            <Portuguese>Seleciona o rádio anterior para transmitir: FM2, FM1, UHF, VHF.</Portuguese>
+            <Russian>Выбирает предыдущую радиостанцию для передачи: FM2, FM1, UHF, VHF.</Russian>
+            <German>Wählt das vorherige Funkgerät zum Senden: FM2, FM1, UHF, VHF.</German>
+            <Korean>송신할 이전 무전기를 선택합니다: FM2, FM1, UHF, VHF.</Korean>
+            <Japanese>送信に使う前の無線機を選択します：FM2、FM1、UHF、VHF。</Japanese>
+            <Chinesesimp>选择上一部用于发射的无线电：FM2、FM1、UHF、VHF。</Chinesesimp>
+            <Turkish>Yayın yapılacak önceki telsizi seçer: FM2, FM1, UHF, VHF.</Turkish>
+            <Dutch>Kiest de vorige radio om op te zenden: FM2, FM1, UHF, VHF.</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_RTS_VHF">
+            <Original>RTS: VHF</Original>
+            <English>RTS: VHF</English>
+            <Czech>RTS: VHF</Czech>
+            <French>RTS: VHF</French>
+            <Spanish>RTS: VHF</Spanish>
+            <Italian>RTS: VHF</Italian>
+            <Polish>RTS: VHF</Polish>
+            <Portuguese>RTS: VHF</Portuguese>
+            <Russian>RTS: VHF</Russian>
+            <German>RTS: VHF</German>
+            <Korean>RTS: VHF</Korean>
+            <Japanese>RTS: VHF</Japanese>
+            <Chinesesimp>RTS: VHF</Chinesesimp>
+            <Turkish>RTS: VHF</Turkish>
+            <Dutch>RTS: VHF</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_RTS_UHF">
+            <Original>RTS: UHF</Original>
+            <English>RTS: UHF</English>
+            <Czech>RTS: UHF</Czech>
+            <French>RTS: UHF</French>
+            <Spanish>RTS: UHF</Spanish>
+            <Italian>RTS: UHF</Italian>
+            <Polish>RTS: UHF</Polish>
+            <Portuguese>RTS: UHF</Portuguese>
+            <Russian>RTS: UHF</Russian>
+            <German>RTS: UHF</German>
+            <Korean>RTS: UHF</Korean>
+            <Japanese>RTS: UHF</Japanese>
+            <Chinesesimp>RTS: UHF</Chinesesimp>
+            <Turkish>RTS: UHF</Turkish>
+            <Dutch>RTS: UHF</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_RTS_FM1">
+            <Original>RTS: FM1</Original>
+            <English>RTS: FM1</English>
+            <Czech>RTS: FM1</Czech>
+            <French>RTS: FM1</French>
+            <Spanish>RTS: FM1</Spanish>
+            <Italian>RTS: FM1</Italian>
+            <Polish>RTS: FM1</Polish>
+            <Portuguese>RTS: FM1</Portuguese>
+            <Russian>RTS: FM1</Russian>
+            <German>RTS: FM1</German>
+            <Korean>RTS: FM1</Korean>
+            <Japanese>RTS: FM1</Japanese>
+            <Chinesesimp>RTS: FM1</Chinesesimp>
+            <Turkish>RTS: FM1</Turkish>
+            <Dutch>RTS: FM1</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_RTS_FM2">
+            <Original>RTS: FM2</Original>
+            <English>RTS: FM2</English>
+            <Czech>RTS: FM2</Czech>
+            <French>RTS: FM2</French>
+            <Spanish>RTS: FM2</Spanish>
+            <Italian>RTS: FM2</Italian>
+            <Polish>RTS: FM2</Polish>
+            <Portuguese>RTS: FM2</Portuguese>
+            <Russian>RTS: FM2</Russian>
+            <German>RTS: FM2</German>
+            <Korean>RTS: FM2</Korean>
+            <Japanese>RTS: FM2</Japanese>
+            <Chinesesimp>RTS: FM2</Chinesesimp>
+            <Turkish>RTS: FM2</Turkish>
+            <Dutch>RTS: FM2</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_RTS_INFO">
+            <Original>Selects this radio to transmit on.</Original>
+            <English>Selects this radio to transmit on.</English>
+            <Czech>Zvolí toto rádio pro vysílání.</Czech>
+            <French>Sélectionne cette radio pour émettre.</French>
+            <Spanish>Selecciona esta radio para transmitir.</Spanish>
+            <Italian>Seleziona questa radio per trasmettere.</Italian>
+            <Polish>Wybiera to radio do nadawania.</Polish>
+            <Portuguese>Seleciona este rádio para transmitir.</Portuguese>
+            <Russian>Выбирает эту радиостанцию для передачи.</Russian>
+            <German>Wählt dieses Funkgerät zum Senden.</German>
+            <Korean>이 무전기를 송신용으로 선택합니다.</Korean>
+            <Japanese>この無線機を送信用に選択します。</Japanese>
+            <Chinesesimp>选择这部无线电进行发射。</Chinesesimp>
+            <Turkish>Yayın için bu telsizi seçer.</Turkish>
+            <Dutch>Kiest deze radio om op te zenden.</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_MONITOR_VHF">
+            <Original>Monitor VHF On/Off</Original>
+            <English>Monitor VHF On/Off</English>
+            <Czech>Příposlech VHF zap./vyp.</Czech>
+            <French>Écoute VHF marche/arrêt</French>
+            <Spanish>Escucha VHF sí/no</Spanish>
+            <Italian>Ascolto VHF sì/no</Italian>
+            <Polish>Nasłuch VHF wł./wył.</Polish>
+            <Portuguese>Escuta VHF liga/desliga</Portuguese>
+            <Russian>Прослушивание VHF вкл./выкл.</Russian>
+            <German>VHF mithören ein/aus</German>
+            <Korean>VHF 청취 켜기/끄기</Korean>
+            <Japanese>VHFモニター オン/オフ</Japanese>
+            <Chinesesimp>VHF 监听 开/关</Chinesesimp>
+            <Turkish>VHF dinleme aç/kapat</Turkish>
+            <Dutch>VHF meeluisteren aan/uit</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_MONITOR_UHF">
+            <Original>Monitor UHF On/Off</Original>
+            <English>Monitor UHF On/Off</English>
+            <Czech>Příposlech UHF zap./vyp.</Czech>
+            <French>Écoute UHF marche/arrêt</French>
+            <Spanish>Escucha UHF sí/no</Spanish>
+            <Italian>Ascolto UHF sì/no</Italian>
+            <Polish>Nasłuch UHF wł./wył.</Polish>
+            <Portuguese>Escuta UHF liga/desliga</Portuguese>
+            <Russian>Прослушивание UHF вкл./выкл.</Russian>
+            <German>UHF mithören ein/aus</German>
+            <Korean>UHF 청취 켜기/끄기</Korean>
+            <Japanese>UHFモニター オン/オフ</Japanese>
+            <Chinesesimp>UHF 监听 开/关</Chinesesimp>
+            <Turkish>UHF dinleme aç/kapat</Turkish>
+            <Dutch>UHF meeluisteren aan/uit</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_MONITOR_FM1">
+            <Original>Monitor FM1 On/Off</Original>
+            <English>Monitor FM1 On/Off</English>
+            <Czech>Příposlech FM1 zap./vyp.</Czech>
+            <French>Écoute FM1 marche/arrêt</French>
+            <Spanish>Escucha FM1 sí/no</Spanish>
+            <Italian>Ascolto FM1 sì/no</Italian>
+            <Polish>Nasłuch FM1 wł./wył.</Polish>
+            <Portuguese>Escuta FM1 liga/desliga</Portuguese>
+            <Russian>Прослушивание FM1 вкл./выкл.</Russian>
+            <German>FM1 mithören ein/aus</German>
+            <Korean>FM1 청취 켜기/끄기</Korean>
+            <Japanese>FM1モニター オン/オフ</Japanese>
+            <Chinesesimp>FM1 监听 开/关</Chinesesimp>
+            <Turkish>FM1 dinleme aç/kapat</Turkish>
+            <Dutch>FM1 meeluisteren aan/uit</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_MONITOR_FM2">
+            <Original>Monitor FM2 On/Off</Original>
+            <English>Monitor FM2 On/Off</English>
+            <Czech>Příposlech FM2 zap./vyp.</Czech>
+            <French>Écoute FM2 marche/arrêt</French>
+            <Spanish>Escucha FM2 sí/no</Spanish>
+            <Italian>Ascolto FM2 sì/no</Italian>
+            <Polish>Nasłuch FM2 wł./wył.</Polish>
+            <Portuguese>Escuta FM2 liga/desliga</Portuguese>
+            <Russian>Прослушивание FM2 вкл./выкл.</Russian>
+            <German>FM2 mithören ein/aus</German>
+            <Korean>FM2 청취 켜기/끄기</Korean>
+            <Japanese>FM2モニター オン/オフ</Japanese>
+            <Chinesesimp>FM2 监听 开/关</Chinesesimp>
+            <Turkish>FM2 dinleme aç/kapat</Turkish>
+            <Dutch>FM2 meeluisteren aan/uit</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_MONITOR_INFO">
+            <Original>Turns this radio's volume knob fully down, so you no longer hear it, or back to where it was.</Original>
+            <English>Turns this radio's volume knob fully down, so you no longer hear it, or back to where it was.</English>
+            <Czech>Stáhne knoflík hlasitosti tohoto rádia úplně dolů, takže ho neslyšíte, nebo ho vrátí zpět.</Czech>
+            <French>Baisse à fond le volume de cette radio pour ne plus l'entendre, ou le remet où il était.</French>
+            <Spanish>Baja del todo el volumen de esta radio para dejar de oírla, o lo devuelve a donde estaba.</Spanish>
+            <Italian>Abbassa del tutto il volume di questa radio per non sentirla più, o lo riporta dov'era.</Italian>
+            <Polish>Skręca głośność tego radia do zera, by go nie słyszeć, lub przywraca poprzednie ustawienie.</Polish>
+            <Portuguese>Baixa por completo o volume deste rádio, para deixar de o ouvir, ou repõe-no como estava.</Portuguese>
+            <Russian>Полностью убавляет громкость этой радиостанции, чтобы её не слышать, или возвращает как было.</Russian>
+            <German>Dreht die Lautstärke dieses Funkgeräts ganz zu, sodass Sie es nicht mehr hören, oder wieder zurück.</German>
+            <Korean>이 무전기의 음량 노브를 끝까지 내려 들리지 않게 하거나 원래 위치로 되돌립니다.</Korean>
+            <Japanese>この無線機の音量を最小にして聞こえなくするか、元の位置に戻します。</Japanese>
+            <Chinesesimp>将这部无线电的音量旋钮调到最低使其静音，或恢复原来的位置。</Chinesesimp>
+            <Turkish>Bu telsizin ses düğmesini tamamen kısarak duymamanızı sağlar ya da eski konumuna getirir.</Turkish>
+            <Dutch>Draait de volumeknop van deze radio helemaal dicht, zodat u hem niet meer hoort, of terug.</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_LAST">
+            <Original>Radio: Last Frequency</Original>
+            <English>Radio: Last Frequency</English>
+            <Czech>Rádio: Poslední frekvence</Czech>
+            <French>Radio : dernière fréquence</French>
+            <Spanish>Radio: última frecuencia</Spanish>
+            <Italian>Radio: ultima frequenza</Italian>
+            <Polish>Radio: Ostatnia częstotliwość</Polish>
+            <Portuguese>Rádio: Última frequência</Portuguese>
+            <Russian>Радио: Предыдущая частота</Russian>
+            <German>Funk: Letzte Frequenz</German>
+            <Korean>무전기: 이전 주파수</Korean>
+            <Japanese>無線機: 直前の周波数</Japanese>
+            <Chinesesimp>无线电：上一个频率</Chinesesimp>
+            <Turkish>Telsiz: Son frekans</Turkish>
+            <Dutch>Radio: Laatste frequentie</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_LAST_INFO">
+            <Original>Puts the radio you transmit on back on the frequency it had before.</Original>
+            <English>Puts the radio you transmit on back on the frequency it had before.</English>
+            <Czech>Vrátí rádio, na kterém vysíláte, na předchozí frekvenci.</Czech>
+            <French>Remet la radio sur laquelle vous émettez sur sa fréquence précédente.</French>
+            <Spanish>Devuelve la radio por la que transmite a su frecuencia anterior.</Spanish>
+            <Italian>Riporta la radio su cui trasmettete alla frequenza precedente.</Italian>
+            <Polish>Przywraca radiu, na którym nadajesz, poprzednią częstotliwość.</Polish>
+            <Portuguese>Repõe no rádio em que transmite a frequência anterior.</Portuguese>
+            <Russian>Возвращает радиостанцию, на которой вы передаёте, на предыдущую частоту.</Russian>
+            <German>Stellt das Funkgerät, auf dem Sie senden, auf die vorherige Frequenz zurück.</German>
+            <Korean>송신 중인 무전기를 이전 주파수로 되돌립니다.</Korean>
+            <Japanese>送信に使っている無線機を直前の周波数に戻します。</Japanese>
+            <Chinesesimp>将您用于发射的无线电调回之前的频率。</Chinesesimp>
+            <Turkish>Yayın yaptığınız telsizi önceki frekansına döndürür.</Turkish>
+            <Dutch>Zet de radio waarop u zendt terug op de vorige frequentie.</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_GUARD">
+            <Original>Radio: UHF Guard</Original>
+            <English>Radio: UHF Guard</English>
+            <Czech>Rádio: UHF Guard</Czech>
+            <French>Radio : garde UHF</French>
+            <Spanish>Radio: guardia UHF</Spanish>
+            <Italian>Radio: guardia UHF</Italian>
+            <Polish>Radio: UHF Guard</Polish>
+            <Portuguese>Rádio: Guarda UHF</Portuguese>
+            <Russian>Радио: Аварийный канал UHF</Russian>
+            <German>Funk: UHF-Notfrequenz</German>
+            <Korean>무전기: UHF 가드</Korean>
+            <Japanese>無線機: UHFガード</Japanese>
+            <Chinesesimp>无线电：UHF 守听频率</Chinesesimp>
+            <Turkish>Telsiz: UHF Guard</Turkish>
+            <Dutch>Radio: UHF-guard</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_GUARD_INFO">
+            <Original>Tunes the UHF radio to the guard frequency, 243.000, and selects it to transmit on. Pressed again, it goes back.</Original>
+            <English>Tunes the UHF radio to the guard frequency, 243.000, and selects it to transmit on. Pressed again, it goes back.</English>
+            <Czech>Naladí rádio UHF na nouzovou frekvenci 243.000 a zvolí je pro vysílání. Dalším stiskem se vrátí zpět.</Czech>
+            <French>Règle la radio UHF sur la fréquence de garde, 243.000, et la sélectionne pour émettre. Un nouvel appui revient en arrière.</French>
+            <Spanish>Sintoniza la radio UHF en la frecuencia de guardia, 243.000, y la selecciona para transmitir. Al pulsar de nuevo, vuelve.</Spanish>
+            <Italian>Sintonizza la radio UHF sulla frequenza di guardia, 243.000, e la seleziona per trasmettere. Premendo ancora, torna indietro.</Italian>
+            <Polish>Stroi radio UHF na częstotliwość alarmową 243.000 i wybiera je do nadawania. Ponowne naciśnięcie cofa zmianę.</Polish>
+            <Portuguese>Sintoniza o rádio UHF na frequência de guarda, 243.000, e seleciona-o para transmitir. Premido de novo, volta atrás.</Portuguese>
+            <Russian>Настраивает радиостанцию UHF на аварийную частоту 243.000 и выбирает её для передачи. Повторное нажатие возвращает обратно.</Russian>
+            <German>Stellt das UHF-Funkgerät auf die Notfrequenz 243.000 und wählt es zum Senden. Erneutes Drücken stellt zurück.</German>
+            <Korean>UHF 무전기를 가드 주파수 243.000에 맞추고 송신용으로 선택합니다. 다시 누르면 되돌아갑니다.</Korean>
+            <Japanese>UHF無線機をガード周波数243.000に合わせ、送信用に選択します。もう一度押すと元に戻ります。</Japanese>
+            <Chinesesimp>将 UHF 无线电调到守听频率 243.000 并选为发射电台。再按一次则恢复。</Chinesesimp>
+            <Turkish>UHF telsizini 243.000 guard frekansına ayarlar ve yayın için seçer. Yeniden basınca geri döner.</Turkish>
+            <Dutch>Stemt de UHF-radio af op de guardfrequentie 243.000 en kiest hem om op te zenden. Nogmaals drukken gaat terug.</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_IDM_UP">
+            <Original>IDM: Radio Up</Original>
+            <English>IDM: Radio Up</English>
+            <Czech>IDM: Rádio nahoru</Czech>
+            <French>IDM : radio vers le haut</French>
+            <Spanish>IDM: radio hacia arriba</Spanish>
+            <Italian>IDM: radio su</Italian>
+            <Polish>IDM: Radio w górę</Polish>
+            <Portuguese>IDM: Rádio para cima</Portuguese>
+            <Russian>IDM: Радиостанция вверх</Russian>
+            <German>IDM: Funkgerät nach oben</German>
+            <Korean>IDM: 무전기 위로</Korean>
+            <Japanese>IDM: 無線機を上へ</Japanese>
+            <Chinesesimp>IDM：上一部无线电</Chinesesimp>
+            <Turkish>IDM: Telsiz yukarı</Turkish>
+            <Dutch>IDM: Radio omhoog</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_IDM_DOWN">
+            <Original>IDM: Radio Down</Original>
+            <English>IDM: Radio Down</English>
+            <Czech>IDM: Rádio dolů</Czech>
+            <French>IDM : radio vers le bas</French>
+            <Spanish>IDM: radio hacia abajo</Spanish>
+            <Italian>IDM: radio giù</Italian>
+            <Polish>IDM: Radio w dół</Polish>
+            <Portuguese>IDM: Rádio para baixo</Portuguese>
+            <Russian>IDM: Радиостанция вниз</Russian>
+            <German>IDM: Funkgerät nach unten</German>
+            <Korean>IDM: 무전기 아래로</Korean>
+            <Japanese>IDM: 無線機を下へ</Japanese>
+            <Chinesesimp>IDM：下一部无线电</Chinesesimp>
+            <Turkish>IDM: Telsiz aşağı</Turkish>
+            <Dutch>IDM: Radio omlaag</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_COMMS_IDM_INFO">
+            <Original>Selects the radio that reports and targets are sent on: VHF, UHF, FM1, FM2. It needs a Longbow net.</Original>
+            <English>Selects the radio that reports and targets are sent on: VHF, UHF, FM1, FM2. It needs a Longbow net.</English>
+            <Czech>Zvolí rádio, kterým se odesílají hlášení a cíle: VHF, UHF, FM1, FM2. Vyžaduje síť Longbow.</Czech>
+            <French>Sélectionne la radio d'envoi des rapports et des cibles : VHF, UHF, FM1, FM2. Nécessite un réseau Longbow.</French>
+            <Spanish>Selecciona la radio por la que se envían informes y blancos: VHF, UHF, FM1, FM2. Requiere una red Longbow.</Spanish>
+            <Italian>Seleziona la radio su cui inviare rapporti e bersagli: VHF, UHF, FM1, FM2. Richiede una rete Longbow.</Italian>
+            <Polish>Wybiera radio, przez które wysyłane są meldunki i cele: VHF, UHF, FM1, FM2. Wymaga sieci Longbow.</Polish>
+            <Portuguese>Seleciona o rádio para enviar relatórios e alvos: VHF, UHF, FM1, FM2. Requer uma rede Longbow.</Portuguese>
+            <Russian>Выбирает радиостанцию для отправки донесений и целей: VHF, UHF, FM1, FM2. Требуется сеть Longbow.</Russian>
+            <German>Wählt das Funkgerät, über das Meldungen und Ziele gesendet werden: VHF, UHF, FM1, FM2. Benötigt ein Longbow-Netz.</German>
+            <Korean>보고와 표적을 전송할 무전기를 선택합니다: VHF, UHF, FM1, FM2. 롱보우 네트워크가 필요합니다.</Korean>
+            <Japanese>報告と目標の送信に使う無線機を選択します：VHF、UHF、FM1、FM2。ロングボウネットが必要です。</Japanese>
+            <Chinesesimp>选择用于发送报告和目标的无线电：VHF、UHF、FM1、FM2。需要长弓网络。</Chinesesimp>
+            <Turkish>Raporların ve hedeflerin gönderileceği telsizi seçer: VHF, UHF, FM1, FM2. Longbow ağı gerektirir.</Turkish>
+            <Dutch>Kiest de radio waarop meldingen en doelen worden verzonden: VHF, UHF, FM1, FM2. Vereist een Longbow-net.</Dutch>
+        </Key>
     </Package>
 </Project>

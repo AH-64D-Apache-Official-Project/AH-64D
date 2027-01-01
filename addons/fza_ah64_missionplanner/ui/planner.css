@@ -1351,3 +1351,84 @@
   }
   .dtc-lkind { width: 7ch; }
   .dtc-lsuffix { width: 5ch; text-transform: uppercase; }
+
+  /* ── COMMUNICATIONS ── */
+  #commSearch { flex: none; text-transform: uppercase; }
+  .comm-rule { font-size: 12px; color: var(--text); }
+  .comm-hint { font-size: 12px; color: var(--text-dim); }
+  .comm-note { min-height: 15px; font-size: 13px; color: var(--yellow); }
+  .comm-main {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: #000000;
+  }
+  .comm-main input[type=text], .comm-main select { font-size: 14px; padding: 1px 3px; width: 100%; text-transform: uppercase; }
+  .comm-main ::placeholder { color: var(--text-dim); opacity: 0.8; }
+  .comm-main select.unset { color: var(--text-dim); }
+  .comm-preset {
+    display: grid;
+    grid-template-columns: 2.5ch 10ch 8ch 8.6ch 8.6ch 8.6ch 8.6ch 7ch 5ch 4ch;
+    gap: 5px;
+    align-items: center;
+    padding: 1px 4px;
+    font-size: 14px;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .comm-preset.sel { border-color: var(--accent); background: var(--btn-hover); border-right: none; margin-right: -12px; padding-right: 16px; position: relative; z-index: 1; }
+  .comm-preset.head { color: var(--text-dim); cursor: default; }
+  .comm-preset.head span { font-size: 12px; white-space: nowrap; }
+  .comm-preset .comm-box, .comm-assign .comm-box { justify-self: center; }
+  #commSuffixes { column-width: 180px; column-gap: 14px; }
+  #commSuffixes label { break-inside: avoid; margin-bottom: 3px; display: grid; grid-template-columns: 2ch 1fr; gap: 6px; align-items: center; font-size: 13px; color: var(--text-dim); }
+  #commSuffixes span { text-align: right; }
+  #commSuffixes input { font-size: 13px; padding: 1px 3px; }
+  .comm-pages { display: flex; flex-wrap: wrap; gap: 4px; }
+  .comm-pages button { font-size: 14px; padding: 2px 12px; color: var(--text-dim); }
+  .comm-pages button.has { color: var(--text-bright); }
+  .comm-box { width: 18px; height: 18px; padding: 0; font-size: 13px; line-height: 15px; letter-spacing: 0; text-align: center; color: var(--text-bright); background: var(--input-bg); }
+  .comm-box.auto { border-style: dashed; }
+  .comm-pages button.on, .comm-box.on, .comm-option button.on { border-color: var(--accent); color: var(--text-bright); background: #163816; }
+  #panel-comms .dtc-sidebar { width: 27.5vw; min-width: 320px; max-width: 440px; }
+  #panel-comms .comm-net { width: clamp(250px, calc(40vw - 262px), 420px); min-width: 0; }
+  #app.non-config-tab .comm-net { padding-bottom: 8px; }
+  #panel-comms .comm-net { border-right: none; border-left: 1px solid var(--accent); min-height: 0; background: var(--btn-hover); }
+  #commNet { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+  .comm-option { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .comm-option span { margin-left: 2px; }
+  .comm-option .comm-fill { margin: 0; white-space: nowrap; }
+  .comm-option button[data-auto] { font-size: 12px; padding: 1px 5px; margin-right: -3px; letter-spacing: 0; color: var(--text-dim); }
+  .comm-option button[data-retries] { font-size: 13px; padding: 1px 8px; color: var(--text-dim); }
+  .comm-assign { display: grid; grid-template-columns: 3ch 4ch 4ch 1fr; gap: 5px; align-items: center; font-size: 13px; padding: 1px 0; color: var(--text-bright); }
+  .comm-assign.head span { font-size: 11px; color: var(--text-dim); text-align: center; }
+  .comm-assign.head span:last-child { text-align: left; }
+  .comm-assign.out, .comm-assign .comm-num { color: var(--text-dim); }
+  .comm-assign .comm-num { text-align: right; }
+  .comm-assign.first { border-top: 1px solid var(--border2); margin-top: 4px; padding-top: 5px; }
+  .comm-mbr { display: grid; grid-template-columns: 2ch 8ch 4ch 1fr 4ch 4ch 3ch; gap: 4px; align-items: center; font-size: 13px; }
+  .comm-mbr .comm-num { font-size: 11px; text-align: right; color: var(--text-dim); }
+  .comm-mbr.open input { color: var(--text-dim); }
+  .comm-mbr.own .comm-who { color: var(--accent); padding-left: 4px; }
+  .comm-mbr.in input:not(.comm-who) { border-color: var(--accent); }
+  .comm-mbr.head { color: var(--text-dim); padding-right: 8px; }
+  .comm-mbr.head span { font-size: 11px; white-space: nowrap; }
+  #commAdd { padding-right: 8px; }
+  #commDirectory { padding-right: 2px; }
+  .comm-mbr input[type=text] { font-size: 13px; padding: 1px 3px; width: 100%; min-width: 0; text-transform: uppercase; }
+  .comm-mbr input[readonly] { background: none; border-color: transparent; }
+  .comm-mbr.here input[readonly] { color: var(--text-bright); }
+  .comm-mbr .comm-who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--text-dim); }
+  .comm-mbr.here .comm-who { color: var(--text); }
+  .comm-mbr input.comm-who { background: none; border-color: transparent; color: var(--text-bright); text-overflow: ellipsis; }
+  .comm-mbr input.comm-who:hover, .comm-mbr input.comm-who:focus { border-color: var(--border); background: var(--input-bg); }
+  .comm-mbr input.comm-who::placeholder { text-transform: none; color: var(--text-dim); opacity: 1; }
+  .comm-mbr.here input.comm-who::placeholder { color: var(--text); }
+  .comm-mbr button { font-size: 11px; line-height: 14px; min-height: 20px; padding: 2px 0; letter-spacing: 0; color: var(--text-dim); }
+  .comm-mbr button.on { background: #163816; border-color: var(--accent); color: var(--text-bright); }
+  .comm-mbr button.auto { border-style: dashed; border-color: var(--accent); }
+  .comm-mbr button.none { visibility: hidden; }

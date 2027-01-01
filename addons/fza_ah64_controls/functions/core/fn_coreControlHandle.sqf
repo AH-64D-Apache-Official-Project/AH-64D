@@ -6,6 +6,7 @@
 params["_name", "_value"];
 if !(vehicle player isKindOf "fza_ah64base") exitWith {};
 private _heli = vehicle player;
+if (_name select [0, 14] == "fza_ah64_comms") exitWith {[_heli, _name select [14], _value] call fza_comms_fnc_control};
 
 private _onGnd        = [_heli] call bmkhs_fnc_stateOnGround;
 private _gndOrideOn   = _heli getVariable "fza_ah64_gndOrideOn";
@@ -82,7 +83,7 @@ if (_value) then {
             _heli setVariable ["fza_ah64_nvsTadsSeat", [_other, _seat] select (_name == "fza_ah64_nvsSelectTads"), true];
         };
         case "fza_ah64_v30_sightSelectFCR": {
-            if (_heli animationPhase "fcr_enable" != 1) exitWith {};
+            if !([_heli] call fza_fcr_fnc_usable) exitWith {};
             [_heli, "fza_ah64_sight", SIGHT_FCR, player, false, true] call fza_fnc_setSeatVariable;
             // Selected by the CPG, or the FCR taken by the pilot, the CPG's link drops
             if (CPG_LINK(_heli)) then {_heli setVariable ["fza_ah64_cpgLink", false, true]};
