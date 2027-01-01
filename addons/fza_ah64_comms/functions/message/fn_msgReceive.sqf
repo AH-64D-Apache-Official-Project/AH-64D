@@ -48,7 +48,7 @@ if (!_new) exitWith {};
 ([_type] call fza_comms_fnc_msgInfo) params ["_name", "_short", "_tone"];
 if (_type in [MSG_PP_QUERY, MSG_BDA_QUERY, MSG_FARM_QUERY]) exitWith {
     [_to, _name, _short, false] call fza_comms_fnc_advisory;
-    [_to, _from, _callSign, _type, _freq] call fza_comms_fnc_msgAnswer;
+    [_to, _from, _callSign, _type, _freq, _radio] call fza_comms_fnc_msgAnswer;
 };
 if (_reply) then {
     [_to, _type, _callSign, _data] call fza_comms_fnc_msgApply;

@@ -12,6 +12,7 @@ Parameters:
     _members - Array of [helicopter, call sign] to send it to, the helicopter null when it isn't in the mission
     _radio - The radio to send it on, 0 VHF to 3 FM2
     _reply - It answers a query, default false
+    _freq - The frequency to send it on, MHz, default the one the radio is tuned to
 
 Returns:
     Nothing
@@ -25,15 +26,16 @@ Author:
     Snow(Dryden)
 ---------------------------------------------------------------------------- */
 #include "\fza_ah64_comms\headers\comms.h"
-params ["_heli", "_type", "_data", "_members", "_radio", ["_reply", false]];
+params ["_heli", "_type", "_data", "_members", "_radio", ["_reply", false], ["_freq", -1]];
 
 if (_members isEqualTo [] || {!alive _heli}) exitWith {};
 
 fza_comms_msgCount = (missionNamespace getVariable ["fza_comms_msgCount", 0]) + 1;
 private _id = format ["%1_%2", clientOwner, fza_comms_msgCount];
 private _tuning = ([_heli, _radio] call fza_comms_fnc_radio) # 0;
+if (_freq < 0) then {_freq = _tuning # TUNE_FREQ};
 private _callSign = ([_heli] call fza_comms_fnc_member) # MEMBER_CALLSIGN;
-private _message = [_id, _type, _heli, _callSign, _tuning # TUNE_FREQ, _radio, _data, clientOwner, _reply];
+private _message = [_id, _type, _heli, _callSign, _freq, _radio, _data, clientOwner, _reply];
 private _retries = ([_heli, _tuning # TUNE_NET] call fza_comms_fnc_netModem) # 1;
 
 // Before it is sent, as an aircraft on this machine acknowledges at once
