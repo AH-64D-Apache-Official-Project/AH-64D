@@ -120,6 +120,40 @@
             <Turkish>INTR LT: FLOOD</Turkish>
             <Dutch>INTR LT: FLOOD</Dutch>
         </Key>
+        <Key ID="STR_FZA_AH64_INTR_LT_PRIMARY">
+            <Original>INTR LT: PRIMARY</Original>
+            <English>INTR LT: PRIMARY</English>
+            <Czech>INTR LT: PRIMARY</Czech>
+            <French>INTR LT: PRIMARY</French>
+            <Spanish>INTR LT: PRIMARY</Spanish>
+            <Italian>INTR LT: PRIMARY</Italian>
+            <Polish>INTR LT: PRIMARY</Polish>
+            <Portuguese>INTR LT: PRIMARY</Portuguese>
+            <Russian>INTR LT: PRIMARY</Russian>
+            <German>INTR LT: PRIMARY</German>
+            <Korean>INTR LT: PRIMARY</Korean>
+            <Japanese>INTR LT: PRIMARY</Japanese>
+            <Chinesesimp>INTR LT: PRIMARY</Chinesesimp>
+            <Turkish>INTR LT: PRIMARY</Turkish>
+            <Dutch>INTR LT: PRIMARY</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_INTR_LT_STBY_INST">
+            <Original>INTR LT: STBY INST</Original>
+            <English>INTR LT: STBY INST</English>
+            <Czech>INTR LT: STBY INST</Czech>
+            <French>INTR LT: STBY INST</French>
+            <Spanish>INTR LT: STBY INST</Spanish>
+            <Italian>INTR LT: STBY INST</Italian>
+            <Polish>INTR LT: STBY INST</Polish>
+            <Portuguese>INTR LT: STBY INST</Portuguese>
+            <Russian>INTR LT: STBY INST</Russian>
+            <German>INTR LT: STBY INST</German>
+            <Korean>INTR LT: STBY INST</Korean>
+            <Japanese>INTR LT: STBY INST</Japanese>
+            <Chinesesimp>INTR LT: STBY INST</Chinesesimp>
+            <Turkish>INTR LT: STBY INST</Turkish>
+            <Dutch>INTR LT: STBY INST</Dutch>
+        </Key>
         <Key ID="STR_FZA_AH64_LEVER_BRT">
             <Original>BRT</Original>
             <English>BRT</English>

@@ -479,6 +479,9 @@ class AnimationSources
     class plt_extlt_form: plt_anticollision {initPhase = 0;};
     class plt_flood_knob: plt_anticollision {initPhase = 0;};
     class cpg_flood_knob: plt_anticollision {initPhase = 0;};
+    class plt_primary_knob: plt_anticollision {initPhase = 0;};
+    class cpg_primary_knob: plt_anticollision {initPhase = 0;};
+    class plt_stbyinst_knob: plt_anticollision {initPhase = 0;};
     class plt_ihadss_brt: plt_anticollision {initPhase = 1;};
     class plt_ihadss_con: plt_anticollision {initPhase = 0.78;};
     class plt_sym_brt: plt_anticollision {initPhase = 1;};

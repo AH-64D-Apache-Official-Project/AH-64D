@@ -1,6 +1,8 @@
 // Lamps or strips the model has for each light, one shown at a time (model.cfg)
 #define LIGHT_FLOOD_LEVELS 5
 #define LIGHT_FORM_LEVELS  4
+// Brightnesses of the lit panel legends, legends_1-5.rvmat
+#define LIGHT_LEGEND_LEVELS 5
 
 // Seconds; the left and right strobes flash in turn
 #define LIGHT_STROBE_ON     0.07

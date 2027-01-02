@@ -52,6 +52,24 @@ if (_battBusOn) then {
 };
 ["plt_flood", _pltFlood] call _set;
 ["cpg_flood", _cpgFlood] call _set;
+
+// PRIMARY lights the panel legends and STBY INST the standby instruments, in steps. Only the crew see them, so each machine sets its own
+private _legends = [["plt_primary_knob", _powerOn], ["cpg_primary_knob", _powerOn], ["plt_stbyinst_knob", _battBusOn]] apply {
+    _x params ["_knob", "_power"];
+    [0, round (LIGHT_LEGEND_LEVELS * ([_knob, LIGHT_LEGEND_LEVELS] call _level))] select _power
+};
+if (_legends isNotEqualTo (_heli getVariable ["fza_light_legends", []])) then {
+    _heli setVariable ["fza_light_legends", _legends];
+    {
+        private _step = _legends # _forEachIndex;
+        if (_step > 0) then {
+            _heli setObjectMaterial [_x, format ["\fza_ah64_model\tex\in\legends_%1.rvmat", _step]];
+        };
+        // Transparent, as an empty texture doesn't hide them once a material is set
+        _heli setObjectTexture [_x, ["#(argb,8,8,3)color(0,0,0,0,ca)", "\fza_ah64_model\tex\in\dlt.paa"] select (_step > 0)];
+    } forEach ["in_backlight", "in_backlight2", "in_backlight_stby"];
+};
+
 ["landing_light", [0, 1] select (_battBusOn && {_heli getVariable "fza_ah64_lightSearchLight"})] call _set;
 
 private _form    = 0;
