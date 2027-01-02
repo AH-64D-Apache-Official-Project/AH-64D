@@ -6,6 +6,7 @@
 params["_name", "_value"];
 if !(vehicle player isKindOf "fza_ah64base") exitWith {};
 private _heli = vehicle player;
+if (_name select [0, 14] == "fza_ah64_comms") exitWith {[_heli, _name select [14], _value] call fza_comms_fnc_control};
 
 private _onGnd        = [_heli] call bmkhs_fnc_stateOnGround;
 private _gndOrideOn   = _heli getVariable "fza_ah64_gndOrideOn";
@@ -82,13 +83,17 @@ if (_value) then {
             _heli setVariable ["fza_ah64_nvsTadsSeat", [_other, _seat] select (_name == "fza_ah64_nvsSelectTads"), true];
         };
         case "fza_ah64_v30_sightSelectFCR": {
-            if (_heli animationPhase "fcr_enable" != 1) exitWith {};
+            if !([_heli] call fza_fcr_fnc_usable) exitWith {};
             [_heli, "fza_ah64_sight", SIGHT_FCR, player, false, true] call fza_fnc_setSeatVariable;
+            // The FCR page comes up on the left MPD, unless this crew station has an FCR format up already
+            if ([0, 1] findIf {([_heli, _x] call fza_mpd_fnc_currentPage) in ["fcr", "fcrrmap", "fcrtpm"]} == -1) then {
+                [_heli, 0, "fcr"] call fza_mpd_fnc_setCurrentPage;
+            };
             // Selected by the CPG, or the FCR taken by the pilot, the CPG's link drops
             if (CPG_LINK(_heli)) then {_heli setVariable ["fza_ah64_cpgLink", false, true]};
             // The FCR is shared: the crew station that selects it last owns it, and only the owner scans, slews and slaves it.
-            // Taken from the other crew station, its scan stops.
-            private _seat = [_heli] call fza_fnc_getSeat;
+            // Taken from the other crew station, its scan stops. Without a radar, with a target handed over, no one owns it.
+            private _seat = ["", [_heli] call fza_fnc_getSeat] select (_heli animationPhase "fcr_enable" == 1);
             if (FCR_OWNER(_heli) != _seat) then {[_heli] call fza_fcr_fnc_stopScan};
             _heli setVariable ["fza_ah64_fcrOwner", _seat, true];
             // FCR sight select commands the centerline to the acquisition LOS, the nose with FCR or FXD as the source:
@@ -355,6 +360,9 @@ if (_value) then {
             if (player != gunner _heli) exitWith {};
             private _polarity = [IAT_POL_WHITE, IAT_POL_AUTO, IAT_POL_BLACK] select (["fza_ah64_iatPolarityWhite", "fza_ah64_iatPolarityAuto", "fza_ah64_iatPolarityBlack"] find _name);
             _heli setVariable ["fza_ah64_iatPolarity", _polarity, true];
+        };
+        case "fza_ah64_flashlight": {
+            [] call fza_light_fnc_flashlight;
         };
         case "fza_ah64_radialMenu": {
             [_heli] call fza_fnc_radialToggle;

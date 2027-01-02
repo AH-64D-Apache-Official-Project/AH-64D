@@ -34,5 +34,6 @@ hiddenselections[]={
     "blade2",
     "blade3",
     "blade4",
-    "skin_tailrotor"
+    "skin_tailrotor",
+    "in_backlight_stby"
 };

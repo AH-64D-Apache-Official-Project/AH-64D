@@ -27,12 +27,13 @@ class Reflectors
             hardLimitEnd = 200;
         };
     };
-    class Plt_floodLight
+    //One for each step of a FLOOD knob, model.cfg shows the one that is lit
+    class plt_floodlight_5
     {
-        position  = "plt_flood_begin";
-        direction = "plt_flood_end";
-        hitpoint  = "plt_flood_sel";
-        selection = "plt_flood_sel";
+        position  = "plt_flood_5_begin";
+        direction = "plt_flood_5_end";
+        hitpoint  = "plt_flood_5";
+        selection = "plt_flood_5";
         color[]={0.306, 0.878, 0.349};
         ambient[] = {0.306, 0.878, 0.349};
         intensity = 25;
@@ -55,11 +56,76 @@ class Reflectors
             hardLimitEnd    = 1.9;
         };
     };
-    class cpg_floodlight: Plt_floodLight
+    class plt_floodlight_1: plt_floodlight_5
     {
-        position  = "cpg_flood_begin";
-        direction = "cpg_flood_end";
-        hitpoint  = "cpg_flood_sel";
-        selection = "cpg_flood_sel";
+        position  = "plt_flood_1_begin";
+        direction = "plt_flood_1_end";
+        hitpoint  = "plt_flood_1";
+        selection = "plt_flood_1";
+        intensity = 1.5;
+    };
+    class plt_floodlight_2: plt_floodlight_5
+    {
+        position  = "plt_flood_2_begin";
+        direction = "plt_flood_2_end";
+        hitpoint  = "plt_flood_2";
+        selection = "plt_flood_2";
+        intensity = 4;
+    };
+    class plt_floodlight_3: plt_floodlight_5
+    {
+        position  = "plt_flood_3_begin";
+        direction = "plt_flood_3_end";
+        hitpoint  = "plt_flood_3";
+        selection = "plt_flood_3";
+        intensity = 9;
+    };
+    class plt_floodlight_4: plt_floodlight_5
+    {
+        position  = "plt_flood_4_begin";
+        direction = "plt_flood_4_end";
+        hitpoint  = "plt_flood_4";
+        selection = "plt_flood_4";
+        intensity = 16;
+    };
+    class cpg_floodlight_1: plt_floodlight_5
+    {
+        position  = "cpg_flood_1_begin";
+        direction = "cpg_flood_1_end";
+        hitpoint  = "cpg_flood_1";
+        selection = "cpg_flood_1";
+        intensity = 1.5;
+    };
+    class cpg_floodlight_2: plt_floodlight_5
+    {
+        position  = "cpg_flood_2_begin";
+        direction = "cpg_flood_2_end";
+        hitpoint  = "cpg_flood_2";
+        selection = "cpg_flood_2";
+        intensity = 4;
+    };
+    class cpg_floodlight_3: plt_floodlight_5
+    {
+        position  = "cpg_flood_3_begin";
+        direction = "cpg_flood_3_end";
+        hitpoint  = "cpg_flood_3";
+        selection = "cpg_flood_3";
+        intensity = 9;
+    };
+    class cpg_floodlight_4: plt_floodlight_5
+    {
+        position  = "cpg_flood_4_begin";
+        direction = "cpg_flood_4_end";
+        hitpoint  = "cpg_flood_4";
+        selection = "cpg_flood_4";
+        intensity = 16;
+    };
+    class cpg_floodlight_5: plt_floodlight_5
+    {
+        position  = "cpg_flood_5_begin";
+        direction = "cpg_flood_5_end";
+        hitpoint  = "cpg_flood_5";
+        selection = "cpg_flood_5";
+        intensity = 25;
     };
 };

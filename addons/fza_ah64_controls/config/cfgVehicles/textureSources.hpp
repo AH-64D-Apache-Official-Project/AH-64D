@@ -104,5 +104,6 @@ hiddenSelectionsTextures[] = {
     "\fza_ah64_model\tex\ex\rtrs_co.paa",   //blade2
     "\fza_ah64_model\tex\ex\rtrs_co.paa",   //blade3
     "\fza_ah64_model\tex\ex\rtrs_co.paa",   //blade4
-    "\fza_ah64_model\tex\ex\rtrs_co.paa"    //skin_tailrotor
+    "\fza_ah64_model\tex\ex\rtrs_co.paa",   //skin_tailrotor
+    ""
 };

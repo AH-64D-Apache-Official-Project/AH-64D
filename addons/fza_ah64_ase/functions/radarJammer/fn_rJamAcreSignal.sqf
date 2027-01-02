@@ -18,18 +18,23 @@ Examples:
 Author:
     Snow(Dryden)
 ---------------------------------------------------------------------------- */
+#define NO_SIGNAL [0, -992]
+private _args = _this;
+private _core = nil;
 // A mod that wraps ours in turn calls back into it; that call goes straight to ACRE's own
-private _core = if (isNil "fza_ase_commsAcreBase" || {!isNil "fza_ase_commsAcreInside"}) then {
-    _this call acre_sys_signal_fnc_getSignalCore
-} else {
+if (!isNil "fza_ase_commsAcreBase" && {isNil "fza_ase_commsAcreInside"}) then {
     fza_ase_commsAcreInside = true;
-    private _signal = _this call fza_ase_commsAcreBase;
+    // A script error in the other mod's function stays in here
+    isNil {_core = ([0] apply {_args call fza_ase_commsAcreBase}) param [0]};
     fza_ase_commsAcreInside = nil;
-    _signal
+};
+if (isNil "_core" || {!(_core isEqualType [])}) then {
+    _core = ["acre_sys_signal_fnc_getSignalCore", _args, NO_SIGNAL] call fza_comms_fnc_acreCall;
 };
 
 private _jam = missionNamespace getVariable ["fza_ase_commsAcreJam", 0];
-if (_jam <= 0 || {!(_core isEqualType [])}) exitWith {_core};
+if (_jam <= 0) exitWith {_core};
 
-_core params [["_px", 0, [0]], ["_maxSignal", -992, [0]]];
+if !(_core isEqualTypeParams [0, 0]) then {_core = NO_SIGNAL};
+_core params ["_px", "_maxSignal"];
 [(_px - _jam / 110) max 0, _maxSignal - _jam]

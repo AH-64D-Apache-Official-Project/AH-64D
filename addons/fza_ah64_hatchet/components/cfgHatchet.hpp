@@ -58,6 +58,36 @@ class className {\
 }\
 
 
+// A knob or lever of the model, named alike: its click point, its animation, whose phase is the setting, and its label
+#define CFG_KNOB(className, Knob, Text, Distance, Step) \
+class className {\
+    positionType = "static";\
+    position = Knob;\
+    label = Text;\
+    radius = Distance;\
+    animation = Knob;\
+    animLimits[] = {0, 1};\
+    animSpeed = 0.005;\
+    scrollIncrement = Step;\
+    dragRange = 0.4;\
+    dragStart = "playSound 'fza_ah64_button_rotary'";\
+    dragging = "true";\
+}\
+
+#define CFG_LEVER(className, Lever, Text, Distance, Positions, States, StatesLabel) \
+class className {\
+    positionType = "static";\
+    position = Lever;\
+    label = Text;\
+    radius = Distance;\
+    animation = Lever;\
+    animStates[] = {States};\
+    animLabels[] = {StatesLabel};\
+    animSpeed = 0.005;\
+    buttonDown = __EVAL(format["[_this # 0, '%1', %2] call fza_fnc_animCycle", Lever, Positions]);\
+    clickSound = "fza_ah64_switch_flip3";\
+}\
+
 #define CFG_SWITCH(className, Mempoint, Text, animationName, Distance, States, StatesLabel, Code, Code2, Audio) \
 class className {\
     positionType = "anim";\

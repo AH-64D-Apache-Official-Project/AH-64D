@@ -930,6 +930,40 @@
         </Key>
         <!-- ////ANIMATIONS//// -->
         <!-- ////TEXTURES//// -->
+        <Key ID="STR_FZA_AH64_CALL_SIGN">
+            <Original>Call Sign</Original>
+            <English>Call Sign</English>
+            <Czech>Volací znak</Czech>
+            <French>Indicatif</French>
+            <Spanish>Indicativo</Spanish>
+            <Italian>Nominativo</Italian>
+            <Polish>Znak wywoławczy</Polish>
+            <Portuguese>Indicativo de chamada</Portuguese>
+            <Russian>Позывной</Russian>
+            <German>Rufzeichen</German>
+            <Korean>호출 부호</Korean>
+            <Japanese>コールサイン</Japanese>
+            <Chinesesimp>呼号</Chinesesimp>
+            <Turkish>Çağrı Adı</Turkish>
+            <Dutch>Roepnaam</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_CALL_SIGN_INFO">
+            <Original>The aircraft's call sign on its COM pages and in other aircraft's member directory, up to 5 letters or numbers. Leave empty to have one made from the group's name.</Original>
+            <English>The aircraft's call sign on its COM pages and in other aircraft's member directory, up to 5 letters or numbers. Leave empty to have one made from the group's name.</English>
+            <Czech>Volací znak letounu na stránkách COM a v adresáři členů ostatních letounů, nejvýše 5 písmen nebo číslic. Nechte prázdné, aby se vytvořil z názvu skupiny.</Czech>
+            <French>Indicatif de l'appareil sur ses pages COM et dans l'annuaire des membres des autres appareils, 5 lettres ou chiffres au maximum. Laissez vide pour qu'il soit créé à partir du nom du groupe.</French>
+            <Spanish>Indicativo de la aeronave en sus páginas COM y en el directorio de miembros de las demás, hasta 5 letras o números. Déjelo vacío para crearlo a partir del nombre del grupo.</Spanish>
+            <Italian>Nominativo del velivolo nelle sue pagine COM e nell'elenco membri degli altri velivoli, fino a 5 lettere o numeri. Lascia vuoto per ricavarlo dal nome del gruppo.</Italian>
+            <Polish>Znak wywoławczy maszyny na jej stronach COM i w katalogu członków innych maszyn, do 5 liter lub cyfr. Pozostaw puste, aby utworzyć go z nazwy grupy.</Polish>
+            <Portuguese>Indicativo da aeronave nas suas páginas COM e no diretório de membros das outras, até 5 letras ou números. Deixe vazio para ser criado a partir do nome do grupo.</Portuguese>
+            <Russian>Позывной вертолёта на его страницах COM и в списке абонентов других вертолётов, до 5 латинских букв или цифр. Оставьте пустым, чтобы он был создан из названия группы.</Russian>
+            <German>Rufzeichen des Hubschraubers auf seinen COM-Seiten und im Mitgliederverzeichnis der anderen, bis zu 5 Buchstaben oder Ziffern. Leer lassen, um es aus dem Gruppennamen zu bilden.</German>
+            <Korean>이 항공기의 COM 페이지와 다른 항공기의 구성원 목록에 표시되는 호출 부호로, 최대 5자의 영문자 또는 숫자입니다. 비워 두면 그룹 이름으로 만들어집니다.</Korean>
+            <Japanese>この機体のCOMページと他機のメンバー一覧に表示されるコールサイン。英数字5文字まで。空欄にするとグループ名から作成されます。</Japanese>
+            <Chinesesimp>本机在COM页面以及其他飞机成员目录中显示的呼号，最多5个字母或数字。留空则根据小组名称生成。</Chinesesimp>
+            <Turkish>Aracın COM sayfalarında ve diğer araçların üye dizininde görünen çağrı adı, en fazla 5 harf veya rakam. Grup adından oluşturulması için boş bırakın.</Turkish>
+            <Dutch>Roepnaam van het toestel op de COM-pagina's en in de ledenlijst van andere toestellen, maximaal 5 letters of cijfers. Laat leeg om er een van de groepsnaam te maken.</Dutch>
+        </Key>
     </Package>
     <!-- ////ANIMATIONS//// -->
     <!-- ////TEXTURES//// -->

@@ -156,13 +156,15 @@ class ase_draw {
         };
         class FLARE_L_qty1 {
             condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_ASE_FLARE_L_QTY), 1));
-            color[] = {1,1,0,1};
+            color[] = MPD_COLOUR_YELLOW;
             MPD_TEXT_R(FLARE_L, ASE_CM_XL, ASE_CM_Y1, MPD_TEXT_USER(MFD_TEXT_IND_ASE_FLARE_L))
+            MPD_STRONG_R(FLARE_L, ASE_CM_XL, ASE_CM_Y1, MPD_TEXT_USER(MFD_TEXT_IND_ASE_FLARE_L))
         };
         class FLARE_L_qty2 {
             condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_ASE_FLARE_L_QTY), 2));
-            color[] = {1,0,0,1};
+            color[] = MPD_COLOUR_RED;
             MPD_TEXT_R(FLARE_L, ASE_CM_XL, ASE_CM_Y1, MPD_TEXT_USER(MFD_TEXT_IND_ASE_FLARE_L))
+            MPD_STRONG_R(FLARE_L, ASE_CM_XL, ASE_CM_Y1, MPD_TEXT_USER(MFD_TEXT_IND_ASE_FLARE_L))
             MPD_BOX_R(FLARE_L, ASE_CM_XL, ASE_CM_Y1, 8)
         };
         class CHAFF_qty0 {
@@ -171,13 +173,15 @@ class ase_draw {
         };
         class CHAFF_qty1 {
             condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_ASE_CHAFF_QTY), 1));
-            color[] = {1,1,0,1};
+            color[] = MPD_COLOUR_YELLOW;
             MPD_TEXT_R(CHAFF, ASE_CM_XL, ASE_CM_Y2, MPD_TEXT_USER(MFD_TEXT_IND_ASE_CHAFF))
+            MPD_STRONG_R(CHAFF, ASE_CM_XL, ASE_CM_Y2, MPD_TEXT_USER(MFD_TEXT_IND_ASE_CHAFF))
         };
         class CHAFF_qty2 {
             condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_ASE_CHAFF_QTY), 2));
-            color[] = {1,0,0,1};
+            color[] = MPD_COLOUR_RED;
             MPD_TEXT_R(CHAFF, ASE_CM_XL, ASE_CM_Y2, MPD_TEXT_USER(MFD_TEXT_IND_ASE_CHAFF))
+            MPD_STRONG_R(CHAFF, ASE_CM_XL, ASE_CM_Y2, MPD_TEXT_USER(MFD_TEXT_IND_ASE_CHAFF))
             MPD_BOX_R(CHAFF, ASE_CM_XL, ASE_CM_Y2, 8)
         };
         class FLARE_R_qty0 {
@@ -186,13 +190,15 @@ class ase_draw {
         };
         class FLARE_R_qty1 {
             condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_ASE_FLARE_R_QTY), 1));
-            color[] = {1,1,0,1};
+            color[] = MPD_COLOUR_YELLOW;
             MPD_TEXT_L(FLARE_R, ASE_CM_XR, ASE_CM_Y1, MPD_TEXT_USER(MFD_TEXT_IND_ASE_FLARE_R))
+            MPD_STRONG_L(FLARE_R, ASE_CM_XR, ASE_CM_Y1, MPD_TEXT_USER(MFD_TEXT_IND_ASE_FLARE_R))
         };
         class FLARE_R_qty2 {
             condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_ASE_FLARE_R_QTY), 2));
-            color[] = {1,0,0,1};
+            color[] = MPD_COLOUR_RED;
             MPD_TEXT_L(FLARE_R, ASE_CM_XR, ASE_CM_Y1, MPD_TEXT_USER(MFD_TEXT_IND_ASE_FLARE_R))
+            MPD_STRONG_L(FLARE_R, ASE_CM_XR, ASE_CM_Y1, MPD_TEXT_USER(MFD_TEXT_IND_ASE_FLARE_R))
             MPD_BOX_L(FLARE_R, ASE_CM_XR, ASE_CM_Y1, 8)
         };
         MPD_TEXT_L(FL_TOTAL, ASE_CM_XR, ASE_CM_Y1 - 2.4*MPD_TEXT_HEIGHT, MPD_TEXT_USER(MFD_TEXT_IND_ASE_FL_TOTAL))
@@ -486,7 +492,7 @@ class ase_draw {
 
     //Ownship Icon
     class lines_ownshipIcon {
-        color[] = {0,1,1,1};
+        color[] = {__EVAL("0.2*user" + str (MFD_IND_MONO) + "*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("1*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("(1-1*user" + str (MFD_IND_MONO) + ")*(1-user" + str (MFD_IND_DIM) + ")"), 1};
         class Lines {
             type = "line";
             width = 3;
@@ -524,7 +530,7 @@ class ase_draw {
     //Radar jammer transmitting: a filled bolt, in convex pieces
     class polys_rJamBolt {
         condition = C_COND(C_MPD_USER(MFD_IND_ASE_RJAM_XMIT));
-        color[] = {0,1,1,1};
+        color[] = MPD_COLOUR_CYAN;
         class Polygons {
             type = "polygon";
             points[] = {

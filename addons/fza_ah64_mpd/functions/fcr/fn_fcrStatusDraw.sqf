@@ -12,6 +12,7 @@ Parameters:
     _mpdIndex - 0 left MPD, 1 right MPD
     _hadOnly  - (optional, default false) only drive the high action display,
                 for formats that draw none of the other cues (TPM)
+    _state    - (optional) the format's page state. Omitted, RF HO is taken as closed
 
 Returns:
     Nothing
@@ -23,7 +24,7 @@ Author:
 #include "\fza_ah64_controls\headers\wcaConstants.h"
 #include "\fza_ah64_dms\headers\constants.h"
 #include "\fza_ah64_controls\headers\systemConstants.h"
-params ["_heli", "_mpdIndex", ["_hadOnly", false]];
+params ["_heli", "_mpdIndex", ["_hadOnly", false], ["_state", createHashMap]];
 
 private _sight        = [_heli, "fza_ah64_sight"] call fza_fnc_getSeatVariable;
 private _isPilot      = player == driver _heli;
@@ -103,4 +104,6 @@ _cuedLosX = _cuedLosX call CBA_fnc_simplifyAngle180;
 _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_FCR_CUEDLOS_X), _cuedLosX];
 _heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_FCR_CUEDLOS_Y), -_cuedLosY];
 
-[_heli, _mpdIndex, MFD_IND_FCR_ACQ_BOX, MFD_TEXT_IND_FCR_ACQ_SRC] call fza_mpd_fnc_acqDraw;
+if !([_heli, _mpdIndex, _state] call fza_mpd_fnc_fcrRfhoDraw) then {
+    [_heli, _mpdIndex, MFD_IND_FCR_ACQ_BOX, MFD_TEXT_IND_FCR_ACQ_SRC] call fza_mpd_fnc_acqDraw;
+};

@@ -712,6 +712,7 @@
     if (name && document.activeElement !== name) name.value = state.dtc.name;
     markUpload();
     renderModal();
+    if (window.fzaComm) window.fzaComm.render();
   }
 
   // ── The DTC dialog: saves by scope, and the DTC as text ──────────────────
@@ -1036,7 +1037,7 @@
   function bindButtons() {
     on('btnLoadDTC', function () {
       setStatus('Loading...');
-      callSQF('[' + sqfQuotedString(dtcJson()) + '] call fza_mplanner_fnc_dtcStage;');
+      callSQF('[' + sqfLongText(dtcJson()) + '] call fza_mplanner_fnc_dtcStage;');
     });
     on('btnOpenDTCs', function () { openModal(false); });
     on('btnOpenDTC', function () { openModal(true); });
@@ -1044,7 +1045,7 @@
     on('btnSaveDTC', function () {
       var name = state.dtc.name;
       if (!name) { setStatus('Name the DTC first.', true); return; }
-      callSQF('["own",' + sqfQuotedString(name) + ',' + sqfQuotedString(dtcJson()) + '] call fza_mplanner_fnc_dtcSave;');
+      callSQF('["own",' + sqfQuotedString(name) + ',' + sqfLongText(dtcJson()) + '] call fza_mplanner_fnc_dtcSave;');
       setStatus('Saved ' + name + ' (OWN).');
     });
     on('btnReadDTC', function () {
@@ -1062,7 +1063,7 @@
       var name = modalName();
       if (!name) { setStatus('Name the DTC first.', true); return; }
       state.dtc.name = name;
-      callSQF('["mission",' + sqfQuotedString(name) + ',' + sqfQuotedString(dtcJson()) + '] call fza_mplanner_fnc_dtcSave;');
+      callSQF('["mission",' + sqfQuotedString(name) + ',' + sqfLongText(dtcJson()) + '] call fza_mplanner_fnc_dtcSave;');
       setStatus('Pushed ' + name + ' to the mission.');
       render();
     });
@@ -1163,6 +1164,9 @@
         openDtcObject(payload.dtc, 'Downloaded what the aircraft holds.');
         uploaded();
         return;
+      } else if (mode === 'comms') {
+        if (window.fzaComm) window.fzaComm.receiveSaves(payload.comms);
+        return;
       } else if (mode === 'saves') {
         // Only the list of saves, as a full redraw would lose what is being typed
         renderModal();
@@ -1170,6 +1174,10 @@
       }
       changed();
     },
+    // The DTC's communications, for their tab (comm_ui.js)
+    comm: function () { return state.dtc.comm; },
+    setComm: function (comm) { state.dtc.comm = comm; markUpload(); },
+    commChanged: markUpload,
     // Mission DTCs changed while their window is open
     savesChanged: function (key) {
       if (key === 'fza_mplanner_dtc_mission' && modalOpen()) callSQF('["saves"] call fza_mplanner_fnc_dtcSeed;');
@@ -1177,6 +1185,7 @@
     // ESC: the DTC dialog, then the map's menu, a row being dragged, a drawing in progress, go before anything else
     escape: function () {
       if (modalOpen()) { closeModal(); return true; }
+      if (window.fzaComm && window.fzaComm.escape()) return true;
       if (closeMenu()) return true;
       if (drag && !drag.map) { drag = null; ghost(null); return true; }
       return cancelTool();

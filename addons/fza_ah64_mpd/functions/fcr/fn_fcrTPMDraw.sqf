@@ -93,6 +93,9 @@ if (_obsStamp != _seenStamp || { diag_tickTime - _seenTick > 1 } || { (_members 
     _obsPart = ',"obstacles":' + (_heli getVariable ["fza_ah64_fcrTPMObsJson", "[]"]);
 };
 
-private _json = format ['{%1%2}', _members, _obsPart];
+// With MONO the page's filter (fza_mpd_fnc_viewHtmlLook) brightens greys, which would run the levels together; green keeps its shade
+private _mono = ((_heli getVariable ["fza_mpd_looks", []]) param [_mpdIndex, [1, false]]) # 1;
+private _tint = ["[1,1,1]", "[0,1,0]"] select _mono;
+private _json = format ['{%1%2,"tint":%3}', _members, _obsPart, _tint];
 
 [_ctrl, "fzaFCRTpm.update", _json] call fza_mpd_fnc_htmlPush;

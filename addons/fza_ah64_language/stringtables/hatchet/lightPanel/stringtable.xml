@@ -1,40 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="FZA">
     <Package name="AH64">
-        <Key ID="STR_FZA_AH64_ANTI_COLLISION_OFF">
-            <Original>ANTI-COLLISION OFF</Original>
-            <English>ANTI-COLLISION OFF</English>
-            <Czech>ANTICOLLIZNÍ REŽIM VYPNUT</Czech>
-            <French>ANTI-COLLISION DÉSACTIVÉ</French>
-            <Spanish>ANTI-COLISIÓN DESACTIVADO</Spanish>
-            <Italian>ANTI-COLLISIONE DISATTIVO</Italian>
-            <Polish>ANTI-KOLIZJA WYŁĄCZONE</Polish>
-            <Portuguese>ANTI-COLISÃO DESATIVADO</Portuguese>
-            <Russian>ПРОТИВОСТОЛКНОВЕНИЕ ОТКЛЮЧЕНО</Russian>
-            <German>ANTI-KOLLISION AUS</German>
-            <Korean>충돌방지 비활성화</Korean>
-            <Japanese>衝突回避オフ</Japanese>
-            <Chinesesimp>防碰撞禁用</Chinesesimp>
-            <Turkish>ANTİ-ÇARPıŞMA KAPAL</Turkish>
-            <Dutch>ANTICOLLISIE UIT</Dutch>
-        </Key>
-        <Key ID="STR_FZA_AH64_ANTI_COLLISION_ON">
-            <Original>ANTI-COLLISION ON</Original>
-            <English>ANTI-COLLISION ON</English>
-            <Czech>ANTICOLLIZNÍ REŽIM ZAPNUT</Czech>
-            <French>ANTI-COLLISION ACTIVÉ</French>
-            <Spanish>ANTI-COLISIÓN ACTIVADO</Spanish>
-            <Italian>ANTI-COLLISIONE ATTIVO</Italian>
-            <Polish>ANTI-KOLIZJA WŁĄCZONE</Polish>
-            <Portuguese>ANTI-COLISÃO ATIVADO</Portuguese>
-            <Russian>ПРОТИВОСТОЛКНОВЕНИЕ ВКЛЮЧЕНО</Russian>
-            <German>ANTI-KOLLISION AN</German>
-            <Korean>충돌방지 활성화</Korean>
-            <Japanese>衝突回避オン</Japanese>
-            <Chinesesimp>防碰撞启用</Chinesesimp>
-            <Turkish>ANTİ-ÇARPıŞMA AÇIK</Turkish>
-            <Dutch>ANTICOLLISIE AAN</Dutch>
-        </Key>
         <Key ID="STR_FZA_AH64_LIGHTING">
             <Original>LIGHTING</Original>
             <English>LIGHTING</English>
@@ -85,6 +51,193 @@
             <Chinesesimp>切换泛光灯</Chinesesimp>
             <Turkish>SEL IŞIK AÇKAPA</Turkish>
             <Dutch>ZOEKMACHT AAN/UIT</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_EXT_LT_ANTI_COL">
+            <Original>EXT LT: ANTI COL</Original>
+            <English>EXT LT: ANTI COL</English>
+            <Czech>EXT LT: ANTI COL</Czech>
+            <French>EXT LT: ANTI COL</French>
+            <Spanish>EXT LT: ANTI COL</Spanish>
+            <Italian>EXT LT: ANTI COL</Italian>
+            <Polish>EXT LT: ANTI COL</Polish>
+            <Portuguese>EXT LT: ANTI COL</Portuguese>
+            <Russian>EXT LT: ANTI COL</Russian>
+            <German>EXT LT: ANTI COL</German>
+            <Korean>EXT LT: ANTI COL</Korean>
+            <Japanese>EXT LT: ANTI COL</Japanese>
+            <Chinesesimp>EXT LT: ANTI COL</Chinesesimp>
+            <Turkish>EXT LT: ANTI COL</Turkish>
+            <Dutch>EXT LT: ANTI COL</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_EXT_LT_FORM">
+            <Original>EXT LT: FORM</Original>
+            <English>EXT LT: FORM</English>
+            <Czech>EXT LT: FORM</Czech>
+            <French>EXT LT: FORM</French>
+            <Spanish>EXT LT: FORM</Spanish>
+            <Italian>EXT LT: FORM</Italian>
+            <Polish>EXT LT: FORM</Polish>
+            <Portuguese>EXT LT: FORM</Portuguese>
+            <Russian>EXT LT: FORM</Russian>
+            <German>EXT LT: FORM</German>
+            <Korean>EXT LT: FORM</Korean>
+            <Japanese>EXT LT: FORM</Japanese>
+            <Chinesesimp>EXT LT: FORM</Chinesesimp>
+            <Turkish>EXT LT: FORM</Turkish>
+            <Dutch>EXT LT: FORM</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_EXT_LT_NAV">
+            <Original>EXT LT: NAV</Original>
+            <English>EXT LT: NAV</English>
+            <Czech>EXT LT: NAV</Czech>
+            <French>EXT LT: NAV</French>
+            <Spanish>EXT LT: NAV</Spanish>
+            <Italian>EXT LT: NAV</Italian>
+            <Polish>EXT LT: NAV</Polish>
+            <Portuguese>EXT LT: NAV</Portuguese>
+            <Russian>EXT LT: NAV</Russian>
+            <German>EXT LT: NAV</German>
+            <Korean>EXT LT: NAV</Korean>
+            <Japanese>EXT LT: NAV</Japanese>
+            <Chinesesimp>EXT LT: NAV</Chinesesimp>
+            <Turkish>EXT LT: NAV</Turkish>
+            <Dutch>EXT LT: NAV</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_INTR_LT_FLOOD">
+            <Original>INTR LT: FLOOD</Original>
+            <English>INTR LT: FLOOD</English>
+            <Czech>INTR LT: FLOOD</Czech>
+            <French>INTR LT: FLOOD</French>
+            <Spanish>INTR LT: FLOOD</Spanish>
+            <Italian>INTR LT: FLOOD</Italian>
+            <Polish>INTR LT: FLOOD</Polish>
+            <Portuguese>INTR LT: FLOOD</Portuguese>
+            <Russian>INTR LT: FLOOD</Russian>
+            <German>INTR LT: FLOOD</German>
+            <Korean>INTR LT: FLOOD</Korean>
+            <Japanese>INTR LT: FLOOD</Japanese>
+            <Chinesesimp>INTR LT: FLOOD</Chinesesimp>
+            <Turkish>INTR LT: FLOOD</Turkish>
+            <Dutch>INTR LT: FLOOD</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_INTR_LT_PRIMARY">
+            <Original>INTR LT: PRIMARY</Original>
+            <English>INTR LT: PRIMARY</English>
+            <Czech>INTR LT: PRIMARY</Czech>
+            <French>INTR LT: PRIMARY</French>
+            <Spanish>INTR LT: PRIMARY</Spanish>
+            <Italian>INTR LT: PRIMARY</Italian>
+            <Polish>INTR LT: PRIMARY</Polish>
+            <Portuguese>INTR LT: PRIMARY</Portuguese>
+            <Russian>INTR LT: PRIMARY</Russian>
+            <German>INTR LT: PRIMARY</German>
+            <Korean>INTR LT: PRIMARY</Korean>
+            <Japanese>INTR LT: PRIMARY</Japanese>
+            <Chinesesimp>INTR LT: PRIMARY</Chinesesimp>
+            <Turkish>INTR LT: PRIMARY</Turkish>
+            <Dutch>INTR LT: PRIMARY</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_INTR_LT_STBY_INST">
+            <Original>INTR LT: STBY INST</Original>
+            <English>INTR LT: STBY INST</English>
+            <Czech>INTR LT: STBY INST</Czech>
+            <French>INTR LT: STBY INST</French>
+            <Spanish>INTR LT: STBY INST</Spanish>
+            <Italian>INTR LT: STBY INST</Italian>
+            <Polish>INTR LT: STBY INST</Polish>
+            <Portuguese>INTR LT: STBY INST</Portuguese>
+            <Russian>INTR LT: STBY INST</Russian>
+            <German>INTR LT: STBY INST</German>
+            <Korean>INTR LT: STBY INST</Korean>
+            <Japanese>INTR LT: STBY INST</Japanese>
+            <Chinesesimp>INTR LT: STBY INST</Chinesesimp>
+            <Turkish>INTR LT: STBY INST</Turkish>
+            <Dutch>INTR LT: STBY INST</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_LEVER_BRT">
+            <Original>BRT</Original>
+            <English>BRT</English>
+            <Czech>BRT</Czech>
+            <French>BRT</French>
+            <Spanish>BRT</Spanish>
+            <Italian>BRT</Italian>
+            <Polish>BRT</Polish>
+            <Portuguese>BRT</Portuguese>
+            <Russian>BRT</Russian>
+            <German>BRT</German>
+            <Korean>BRT</Korean>
+            <Japanese>BRT</Japanese>
+            <Chinesesimp>BRT</Chinesesimp>
+            <Turkish>BRT</Turkish>
+            <Dutch>BRT</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_LEVER_DIM">
+            <Original>DIM</Original>
+            <English>DIM</English>
+            <Czech>DIM</Czech>
+            <French>DIM</French>
+            <Spanish>DIM</Spanish>
+            <Italian>DIM</Italian>
+            <Polish>DIM</Polish>
+            <Portuguese>DIM</Portuguese>
+            <Russian>DIM</Russian>
+            <German>DIM</German>
+            <Korean>DIM</Korean>
+            <Japanese>DIM</Japanese>
+            <Chinesesimp>DIM</Chinesesimp>
+            <Turkish>DIM</Turkish>
+            <Dutch>DIM</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_LEVER_OFF">
+            <Original>OFF</Original>
+            <English>OFF</English>
+            <Czech>OFF</Czech>
+            <French>OFF</French>
+            <Spanish>OFF</Spanish>
+            <Italian>OFF</Italian>
+            <Polish>OFF</Polish>
+            <Portuguese>OFF</Portuguese>
+            <Russian>OFF</Russian>
+            <German>OFF</German>
+            <Korean>OFF</Korean>
+            <Japanese>OFF</Japanese>
+            <Chinesesimp>OFF</Chinesesimp>
+            <Turkish>OFF</Turkish>
+            <Dutch>OFF</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_LEVER_RED">
+            <Original>RED</Original>
+            <English>RED</English>
+            <Czech>RED</Czech>
+            <French>RED</French>
+            <Spanish>RED</Spanish>
+            <Italian>RED</Italian>
+            <Polish>RED</Polish>
+            <Portuguese>RED</Portuguese>
+            <Russian>RED</Russian>
+            <German>RED</German>
+            <Korean>RED</Korean>
+            <Japanese>RED</Japanese>
+            <Chinesesimp>RED</Chinesesimp>
+            <Turkish>RED</Turkish>
+            <Dutch>RED</Dutch>
+        </Key>
+        <Key ID="STR_FZA_AH64_LEVER_WHT">
+            <Original>WHT</Original>
+            <English>WHT</English>
+            <Czech>WHT</Czech>
+            <French>WHT</French>
+            <Spanish>WHT</Spanish>
+            <Italian>WHT</Italian>
+            <Polish>WHT</Polish>
+            <Portuguese>WHT</Portuguese>
+            <Russian>WHT</Russian>
+            <German>WHT</German>
+            <Korean>WHT</Korean>
+            <Japanese>WHT</Japanese>
+            <Chinesesimp>WHT</Chinesesimp>
+            <Turkish>WHT</Turkish>
+            <Dutch>WHT</Dutch>
         </Key>
     </Package>
 </Project>

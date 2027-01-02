@@ -14,9 +14,10 @@ class CfgFunctions
         class functions {
             file = "\fza_ah64_light\functions";
             class controller {RECOMPILE_FLAG;};
+            class flashlight {RECOMPILE_FLAG;};
             class handleControl {RECOMPILE_FLAG;};
             class init {RECOMPILE_FLAG;};
-            class setFloodLight {RECOMPILE_FLAG;};
+            class lamps {RECOMPILE_FLAG;};
         };
     };
 };

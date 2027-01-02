@@ -26,7 +26,7 @@ private _heli = vehicle _shooter;
 
 private _seekerAngle = getNumber (configFile >> "CfgAmmo" >> "fza_agm114l" >> "ace_missileguidance" >> "seekerAngle");
 
-_heli getVariable "fza_ah64_fcrNts" params ["_targObj", "_targPos", "_fcrData"];
+_heli getVariable "fza_ah64_fcrNts" params ["_targObj", "_targPos", "_fcrData", ["_handedOver", -1]];
 
 private _handoffSource = "FCR";
 // The sight of the crew station firing the missiles, which may not be this machine's
@@ -78,7 +78,8 @@ if (_targPos isNotEqualTo [0, 0, 0]) then {
     // An FCR position is as old as the scan that made it
     private _dataAge = 0;
     if (_handoffSource == "FCR") then {
-        private _scanTime = (_heli getVariable ["fza_ah64_fcrLastScan", []]) param [2, 0];
+        // or, handed over by another aircraft, as that one's
+        private _scanTime = if (_handedOver >= 0) then {_handedOver} else {(_heli getVariable ["fza_ah64_fcrLastScan", []]) param [2, 0]};
         if (_scanTime > 0) then {_dataAge = ((CBA_missionTime - _scanTime) max 0) min ARH_MOVER_DATA_MAX_AGE};
     };
     _calculatedSearchPos = _targPos vectorAdd (_targVel vectorMultiply (_dataAge + _timeToSearch));

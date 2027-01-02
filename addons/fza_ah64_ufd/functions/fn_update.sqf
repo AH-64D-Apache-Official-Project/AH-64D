@@ -90,39 +90,14 @@ if (_battBusOn || _dcBusOn) then {
         ]];
     };
 
-    if (isClass(configFile >> "cfgPatches" >> "acre_main") && {[_heli] call acre_api_fnc_areVehicleRacksInitialized}) then { //ACRE compatibility
-        private _ptts = [] call acre_api_fnc_getMultiPushToTalkAssignment;
-        private _racks = [_heli] call acre_api_fnc_getVehicleRacks;
-        private _radios = _racks apply {[_x] call acre_api_fnc_getMountedRackRadio};
-        private _radioNames = ["VH", "UH", "F1", "F2"];
-        private _radioOther = ["     L1", "C3   L2", "C5 H T1", "C2   L3"];
-        {
-            private _radio = _x;
-            private _radioBase = [_x] call acre_api_fnc_getBaseRadio;
-            private _radioChannel =  [_x] call acre_api_fnc_getRadioChannel;
-            private _radioPreset = [_x] call acre_api_fnc_getPreset;
-            private _ptt = _ptts findIf {_x == _radio};
-            private _transmit = if (_ptt == -1 || _ptt >= 3) then {"<"} else {str (_ptt+1)};
-            private _radioName = _radioNames # _forEachIndex;
-            private _frequencyTX = ([_radio, "getCurrentChannelData"] call acre_sys_data_fnc_dataEvent) getVariable "frequencyTx";
-            private _label = [_radioBase, "default", _radioChannel, "label"] call acre_api_fnc_getPresetChannelField;
-            if (isNil "_label") then {_label = "     "};
-            private _frequencyTXOut = [[_frequencyTX, 0, 3, false] call CBA_fnc_formatNumber, 7] call fza_fnc_padString;
-            private _radioChannelOut = [str _radioChannel, 6] call fza_fnc_padString;
-            private _labelOut = [_label select [0, 5], 5] call fza_fnc_padString;
-            _heli setUserMFDText [MFD_TEXT_IND_UFDTEXT0 + 5 + _forEachIndex, format["%1-%2 %3* %4 %5 %6 "
-                ,_transmit, _radioName, _frequencyTXOut, _labelOut, _radioOther # _forEachIndex, _radioChannel
-            ]];
-        } forEach _radios;
-    } else {
-        private _labelNames = profileNamespace getVariable ["fza_ah64_ufd_labels", ["GLBL-", "SIDE-", "-CMD-", "GROUP"]];
-        private _activeChan = [".>", "<."] select (driver _heli == player);
-        private _currentChan = currentChannel;
-        _heli setUserMFDText [5, format["%1VH 139.500* %2      L1 149.500",["..", _activeChan] select (_currentChan == 0) , [_labelNames#0, "-----"] call fza_fnc_padString]];
-        _heli setUserMFDText [6, format["%1UH 240.500* %2 C3   L2 249.500",["..", _activeChan] select (_currentChan == 1) , [_labelNames#1, "-----"] call fza_fnc_padString]];
-        _heli setUserMFDText [7, format["%1F1  39.075  %2 C5 H T1  45.500",["..", _activeChan] select (_currentChan == 2) , [_labelNames#2, "-----"] call fza_fnc_padString]];
-        _heli setUserMFDText [8, format["%1F2  49.500  %2 C2   L3  69.525",["..", _activeChan] select (_currentChan == 3) , [_labelNames#3, "-----"] call fza_fnc_padString]];
-    };
+    {
+        _x params ["_text", "_marks"];
+        _heli setUserMFDText [MFD_TEXT_IND_UFDTEXT0 + 5 + _forEachIndex, _text];
+        _heli setUserMFDValue [MFD_IND_UFD_RADIO + _forEachIndex, [0, _marks] select (_bootRows >= 6 + _forEachIndex)];
+    } forEach (_heli getVariable ["fza_comms_ufd", []]);
+    // A radio's row once it has loaded
+    (_heli getVariable ["fza_comms_ufdIdm", [-1, -1]]) apply {[0, _x + 1] select (_bootRows >= 6 + _x)} params ["_ownIdm", "_otherIdm"];
+    _heli setUserMFDValue [MFD_IND_UFD_IDM, 5 * _ownIdm + _otherIdm];
 
     private _pylonMagazines  = getPylonMagazines _heli;
     private _numExtTanks     = 0;

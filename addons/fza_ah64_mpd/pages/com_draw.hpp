@@ -1,0 +1,286 @@
+#include "com\common.hpp"
+
+#define COM_SUB(num) C_EQ(C_MPD_USER(MFD_IND_COM_SUBPAGE), num)
+#define COM_CNV_Y 0.66
+#define COM_UTIL_B(name, posX, label, value) class name { \
+    MPD_BOX_BAR_B(Bar, posX, MPD_POS_BUTTON_B_Y) \
+    MPD_TEXT_C(Label, posX, COM_B_LINE_1, MPD_TEXT_STATIC(label)) \
+    MPD_TEXT_C(Value, posX, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC(value)) \
+};
+#define COM_GUARD_X ((MPD_POS_BUTTON_TB_2_X + MPD_POS_BUTTON_TB_3_X) / 2)
+#define COM_GUARD_Y (MPD_POS_BUTTON_B_Y - 0.0225)
+#define COM_GUARD_L (MPD_POS_BUTTON_TB_2_X - 1.5 * MPD_TEXT_WIDTH - 0.022)
+#define COM_GUARD_R (MPD_POS_BUTTON_TB_3_X + 1.5 * MPD_TEXT_WIDTH + 0.022)
+
+class NotDir {
+    condition = C_COND(C_NOT(COM_SUB(COM_SUB_DIR)));
+    //T1
+    MPD_ARROW_C(MSG_SEND, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_T_Y, 4)
+    MPD_TEXT_C(MSG_SEND1, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_T_Y, MPD_TEXT_STATIC("MSG"))
+    MPD_TEXT_C(MSG_SEND2, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_T_Y + MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("SEND"))
+};
+//T2
+COM_BARRED_PAGE_T(SOI, MPD_POS_BUTTON_TB_2_X, "SOI", 3)
+
+class PresetSelected {
+    condition = C_COND(C_AND(C_MORE(C_MPD_USER(MFD_IND_COM_SELECTED), 0.5), C_NOT(COM_SUB(COM_SUB_DIR))));
+    #include "com\tune.hpp"
+    //B6
+    MPD_ARROW_C(NET, MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_B_Y, 3)
+    MPD_TEXT_C(NET, MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("NET"))
+};
+class PresetNotSelected {
+    condition = C_COND(C_AND(C_LESS(C_MPD_USER(MFD_IND_COM_SELECTED), 0.5), C_NOT(COM_SUB(COM_SUB_DIR))));
+    //T3 to T5
+    COM_BARRED_PAGE_T(SINC, MPD_POS_BUTTON_TB_3_X, "SINC", 4)
+    COM_BARRED_PAGE_T(HQ2, MPD_POS_BUTTON_TB_4_X, "HQ2", 3)
+    COM_BARRED_PAGE_T(XPNDR, MPD_POS_BUTTON_TB_5_X, "XPNDR", 5)
+    //T6
+    class UtilPage {
+        condition = C_COND(C_NOT(COM_SUB(COM_SUB_UTIL)));
+        MPD_ARROW_C(UTIL, MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_T_Y, 4)
+        MPD_TEXT_C(UTIL, MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_T_Y, MPD_TEXT_STATIC("UTIL"))
+    };
+};
+class NotUtil {
+    condition = C_COND(C_NOT(COM_SUB(COM_SUB_UTIL)));
+    //B1
+    MPD_TEXT_C(COM, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("COM"))
+};
+
+class PresetsOrDir {
+    condition = C_COND(C_OR(COM_SUB(COM_SUB_PRESETS), COM_SUB(COM_SUB_DIR)));
+    #include "com\window.hpp"
+    //L6, in the place of XPNDR MASTER
+    class PresetDir {
+        condition = C_COND(C_MPD_USER(MFD_IND_COM_PRESET_DIR));
+        MPD_ARROW_R(PRESET_DIR, MPD_POS_BUTTON_L_X, COM_CELL_LINE_1(MPD_POS_BUTTON_LR_6_Y), 6)
+        MPD_TEXT_R(PRESET_DIR1, MPD_POS_BUTTON_L_X, COM_CELL_LINE_1(MPD_POS_BUTTON_LR_6_Y), MPD_TEXT_STATIC("PRESET"))
+        MPD_TEXT_R(PRESET_DIR2, MPD_POS_BUTTON_L_X, COM_CELL_LINE_2(MPD_POS_BUTTON_LR_6_Y), MPD_TEXT_STATIC("DIR"))
+    };
+};
+
+class Dir {
+    condition = C_COND(COM_SUB(COM_SUB_DIR));
+    //L6
+    COM_BOX_TWO_C(PRESET_DIR_Box, (MPD_POS_BUTTON_L_X + 3 * MPD_TEXT_WIDTH), COM_CELL_LINE_1(MPD_POS_BUTTON_LR_6_Y), COM_CELL_LINE_2(MPD_POS_BUTTON_LR_6_Y), 6)
+    class Chosen {
+        condition = C_COND(C_MPD_USER(MFD_IND_COM_TEAM));
+        class MembersBox {
+            type = "line";
+            width = 3;
+            points[] = {
+                MPD_POINTS_BOX("Null", (0.5 - 5.2 * MPD_TEXT_WIDTH), 0.455, (10.4 * MPD_TEXT_WIDTH), MPD_TEXT_HEIGHT)
+            };
+        };
+        MPD_TEXT_C(Members, 0.5, 0.455, MPD_TEXT_USER(MFD_TEXT_IND_COM_MEMBERS))
+        //T5
+        class Store {
+            condition = C_COND(C_NOT(C_MPD_USER(MFD_IND_COM_STORE)));
+            color[] = MPD_COLOUR_WHITE;
+            MPD_TEXT_C(REPLACE, MPD_POS_BUTTON_TB_5_X, MPD_POS_BUTTON_T_Y, MPD_TEXT_STATIC("REPLACE"))
+        };
+    };
+    class Replacing {
+        condition = C_COND(C_MPD_USER(MFD_IND_COM_STORE));
+        MPD_TEXT_C(REPLACE, MPD_POS_BUTTON_TB_5_X, MPD_POS_BUTTON_T_Y, MPD_TEXT_STATIC("REPLACE"))
+        MPD_BOX_C(REPLACE, MPD_POS_BUTTON_TB_5_X, MPD_POS_BUTTON_T_Y, 7)
+        COM_ABOVE(Replace, "REPLACE")
+        //L1 to L5, R1 to R5: the presets, one of which it takes the place of
+        COM_PRESET_PLACE_L(1, MPD_POS_BUTTON_LR_1_Y)
+        COM_PRESET_PLACE_L(2, MPD_POS_BUTTON_LR_2_Y)
+        COM_PRESET_PLACE_L(3, MPD_POS_BUTTON_LR_3_Y)
+        COM_PRESET_PLACE_L(4, MPD_POS_BUTTON_LR_4_Y)
+        COM_PRESET_PLACE_L(5, MPD_POS_BUTTON_LR_5_Y)
+        COM_PRESET_PLACE_R(7, MPD_POS_BUTTON_LR_1_Y)
+        COM_PRESET_PLACE_R(8, MPD_POS_BUTTON_LR_2_Y)
+        COM_PRESET_PLACE_R(9, MPD_POS_BUTTON_LR_3_Y)
+        COM_PRESET_PLACE_R(10, MPD_POS_BUTTON_LR_4_Y)
+        COM_PRESET_PLACE_R(11, MPD_POS_BUTTON_LR_5_Y)
+    };
+    class NotReplacing {
+        condition = C_COND(C_NOT(C_MPD_USER(MFD_IND_COM_STORE)));
+        //T1
+        MPD_BOX_BAR_T(DAY, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_T_Y)
+        MPD_TEXT_C(DAY, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_T_Y, MPD_TEXT_STATIC("DAY"))
+        MPD_TEXT_C(DAY_Value, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_T_Y + MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("1"))
+        MPD_BOX_C(DAY_Value, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_T_Y + MPD_TEXT_HEIGHT, 1)
+        //L1 to L5, R1 to R5
+        COM_CELL_L(1, MPD_POS_BUTTON_LR_1_Y)
+        COM_CELL_L(2, MPD_POS_BUTTON_LR_2_Y)
+        COM_CELL_L(3, MPD_POS_BUTTON_LR_3_Y)
+        COM_CELL_L(4, MPD_POS_BUTTON_LR_4_Y)
+        COM_CELL_L(5, MPD_POS_BUTTON_LR_5_Y)
+        COM_CELL_R(7, MPD_POS_BUTTON_LR_1_Y)
+        COM_CELL_R(8, MPD_POS_BUTTON_LR_2_Y)
+        COM_CELL_R(9, MPD_POS_BUTTON_LR_3_Y)
+        COM_CELL_R(10, MPD_POS_BUTTON_LR_4_Y)
+        COM_CELL_R(11, MPD_POS_BUTTON_LR_5_Y)
+        #include "com\search.hpp"
+    };
+    #include "com\paged.hpp"
+};
+
+class Presets {
+    condition = C_COND(COM_SUB(COM_SUB_PRESETS));
+    MPD_BOX_C(COM, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_B_Y, 3)
+
+    #include "com\callsign.hpp"
+    //L1 to L5, R1 to R5
+    COM_PRESET_L(1, MPD_POS_BUTTON_LR_1_Y)
+    COM_PRESET_L(2, MPD_POS_BUTTON_LR_2_Y)
+    COM_PRESET_L(3, MPD_POS_BUTTON_LR_3_Y)
+    COM_PRESET_L(4, MPD_POS_BUTTON_LR_4_Y)
+    COM_PRESET_L(5, MPD_POS_BUTTON_LR_5_Y)
+    COM_PRESET_R(7, MPD_POS_BUTTON_LR_1_Y)
+    COM_PRESET_R(8, MPD_POS_BUTTON_LR_2_Y)
+    COM_PRESET_R(9, MPD_POS_BUTTON_LR_3_Y)
+    COM_PRESET_R(10, MPD_POS_BUTTON_LR_4_Y)
+    COM_PRESET_R(11, MPD_POS_BUTTON_LR_5_Y)
+
+    //L6
+    class NoPresetDir {
+        condition = C_COND(C_NOT(C_MPD_USER(MFD_IND_COM_PRESET_DIR)));
+        COM_BARRED_L(XPNDR_MASTER, MPD_POS_BUTTON_LR_6_Y, "XPNDR MASTER", "NORM")
+    };
+
+    //B2, B3, with a bracket over them broken round the label
+    class GuardBracket {
+        type = "line";
+        width = 2;
+        points[] = {
+            {{COM_GUARD_L, MPD_POS_BUTTON_B_Y + 0.04}, 1},
+            {{COM_GUARD_L, COM_GUARD_Y}, 1},
+            {{COM_GUARD_X - 2.5 * MPD_TEXT_WIDTH - 0.005, COM_GUARD_Y}, 1}, {},
+            {{COM_GUARD_X + 2.5 * MPD_TEXT_WIDTH + 0.005, COM_GUARD_Y}, 1},
+            {{COM_GUARD_R, COM_GUARD_Y}, 1},
+            {{COM_GUARD_R, MPD_POS_BUTTON_B_Y + 0.04}, 1}
+        };
+    };
+    MPD_TEXT_C(GUARD, COM_GUARD_X, COM_GUARD_Y - 0.5 * MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("GUARD"))
+    MPD_TEXT_C(GUARD_VHF, MPD_POS_BUTTON_TB_2_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("VHF"))
+    MPD_TEXT_C(GUARD_UHF, MPD_POS_BUTTON_TB_3_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("UHF"))
+    class GuardVhf {
+        condition = C_COND(C_MPD_USER(MFD_IND_COM_GUARD_VHF));
+        MPD_BOX_C(GUARD_VHF, MPD_POS_BUTTON_TB_2_X, MPD_POS_BUTTON_B_Y, 3)
+    };
+    class GuardUhf {
+        condition = C_COND(C_MPD_USER(MFD_IND_COM_GUARD_UHF));
+        MPD_BOX_C(GUARD_UHF, MPD_POS_BUTTON_TB_3_X, MPD_POS_BUTTON_B_Y, 3)
+    };
+    //B4
+    COM_BARRED_PAGE_B(ATHS, MPD_POS_BUTTON_TB_4_X, "ATHS", 4)
+    //B5
+    MPD_ARROW_C(MSG_REC, MPD_POS_BUTTON_TB_5_X, COM_B_LINE_1, 3)
+    MPD_TEXT_C(MSG_REC1, MPD_POS_BUTTON_TB_5_X, COM_B_LINE_1, MPD_TEXT_STATIC("MSG"))
+    MPD_TEXT_C(MSG_REC2, MPD_POS_BUTTON_TB_5_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("REC"))
+};
+
+class PresetsOrMan {
+    condition = C_COND(C_OR(COM_SUB(COM_SUB_PRESETS), COM_SUB(COM_SUB_MAN)));
+    //R6
+    MPD_ARROW_L(MAN, MPD_POS_BUTTON_R_X, MPD_POS_BUTTON_LR_6_Y, 3)
+    MPD_TEXT_L(MAN, MPD_POS_BUTTON_R_X, MPD_POS_BUTTON_LR_6_Y, MPD_TEXT_STATIC("MAN"))
+};
+
+class Man {
+    condition = C_COND(COM_SUB(COM_SUB_MAN));
+    MPD_BOX_TALL_L(MAN, MPD_POS_BUTTON_R_X, MPD_POS_BUTTON_LR_6_Y, 3)
+
+    //R1 to R4
+    COM_FIELD_R(VHF, 7, MPD_POS_BUTTON_LR_1_Y, "VHF FREQ>")
+    COM_FIELD_R(UHF, 8, MPD_POS_BUTTON_LR_2_Y, "UHF FREQ>")
+    COM_FIELD_R(FM1, 9, MPD_POS_BUTTON_LR_3_Y, "FM1 FREQ>")
+    COM_FIELD_R(FM2, 10, MPD_POS_BUTTON_LR_4_Y, "FM2 FREQ>")
+};
+
+class Util {
+    condition = C_COND(COM_SUB(COM_SUB_UTIL));
+    //B1
+    MPD_ARROW_C(UTIL, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_B_Y, 4)
+    MPD_BOX_TALL_C(UTIL, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_B_Y, 4)
+    MPD_TEXT_C(UTIL, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("UTIL"))
+
+    //L1 to L3
+    COM_BARRED_BOX_L(UHF_MODE, MPD_POS_BUTTON_LR_1_Y, "UHF MODE", "PLAIN", 5)
+    COM_BARRED_BOX_L(FM1_MODE, MPD_POS_BUTTON_LR_2_Y, "FM1 MODE", "PLAIN", 5)
+    COM_BARRED_BOX_L(FM2_MODE, MPD_POS_BUTTON_LR_3_Y, "FM2 MODE", "PLAIN", 5)
+    //L4 to L6
+    COM_BARRED_L(UHF_CNV, MPD_POS_BUTTON_LR_4_Y, "UHF>", "1")
+    COM_BARRED_L(FM1_CNV, MPD_POS_BUTTON_LR_5_Y, "FM1>", "1")
+    COM_BARRED_L(FM2_CNV, MPD_POS_BUTTON_LR_6_Y, "FM2>", "1")
+    class Cnv {
+        type = "line";
+        width = 3;
+        points[] = {
+            {{0.02, 0.510}, 1},
+            {{0.15, 0.510}, 1},
+            {{0.15, COM_CNV_Y - MPD_TEXT_HEIGHT}, 1},
+            {},
+            {{0.15, COM_CNV_Y + 2 * MPD_TEXT_HEIGHT + 0.005}, 1},
+            {{0.15, 0.853}, 1},
+            {{0.02, 0.853}, 1}
+        };
+    };
+    MPD_TEXT_C(CnvChar1, 0.15, COM_CNV_Y - MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("C"))
+    MPD_TEXT_C(CnvChar2, 0.15, COM_CNV_Y, MPD_TEXT_STATIC("N"))
+    MPD_TEXT_C(CnvChar3, 0.15, COM_CNV_Y + MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("V"))
+
+    class Closed {
+        condition = C_COND(C_NOT(C_MPD_USER(MFD_IND_COM_OPTIONS)));
+        //R1 to R4
+        COM_BARRED_BOX_R(HQ_MODE, MPD_POS_BUTTON_LR_1_Y, "HQ MODE", "SC", 2)
+        COM_BARRED_BOX_R(SINC1, MPD_POS_BUTTON_LR_2_Y, "SINC 1 MODE", "SC", 2)
+        COM_BARRED_BOX_R(SINC2, MPD_POS_BUTTON_LR_3_Y, "SINC 2 MODE", "SC", 2)
+        MPD_BOX_BAR_L(UHF_GUARD, MPD_POS_BUTTON_R_X, MPD_POS_BUTTON_LR_4_Y)
+        MPD_TEXT_L(UHF_GUARD, MPD_POS_BUTTON_R_X - MPD_TEXT_WIDTH, MPD_POS_BUTTON_LR_4_Y, MPD_TEXT_STATIC("UHF GUARD RECEIVER"))
+        class GuardReceiver {
+            type = "line";
+            width = 3;
+            points[] = {COM_CIRCLE((MPD_POS_BUTTON_R_X - 0.3 * MPD_TEXT_WIDTH), (MPD_POS_BUTTON_LR_4_Y + 0.5 * MPD_TEXT_HEIGHT))};
+        };
+        //R5
+        MPD_TEXT_L(IFM_Label, MPD_POS_BUTTON_R_X, COM_CELL_LINE_1(MPD_POS_BUTTON_LR_5_Y), MPD_TEXT_STATIC("FM1 IFM"))
+        MPD_TEXT_L(IFM,       MPD_POS_BUTTON_R_X, COM_CELL_LINE_2(MPD_POS_BUTTON_LR_5_Y), MPD_TEXT_USER(MFD_TEXT_IND_COM_CELL + 21))
+        MPD_BOX_L(IFM,        MPD_POS_BUTTON_R_X, COM_CELL_LINE_2(MPD_POS_BUTTON_LR_5_Y), 4)
+    };
+    class Ifm {
+        condition = C_COND(C_MPD_USER(MFD_IND_COM_OPTIONS));
+        class Bracket {
+            type = "line";
+            width = 3;
+            points[] = {
+                {{0.98, 0.285}, 1},
+                {{0.84, 0.285}, 1},
+                {{0.84, 0.735}, 1},
+                {{0.98, 0.735}, 1}
+            };
+        };
+        MPD_TEXT(Ifm_Label, "Null", 0.825, 0.49, align = "left"; MPD_TEXT_STATIC("FM1 IFM"))
+        COM_OPTION_R(1, MPD_POS_BUTTON_LR_2_Y, "HIGH", 4)
+        COM_OPTION_R(2, MPD_POS_BUTTON_LR_3_Y, "NORM", 4)
+        COM_OPTION_R(3, MPD_POS_BUTTON_LR_4_Y, "LOW", 3)
+        COM_OPTION_R(4, MPD_POS_BUTTON_LR_5_Y, "OFF", 3)
+    };
+    //R6
+    COM_BARRED_BOX_R(SOI_DAY, MPD_POS_BUTTON_LR_6_Y, "SOI DAY", "1", 1)
+
+    //B2 to B5
+    COM_UTIL_B(WIDTH_VHF, MPD_POS_BUTTON_TB_2_X, "VHF", "NB")
+    MPD_BOX_C(WIDTH_VHF, MPD_POS_BUTTON_TB_2_X, MPD_POS_BUTTON_B_Y, 2)
+    COM_UTIL_B(WIDTH_UHF, MPD_POS_BUTTON_TB_3_X, "UHF", "NB")
+    MPD_BOX_C(WIDTH_UHF, MPD_POS_BUTTON_TB_3_X, MPD_POS_BUTTON_B_Y, 2)
+    COM_UTIL_B(TONE_VHF, MPD_POS_BUTTON_TB_4_X, "VHF", "TONE")
+    COM_UTIL_B(TONE_UHF, MPD_POS_BUTTON_TB_5_X, "UHF", "TONE")
+    //B6
+    MPD_ARROW_C(FALL_BACK, MPD_POS_BUTTON_TB_6_X, COM_B_LINE_1, 4)
+    COM_UTIL_B(FALL_BACK, MPD_POS_BUTTON_TB_6_X, "FALL", "BACK")
+};
+
+#undef COM_SUB
+#undef COM_CNV_Y
+#undef COM_UTIL_B
+#undef COM_GUARD_X
+#undef COM_GUARD_Y
+#undef COM_GUARD_L
+#undef COM_GUARD_R

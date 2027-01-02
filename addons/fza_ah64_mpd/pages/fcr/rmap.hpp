@@ -53,7 +53,7 @@ class root {
         };
         class lines_single {
             condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_FCR_SCAN_TYPE), FCR_MODE_ON_SINGLE));
-            color[] = {1,1,1,1};
+            color[] = {__EVAL("(1-0.8*user" + str (MFD_IND_MONO) + ")*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("1*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("(1-1*user" + str (MFD_IND_MONO) + ")*(1-user" + str (MFD_IND_DIM) + ")"), 1};
             class nearBar {
                 condition = C_COND(C_AND(C_LESS(0,C_MPD_USER(MFD_IND_FCR_ANIM)), C_LESS(C_MPD_USER(MFD_IND_FCR_ANIM),1.6)));
                 class line {
@@ -204,7 +204,7 @@ class root {
         condition = C_COND(C_LESS(C_MPD_USER(MFD_IND_FCR_ZOOM), 1.5));
         class wideSel {
             condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_FCR_SCAN_SIZE), 0));
-            color[] = {0.05, 0.25, 0, 1};
+            color[] = {__EVAL("0.05*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("0.25*(1-user" + str (MFD_IND_DIM) + ")"), 0, 1};
             class lines {
                 type = "line";
                 width = 2;
@@ -228,7 +228,7 @@ class root {
         };
         class medSel {
             condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_FCR_SCAN_SIZE), 1));
-            color[] = {0.05, 0.25, 0, 1};
+            color[] = {__EVAL("0.05*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("0.25*(1-user" + str (MFD_IND_DIM) + ")"), 0, 1};
             class lines {
                 type = "line";
                 width = 2;
@@ -250,7 +250,7 @@ class root {
         };
         class nrwSel {
             condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_FCR_SCAN_SIZE), 2));
-            color[] = {0.05, 0.25, 0, 1};
+            color[] = {__EVAL("0.05*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("0.25*(1-user" + str (MFD_IND_DIM) + ")"), 0, 1};
             class lines {
                 type = "line";
                 width = 2;
@@ -270,7 +270,7 @@ class root {
         };
         class zoomSel {
             condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_FCR_SCAN_SIZE), 3));
-            color[] = {0.05, 0.25, 0, 1};
+            color[] = {__EVAL("0.05*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("0.25*(1-user" + str (MFD_IND_DIM) + ")"), 0, 1};
             class lines {
                 type = "line";
                 width = 2;
@@ -340,12 +340,15 @@ class root {
     };
 
     class rmapVabs {
-        //T6
-        MPD_BOX_BAR_T(UTIL,    MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_T_Y)
-        MPD_TEXT_C(UTIL,       MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_T_Y, MPD_TEXT_STATIC("UTIL"))
+        //T6, until RF HO's members take the corner
+        class UtilGate {
+            condition = C_COND(C_OR(C_LESS(C_MPD_USER(MFD_IND_FCR_RFHO), 0.5), C_LESS(C_MPD_USER(MFD_IND_SUBS), 0.5)));
+            MPD_BOX_BAR_T(UTIL,    MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_T_Y)
+            MPD_TEXT_C(UTIL,       MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_T_Y, MPD_TEXT_STATIC("UTIL"))
+        };
         //R1 ZOOM, not while TGT is selected
         class ZoomGate {
-            condition = C_COND(C_NOT(C_MPD_USER(MFD_IND_FCR_TGT_MODE)));
+            condition = C_COND(C_AND(C_NOT(C_MPD_USER(MFD_IND_FCR_TGT_MODE)), C_LESS(C_MPD_USER(MFD_IND_FCR_RFHO), 0.5)));
             MPD_TEXT_L(ZOOM_1,  MPD_POS_BUTTON_R_X, MPD_POS_BUTTON_LR_1_Y - 1.125 * MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("Z"))
             MPD_TEXT_L(ZOOM_2,  MPD_POS_BUTTON_R_X, MPD_POS_BUTTON_LR_1_Y - 0.375 * MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("O"))
             MPD_TEXT_L(ZOOM_3,  MPD_POS_BUTTON_R_X, MPD_POS_BUTTON_LR_1_Y + 0.375 * MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("O"))
@@ -363,7 +366,6 @@ class root {
                 condition = C_COND(C_NOT(C_MPD_USER(MFD_IND_FCR_TGT_MODE)));
                 MPD_TEXT_L(RFHO_1, MPD_POS_BUTTON_R_X, MPD_POS_BUTTON_LR_4_Y - 0.5 * MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("RF"))
                 MPD_TEXT_L(RFHO_2, MPD_POS_BUTTON_R_X, MPD_POS_BUTTON_LR_4_Y + 0.5 * MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("HO"))
-                MPD_BOX_BAR_L(RFHO, MPD_POS_BUTTON_R_X, MPD_POS_BUTTON_LR_4_Y)
             };
             //L1 NTS
             MPD_TEXT_R(NTS_1, MPD_POS_BUTTON_L_X, MPD_POS_BUTTON_LR_1_Y - 0.75*MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("N"))
@@ -420,7 +422,7 @@ class root {
         };
         class medPartial {
             condition = C_COND(C_MORE(C_MPD_USER(MFD_IND_FCR_SCAN_SIZE), 1));
-            color[] = {0.05, 0.25, 0, 1};
+            color[] = {__EVAL("0.05*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("0.25*(1-user" + str (MFD_IND_DIM) + ")"), 0, 1};
             class lines {
                 type = "line";
                 width = 2;
@@ -443,7 +445,7 @@ class root {
         };
         class nrwPartial {
             condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_FCR_SCAN_SIZE), 3));
-            color[] = {0.05, 0.25, 0, 1};
+            color[] = {__EVAL("0.05*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("0.25*(1-user" + str (MFD_IND_DIM) + ")"), 0, 1};
             class lines {
                 type = "line";
                 width = 2;
@@ -482,7 +484,7 @@ class root {
         };
         class widePartial {
             condition = C_COND(C_MORE(C_MPD_USER(MFD_IND_FCR_SCAN_SIZE), 0));
-            color[] = {0.05, 0.25, 0, 1};
+            color[] = {__EVAL("0.05*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("0.25*(1-user" + str (MFD_IND_DIM) + ")"), 0, 1};
             class lines {
                 type = "line";
                 width = 2;
@@ -532,7 +534,7 @@ class root {
             MPD_BOX_BAR_R(leftArrowBrick, MPD_POS_BUTTON_L_X, MPD_POS_BUTTON_LR_2_Y)
         };
         class rightArrowHollow {
-            condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_FCR_ARROW_R), 1));
+            condition = C_COND(C_AND(C_EQ(C_MPD_USER(MFD_IND_FCR_ARROW_R), 1), C_LESS(C_MPD_USER(MFD_IND_FCR_RFHO), 0.5)));
             class lines {
                 type = "line";
                 width = 3;
@@ -551,7 +553,7 @@ class root {
             };
         };
         class rightArrowSolid {
-            condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_FCR_ARROW_R), 2));
+            condition = C_COND(C_AND(C_EQ(C_MPD_USER(MFD_IND_FCR_ARROW_R), 2), C_LESS(C_MPD_USER(MFD_IND_FCR_RFHO), 0.5)));
             class poly {
                 type = "polygon";
                 points[] = {
@@ -562,7 +564,7 @@ class root {
             };
         };
         class rightArrowBrick {
-            condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_FCR_ARROW_R), 3));
+            condition = C_COND(C_AND(C_EQ(C_MPD_USER(MFD_IND_FCR_ARROW_R), 3), C_LESS(C_MPD_USER(MFD_IND_FCR_RFHO), 0.5)));
             MPD_BOX_BAR_L(rightArrowBrick, MPD_POS_BUTTON_R_X, MPD_POS_BUTTON_LR_2_Y)
         };
     };

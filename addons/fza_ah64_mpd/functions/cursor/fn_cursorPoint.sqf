@@ -32,6 +32,7 @@ Author:
 ---------------------------------------------------------------------------- */
 #include "\fza_ah64_dms\headers\constants.h"
 #include "\fza_ah64_controls\headers\systemConstants.h"
+#include "\fza_ah64_mpd\headers\mfdConstants.h"
 #include "\fza_ah64_mpd\headers\cursor.h"
 #include "\fza_ah64_mpd\headers\tsd.hpp"
 params ["_heli", "_side", "_posX", "_posY"];
@@ -40,7 +41,10 @@ params ["_heli", "_side", "_posX", "_posY"];
 if (toLower _page != "tsd") exitWith {[]};
 (_state get "subPageVarPage") params ["_subPage", "_variant"];
 private _caq = _subPage == 0 && {_state getOrDefault ["caq", 0] == 1};
+// RPT with TGT, and neither ALL nor PRI
+private _report = _subPage == 7 && {_state getOrDefault ["rpt", 0] == RPT_TGT} && {_state getOrDefault ["rptOption", 0] == 0};
 private _types = switch (true) do {
+    case (_report): {[POINT_TYPE_FCR]};
     case (_caq): {[POINT_TYPE_WP, POINT_TYPE_HZ, POINT_TYPE_CM, POINT_TYPE_TG, POINT_TYPE_FCR]};
     case (_subPage == 2 && {_variant in [0, 2, 3, 4, 5]}): {[POINT_TYPE_WP, POINT_TYPE_HZ, POINT_TYPE_CM]};
     case (_subPage == 4 && {_variant in [0, 2, 3, 4, 5]}): {[POINT_TYPE_TG]};
@@ -72,7 +76,10 @@ TSD_MAP_CLIP params ["_left", "_top", "_right", "_bottom"];
         _bestDistance = _distance;
         _best = _id;
     };
-} forEach ((_state getOrDefault ["cursorPoints", []]) + ([[], (_state getOrDefault ["cursorFcr", []]) apply {[_x # 0, _x # 1]}] select _caq));
+} forEach ((_state getOrDefault ["cursorPoints", []]) + (if (_caq || _report) then {
+    // A report is of this aircraft's own targets
+    ((_state getOrDefault ["cursorFcr", []]) select {_caq || {!isNull (_x # 2)}}) apply {[_x # 0, _x # 1]}
+} else {[]}));
 
 // RFI threats, at their MPD positions (fza_mpd_fnc_pageTSDDraw): under CAQ, with the TADS or the HMD as the sight
 private _seat = [_heli] call fza_fnc_getSeat;

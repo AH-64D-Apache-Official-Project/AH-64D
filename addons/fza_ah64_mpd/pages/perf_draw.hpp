@@ -1,18 +1,21 @@
-//Green, yellow or red by the range the page script works out: 0 normal, 1 time-limited, 2 past the maximum
-#define PERF_RANGE_COLOUR(name, rangeInd, config) \
+//Green, yellow or red by the range the page script works out: 0 normal, 1 time-limited, 2 past the maximum. The readout
+//is the text textInd at textX, textY, bold in yellow and red.
+#define PERF_RANGE_COLOUR(name, rangeInd, textX, textY, textInd, config) \
     class name##_Green {\
         condition = C_COND(C_LESS(C_MPD_USER(rangeInd), 0.5));\
         config\
     };\
     class name##_Yellow {\
-        color[] = {1,1,0,1};\
+        color[] = {__EVAL("(1-0.8*user" + str (MFD_IND_MONO) + ")*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("1*(1-user" + str (MFD_IND_DIM) + ")"), 0, 1};\
         condition = C_COND(C_EQ(C_MPD_USER(rangeInd), 1));\
         config\
+        MPD_STRONG_R(Value, textX, textY, MPD_TEXT_USER(textInd))\
     };\
     class name##_Red {\
-        color[] = {1,0,0,1};\
+        color[] = {__EVAL("(1-0.8*user" + str (MFD_IND_MONO) + ")*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("1*user" + str (MFD_IND_MONO) + "*(1-user" + str (MFD_IND_DIM) + ")"), 0, 1};\
         condition = C_COND(C_MORE(C_MPD_USER(rangeInd), 1.5));\
         config\
+        MPD_STRONG_R(Value, textX, textY, MPD_TEXT_USER(textInd))\
     };
 
 #define PERF_MAX_Q_BOX(posY) class Box {\
@@ -30,9 +33,10 @@
         MPD_TEXT_R(name, posX, posY, MPD_TEXT_USER(textInd))\
     };\
     class name##_Over {\
-        color[] = {1,1,0,1};\
+        color[] = {__EVAL("(1-0.8*user" + str (MFD_IND_MONO) + ")*(1-user" + str (MFD_IND_DIM) + ")"), __EVAL("1*(1-user" + str (MFD_IND_DIM) + ")"), 0, 1};\
         condition = C_COND(C_MORE(C_MPD_USER(overInd), 0.5));\
         MPD_TEXT_R(name, posX, posY, MPD_TEXT_USER(textInd))\
+        MPD_STRONG_R(name, posX, posY, MPD_TEXT_USER(textInd))\
     };
 
     class perf_draw {
@@ -76,7 +80,7 @@
              MPD_TEXT_R(IND,     MPD_TEXT_WIDTH * 10, MPD_TEXT_HEIGHT * 7.7,  MPD_TEXT_STATIC("INDICATED"))
         };
 
-        PERF_RANGE_COLOUR(IndTq, MFD_IND_PERF_IND_TQ_RANGE, MPD_TEXT_R(IND_TQ, MPD_TEXT_WIDTH * 21, MPD_TEXT_HEIGHT * 7.7, MPD_TEXT_USER(MFD_TEXT_IND_PERF_IND_TQ)))
+        PERF_RANGE_COLOUR(IndTq, MFD_IND_PERF_IND_TQ_RANGE, MPD_TEXT_WIDTH * 21, MPD_TEXT_HEIGHT * 7.7, MFD_TEXT_IND_PERF_IND_TQ, MPD_TEXT_R(IND_TQ, MPD_TEXT_WIDTH * 21, MPD_TEXT_HEIGHT * 7.7, MPD_TEXT_USER(MFD_TEXT_IND_PERF_IND_TQ)))
     };
 
     class cruise_box {
@@ -165,8 +169,8 @@
             MPD_TEXT_R(MAX_Q_SE, MPD_TEXT_WIDTH * 6.5, MPD_TEXT_HEIGHT * 18.6, MPD_TEXT_STATIC("SE"))
         };
 
-        PERF_RANGE_COLOUR(MaxQDe, MFD_IND_PERF_MAX_TQ_DE_RANGE, PERF_MAX_Q_BOX(17.5) MPD_TEXT_R(MAX_Q_DE, MPD_TEXT_WIDTH * 6.5, MPD_TEXT_HEIGHT * 17.4, MPD_TEXT_USER(MFD_TEXT_IND_PERF_MAX_TQ_DE)))
-        PERF_RANGE_COLOUR(MaxQSe, MFD_IND_PERF_MAX_TQ_SE_RANGE, PERF_MAX_Q_BOX(18.7) MPD_TEXT_R(MAX_Q_SE, MPD_TEXT_WIDTH * 6.5, MPD_TEXT_HEIGHT * 18.6, MPD_TEXT_USER(MFD_TEXT_IND_PERF_MAX_TQ_SE)))
+        PERF_RANGE_COLOUR(MaxQDe, MFD_IND_PERF_MAX_TQ_DE_RANGE, MPD_TEXT_WIDTH * 6.5, MPD_TEXT_HEIGHT * 17.4, MFD_TEXT_IND_PERF_MAX_TQ_DE, PERF_MAX_Q_BOX(17.5) MPD_TEXT_R(MAX_Q_DE, MPD_TEXT_WIDTH * 6.5, MPD_TEXT_HEIGHT * 17.4, MPD_TEXT_USER(MFD_TEXT_IND_PERF_MAX_TQ_DE)))
+        PERF_RANGE_COLOUR(MaxQSe, MFD_IND_PERF_MAX_TQ_SE_RANGE, MPD_TEXT_WIDTH * 6.5, MPD_TEXT_HEIGHT * 18.6, MFD_TEXT_IND_PERF_MAX_TQ_SE, PERF_MAX_Q_BOX(18.7) MPD_TEXT_R(MAX_Q_SE, MPD_TEXT_WIDTH * 6.5, MPD_TEXT_HEIGHT * 18.6, MPD_TEXT_USER(MFD_TEXT_IND_PERF_MAX_TQ_SE)))
     };
 
     class cg_display {

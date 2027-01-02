@@ -82,6 +82,16 @@ function sqfQuotedString(value) {
 }
 
 
+// A text of any length for callSQF. The game cuts a long message off, so the text goes ahead of it in pieces
+function sqfLongText(value) {
+  var pieces = String(value || '').match(/[\s\S]{1,8000}/gu) || [];
+  if (pieces.length < 2) return sqfQuotedString(value);
+  pieces.forEach(function (piece, i) {
+    callSQF('[' + i + ',' + sqfQuotedString(piece) + '] call fza_mplanner_fnc_longText;');
+  });
+  return '([] call fza_mplanner_fnc_longText)';
+}
+
 function normalizeSaveName(name) {
   return trimSaveName(name).toLowerCase();
 }

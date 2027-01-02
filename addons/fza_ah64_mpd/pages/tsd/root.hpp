@@ -16,8 +16,13 @@ class tsdRoot {
         MPD_ARROW_R(ADF, MPD_POS_BUTTON_L_X, MPD_POS_BUTTON_LR_1_Y, 3)
         MPD_BOX_BAR_R(ADF, MPD_POS_BUTTON_L_X, MPD_POS_BUTTON_LR_1_Y)
         MPD_TEXT_R(ADF,  MPD_POS_BUTTON_L_X, MPD_POS_BUTTON_LR_1_Y, MPD_TEXT_STATIC("ADF"))
-        //L4 <-- when a digital message is recieved, this will display in white, future us!
-        //MPD_TEXT_L(SHOW, MPD_POS_BUTTON_L_X, MPD_POS_BUTTON_LR_4_Y, MPD_TEXT_STATIC("SHOW"))
+        //L4, while there is a received message to store
+        class Rec {
+            condition = C_COND(C_MPD_USER(MFD_IND_TSD_ROOT_REC));
+            MPD_TEXT_BACKING_R(REC, MPD_POS_BUTTON_L_X, MPD_POS_BUTTON_LR_4_Y, 3)
+            color[] = MPD_COLOUR_WHITE;
+            MPD_TEXT_R(REC, MPD_POS_BUTTON_L_X, MPD_POS_BUTTON_LR_4_Y, MPD_TEXT_STATIC("REC"))
+        };
         //L5, while the radar jammer is on: boxed in OPER, inverse video while warming up
         class Jam {
             condition = C_COND(C_AND(C_MORE(C_MPD_USER(MFD_IND_TSD_ROOT_RJAM), ASE_RJAM_STATE_OFF), C_LESS(C_MPD_USER(MFD_IND_TSD_ROOT_RJAM), ASE_RJAM_STATE_WARM_STBY)));

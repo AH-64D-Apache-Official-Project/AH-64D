@@ -82,6 +82,15 @@ class AnimationSources
         initPhase = 0;
         animPeriod = 0.001;
     };
+    //Formation lights 0-1 (fza_light_fnc_controller)
+    class light_form
+    {
+        source = "user";
+        initPhase = 0;
+        animPeriod = 0.001;
+    };
+    //0 with the fin shot off
+    class light_fin: light_form {initPhase = 1;};
     class landing_light
     {
         source = "user";
@@ -459,13 +468,60 @@ class AnimationSources
         initPhase=1;
         onPhaseChanged = "[_this # 0, ""bmkhs_parkBrakeVal"", ""parkBrakeHandle""] call fza_fnc_animReset";
     };
+    //Lighting, video, MPD and communication panels: the phase is the setting, 0-1 over a knob's travel, up 1 for a lever
     class plt_anticollision
     {
         source = "user";
         animPeriod = 0.001;
-        initPhase=0;
-        onPhaseChanged = "[_this # 0, ""fza_ah64_lightAntiColl"", ""plt_anticollision""] call fza_fnc_animReset";
+        initPhase = 0.5;
     };
+    class plt_extlt_nav: plt_anticollision {initPhase = 0.5;};
+    class plt_extlt_form: plt_anticollision {initPhase = 0;};
+    class plt_flood_knob: plt_anticollision {initPhase = 0;};
+    class cpg_flood_knob: plt_anticollision {initPhase = 0;};
+    class plt_primary_knob: plt_anticollision {initPhase = 0;};
+    class cpg_primary_knob: plt_anticollision {initPhase = 0;};
+    class plt_stbyinst_knob: plt_anticollision {initPhase = 0;};
+    class plt_ihadss_brt: plt_anticollision {initPhase = 1;};
+    class plt_ihadss_con: plt_anticollision {initPhase = 0.78;};
+    class plt_sym_brt: plt_anticollision {initPhase = 1;};
+    class plt_lmpd_brt: plt_anticollision {initPhase = 1;};
+    class plt_lmpd_vid: plt_anticollision {initPhase = 0.5;};
+    class plt_lmpd_mode: plt_anticollision {initPhase = 0;};
+    class plt_rmpd_brt: plt_anticollision {initPhase = 1;};
+    class plt_rmpd_vid: plt_anticollision {initPhase = 0.5;};
+    class plt_rmpd_mode: plt_anticollision {initPhase = 0;};
+    class plt_comm_master: plt_anticollision {initPhase = 0.6;};
+    class plt_comm_rlwr: plt_anticollision {initPhase = 1;};
+    class plt_comm_vhf: plt_anticollision {initPhase = 0.9;};
+    class plt_comm_uhf: plt_anticollision {initPhase = 0.9;};
+    class plt_comm_fm1: plt_anticollision {initPhase = 0.9;};
+    class plt_comm_fm2: plt_anticollision {initPhase = 0.9;};
+    class plt_comm_ics: plt_anticollision {initPhase = 1;};
+    class plt_comm_sql_vhf: plt_anticollision {initPhase = 0;};
+    class plt_comm_sql_uhf: plt_anticollision {initPhase = 0;};
+    class plt_comm_sql_fm1: plt_anticollision {initPhase = 0;};
+    class plt_comm_sql_fm2: plt_anticollision {initPhase = 0;};
+    class cpg_ihadss_brt: plt_anticollision {initPhase = 1;};
+    class cpg_ihadss_con: plt_anticollision {initPhase = 0.78;};
+    class cpg_sym_brt: plt_anticollision {initPhase = 1;};
+    class cpg_lmpd_brt: plt_anticollision {initPhase = 1;};
+    class cpg_lmpd_vid: plt_anticollision {initPhase = 0.5;};
+    class cpg_lmpd_mode: plt_anticollision {initPhase = 0;};
+    class cpg_rmpd_brt: plt_anticollision {initPhase = 1;};
+    class cpg_rmpd_vid: plt_anticollision {initPhase = 0.5;};
+    class cpg_rmpd_mode: plt_anticollision {initPhase = 0;};
+    class cpg_comm_master: plt_anticollision {initPhase = 0.6;};
+    class cpg_comm_rlwr: plt_anticollision {initPhase = 1;};
+    class cpg_comm_vhf: plt_anticollision {initPhase = 0.9;};
+    class cpg_comm_uhf: plt_anticollision {initPhase = 0.9;};
+    class cpg_comm_fm1: plt_anticollision {initPhase = 0.9;};
+    class cpg_comm_fm2: plt_anticollision {initPhase = 0.9;};
+    class cpg_comm_ics: plt_anticollision {initPhase = 1;};
+    class cpg_comm_sql_vhf: plt_anticollision {initPhase = 0;};
+    class cpg_comm_sql_uhf: plt_anticollision {initPhase = 0;};
+    class cpg_comm_sql_fm1: plt_anticollision {initPhase = 0;};
+    class cpg_comm_sql_fm2: plt_anticollision {initPhase = 0;};
     class plt_firesw
     {
         source = "user";
@@ -485,12 +541,6 @@ class AnimationSources
         initPhase=0;
     };
     class cpg_nvsmode
-    {
-        source = "user";
-        animPeriod = 0.001;
-        initPhase=0;
-    };
-    class cpg_ihadss_brt
     {
         source = "user";
         animPeriod = 0.001;

@@ -4,8 +4,8 @@ Function: fza_dms_fnc_dtcToJson
 
 Description:
     The DTC JSON (fza_dms_fnc_dtcFromJson) of an aircraft: the DTC in it, or
-    what it holds now. A point file or the routes not on the DTC are what the
-    aircraft holds now.
+    what it holds now. A point file, the routes or the communications not on the
+    DTC are what the aircraft holds now.
 
 Parameters:
     _source - The helicopter
@@ -33,7 +33,8 @@ _pending params [
     ["_cm", []],
     ["_tt", []],
     ["_routes", []],
-    ["_routeNames", []]
+    ["_routeNames", []],
+    ["_comm", []]
 ];
 if (_wp isEqualTo []) then {_wp = _source getVariable ["fza_dms_waypointsHazards", []]};
 if (_cm isEqualTo []) then {_cm = _source getVariable ["fza_dms_controlMeasures", []]};
@@ -89,5 +90,6 @@ toJSON createHashMapFromArray [
     ["cm", _cm call _points],
     ["tt", _tt call _points],
     ["routes", _routes],
-    ["routeNames", _routeNames]
+    ["routeNames", _routeNames],
+    ["comm", [_source, _comm] call fza_comms_fnc_dtcWrite]
 ]

@@ -62,6 +62,23 @@ class CfgUserActions {
     CfgUserActionDef(fza_ah64_iatPolarityWhite,"$STR_FZA_AH64_IATPOLARITYWHITE","$STR_FZA_AH64_IATPOLARITYWHITE_INFO");
     CfgUserActionDef(fza_ah64_iatPolarityAuto,"$STR_FZA_AH64_IATPOLARITYAUTO","$STR_FZA_AH64_IATPOLARITYAUTO_INFO");
     CfgUserActionDef(fza_ah64_iatPolarityBlack,"$STR_FZA_AH64_IATPOLARITYBLACK","$STR_FZA_AH64_IATPOLARITYBLACK_INFO");
+    CfgUserActionDef(fza_ah64_flashlight,"$STR_FZA_AH64_FLASHLIGHT","$STR_FZA_AH64_FLASHLIGHT_INFO");
+    CfgUserActionDef(fza_ah64_commsRadio,"$STR_FZA_AH64_COMMS_RADIO","$STR_FZA_AH64_COMMS_RADIO_INFO");
+    CfgUserActionDef(fza_ah64_commsIcs,"$STR_FZA_AH64_COMMS_ICS","$STR_FZA_AH64_COMMS_ICS_INFO");
+    CfgUserActionDef(fza_ah64_commsRtsNext,"$STR_FZA_AH64_COMMS_RTS_NEXT","$STR_FZA_AH64_COMMS_RTS_NEXT_INFO");
+    CfgUserActionDef(fza_ah64_commsRtsPrevious,"$STR_FZA_AH64_COMMS_RTS_PREVIOUS","$STR_FZA_AH64_COMMS_RTS_PREVIOUS_INFO");
+    CfgUserActionDef(fza_ah64_commsIdmUp,"$STR_FZA_AH64_COMMS_IDM_UP","$STR_FZA_AH64_COMMS_IDM_INFO");
+    CfgUserActionDef(fza_ah64_commsIdmDown,"$STR_FZA_AH64_COMMS_IDM_DOWN","$STR_FZA_AH64_COMMS_IDM_INFO");
+    CfgUserActionDef(fza_ah64_commsRtsVhf,"$STR_FZA_AH64_COMMS_RTS_VHF","$STR_FZA_AH64_COMMS_RTS_INFO");
+    CfgUserActionDef(fza_ah64_commsRtsUhf,"$STR_FZA_AH64_COMMS_RTS_UHF","$STR_FZA_AH64_COMMS_RTS_INFO");
+    CfgUserActionDef(fza_ah64_commsRtsFm1,"$STR_FZA_AH64_COMMS_RTS_FM1","$STR_FZA_AH64_COMMS_RTS_INFO");
+    CfgUserActionDef(fza_ah64_commsRtsFm2,"$STR_FZA_AH64_COMMS_RTS_FM2","$STR_FZA_AH64_COMMS_RTS_INFO");
+    CfgUserActionDef(fza_ah64_commsMonitorVhf,"$STR_FZA_AH64_COMMS_MONITOR_VHF","$STR_FZA_AH64_COMMS_MONITOR_INFO");
+    CfgUserActionDef(fza_ah64_commsMonitorUhf,"$STR_FZA_AH64_COMMS_MONITOR_UHF","$STR_FZA_AH64_COMMS_MONITOR_INFO");
+    CfgUserActionDef(fza_ah64_commsMonitorFm1,"$STR_FZA_AH64_COMMS_MONITOR_FM1","$STR_FZA_AH64_COMMS_MONITOR_INFO");
+    CfgUserActionDef(fza_ah64_commsMonitorFm2,"$STR_FZA_AH64_COMMS_MONITOR_FM2","$STR_FZA_AH64_COMMS_MONITOR_INFO");
+    CfgUserActionDef(fza_ah64_commsLast,"$STR_FZA_AH64_COMMS_LAST","$STR_FZA_AH64_COMMS_LAST_INFO");
+    CfgUserActionDef(fza_ah64_commsGuard,"$STR_FZA_AH64_COMMS_GUARD","$STR_FZA_AH64_COMMS_GUARD_INFO");
     CfgUserActionDef(fza_ah64_radialMenu,"$STR_FZA_AH64_RADIAL_MENU","$STR_FZA_AH64_RADIAL_MENU_INFO");
     // Read by the open radial menu as the only direction that selects by dwell (fza_fnc_radialUpdate)
     CfgUserActionDef(fza_ah64_radialUp,"$STR_FZA_AH64_RADIAL_UP","$STR_FZA_AH64_RADIAL_DIRECTION_INFO");

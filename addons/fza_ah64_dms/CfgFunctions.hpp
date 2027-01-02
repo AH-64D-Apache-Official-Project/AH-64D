@@ -71,9 +71,12 @@ class CfgFunctions
         };
         class shot {
             file = "\fza_ah64_dms\functions\shot";
+            class addShot {R;};
+            class addShotIdm {R;};
             class addShotRF {R;};
             class addShotSAL {R;};
             class ageShot {R;};
+            class deleteShotIdm {R;};
             class getNearestFcrTargetData {R;};
             class shotIdentFromFcrData {R;};
         };

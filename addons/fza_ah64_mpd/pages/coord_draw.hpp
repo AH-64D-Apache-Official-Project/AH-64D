@@ -1,14 +1,7 @@
 MPD_TEXT_C(TSD, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("TSD"))
 
-MPD_TEXT_C(SRCHTEXT, MPD_POS_BUTTON_TB_4_X, MPD_POS_BUTTON_B_Y - MPD_TEXT_HEIGHT + 0.01, MPD_TEXT_STATIC("SRCH>"))
-MPD_TEXT_C(SRCHICON, MPD_POS_BUTTON_TB_4_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("?"))
-
-MPD_ARROW_C(THRT, MPD_POS_BUTTON_TB_5_X, MPD_POS_BUTTON_B_Y, 4)
-MPD_TEXT_C(THRT,  MPD_POS_BUTTON_TB_5_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("FARM"))
-
-MPD_TEXT_C(PAGE, ((MPD_POS_BUTTON_TB_2_X + MPD_POS_BUTTON_TB_3_X)/2), MPD_POS_BUTTON_B_Y - MPD_TEXT_HEIGHT + 0.01, MPD_TEXT_STATIC("PAGE"))
-MPD_TEXT_C(PAGE_NUMB, ((MPD_POS_BUTTON_TB_2_X + MPD_POS_BUTTON_TB_3_X)/2), MPD_POS_BUTTON_B_Y, MPD_TEXT_USER(MFD_TEXT_COORD_PAGENUM))
-MPD_BOLD_PAGE_SCROLL
+MPD_ARROW_C(FARM, MPD_POS_BUTTON_TB_5_X, MPD_POS_BUTTON_B_Y, 4)
+MPD_TEXT_C(FARM,  MPD_POS_BUTTON_TB_5_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("FARM"))
 
 MPD_ARROW_C(WPTHZ, MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_T_Y, 5)
 MPD_TEXT_C(WPTHZ,  MPD_POS_BUTTON_TB_1_X, MPD_POS_BUTTON_T_Y, MPD_TEXT_STATIC("WPTHZ"))
@@ -29,34 +22,45 @@ MPD_ARROW_C(SHOT, MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_T_Y, 5)
 MPD_TEXT_C(SHOT,  MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_T_Y, MPD_TEXT_STATIC("SHOT"))
 
 
-class lines {
-    type = "line";
-    width = 3;
-    points[] = {
-        {{0.278, 0.966}, 1},//left scroll arrow
-        {{0.302, 0.951}, 1},
-        {{0.308, 0.951}, 1},
-        {{0.308, 0.959}, 1},
-        {{0.326, 0.959}, 1},
-        {{0.326, 0.975}, 1},
-        {{0.308, 0.975}, 1},
-        {{0.308, 0.983}, 1},
-        {{0.302, 0.983}, 1},
-        {{0.278, 0.966}, 1},
-        {},
-        {{0.502, 0.966}, 1},//right scroll arrow
-        {{0.478, 0.951}, 1},
-        {{0.472, 0.951}, 1},
-        {{0.472, 0.959}, 1},
-        {{0.454, 0.959}, 1},
-        {{0.454, 0.975}, 1},
-        {{0.472, 0.975}, 1},
-        {{0.472, 0.983}, 1},
-        {{0.478, 0.983}, 1},
-        {{0.502, 0.966}, 1},
-        {},
+// Not on FARM, which has one page
+class Paging {
+    condition = C_COND(C_NOT(C_EQ(C_MPD_USER(MFD_IND_COORD_PAGE_TYPE), 7)));
+    MPD_TEXT_C(SRCHTEXT, MPD_POS_BUTTON_TB_4_X, MPD_POS_BUTTON_B_Y - MPD_TEXT_HEIGHT + 0.01, MPD_TEXT_STATIC("SRCH>"))
+    MPD_TEXT_C(SRCHICON, MPD_POS_BUTTON_TB_4_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("?"))
+
+    MPD_TEXT_C(PAGE, ((MPD_POS_BUTTON_TB_2_X + MPD_POS_BUTTON_TB_3_X)/2), MPD_POS_BUTTON_B_Y - MPD_TEXT_HEIGHT + 0.01, MPD_TEXT_STATIC("PAGE"))
+    MPD_TEXT_C(PAGE_NUMB, ((MPD_POS_BUTTON_TB_2_X + MPD_POS_BUTTON_TB_3_X)/2), MPD_POS_BUTTON_B_Y, MPD_TEXT_USER(MFD_TEXT_COORD_PAGENUM))
+    MPD_BOLD_PAGE_SCROLL
+
+    class lines {
+        type = "line";
+        width = 3;
+        points[] = {
+            {{0.278, 0.966}, 1},//left scroll arrow
+            {{0.302, 0.951}, 1},
+            {{0.308, 0.951}, 1},
+            {{0.308, 0.959}, 1},
+            {{0.326, 0.959}, 1},
+            {{0.326, 0.975}, 1},
+            {{0.308, 0.975}, 1},
+            {{0.308, 0.983}, 1},
+            {{0.302, 0.983}, 1},
+            {{0.278, 0.966}, 1},
+            {},
+            {{0.502, 0.966}, 1},//right scroll arrow
+            {{0.478, 0.951}, 1},
+            {{0.472, 0.951}, 1},
+            {{0.472, 0.959}, 1},
+            {{0.454, 0.959}, 1},
+            {{0.454, 0.975}, 1},
+            {{0.472, 0.975}, 1},
+            {{0.472, 0.983}, 1},
+            {{0.478, 0.983}, 1},
+            {{0.502, 0.966}, 1},
+            {},
+        };
     };
-}; 
+};
 
 class CoordPageTextlines {
 
@@ -193,6 +197,137 @@ class PageSelect {
             MPD_TEXT_R(DEL,  MPD_POS_BUTTON_L_X, MPD_POS_BUTTON_LR_3_Y, MPD_TEXT_STATIC("DEL"))
         };
         
+    };
+    class farm {
+        condition = C_COND(C_EQ(C_MPD_USER(MFD_IND_COORD_PAGE_TYPE), 7));
+        MPD_BOX_TALL_C(FARM, MPD_POS_BUTTON_TB_5_X, MPD_POS_BUTTON_B_Y, 4)
+
+        MPD_TEXT_C(FARM_TITLE, 0.5, 0.09, MPD_TEXT_STATIC("FUEL/AMMUNITION/ROCKETS/MISSILES REPORTS"))
+        class lines {
+            type = "line";
+            width = 3;
+            points[] = {
+                MPD_POINTS_BOX("Null", (0.5 - MPD_TEXT_WIDTH * 20.25), 0.09, (40.5 * MPD_TEXT_WIDTH), MPD_TEXT_HEIGHT)
+            };
+        };
+        // B6, TYPE: what of the reports is shown
+#define FARM_SHOWS(num) C_EQ(C_MPD_USER(MFD_IND_COORD_FARM_TYPE), num)
+#define FARM_OPTION(num, posY, label, chars) class Option##num { \
+    MPD_TEXT_L(Label, MPD_POS_BUTTON_R_X, posY, MPD_TEXT_STATIC(label)) \
+    class Selected { \
+        condition = C_COND(FARM_SHOWS(num)); \
+        MPD_BOX_L(Box, MPD_POS_BUTTON_R_X, posY, chars) \
+    }; \
+};
+        // The columns' headings underlined, from and to these characters of the line (fza_mpd_fnc_pageCOORDDraw)
+#define FARM_LINE(fromChar, toChar) {{0.5 + (fromChar - 19) * MPD_TEXT_WIDTH, 0.212}, 1}, {{0.5 + (toChar - 19) * MPD_TEXT_WIDTH, 0.212}, 1}, {}
+        class TypeClosed {
+            condition = C_COND(C_LESS(C_MPD_USER(MFD_IND_COORD_FARM_OPEN), 0.5));
+            class HeadingsBasic {
+                condition = C_COND(FARM_SHOWS(1));
+                class Lines {
+                    type = "line";
+                    width = 2;
+                    points[] = {
+                        FARM_LINE(1, 4),
+                        FARM_LINE(8, 12),
+                        FARM_LINE(16, 20),
+                        FARM_LINE(22, 25),
+                        FARM_LINE(26, 29),
+                        FARM_LINE(30, 32),
+                        FARM_LINE(33, 36)
+                    };
+                };
+            };
+            class HeadingsPp {
+                condition = C_COND(FARM_SHOWS(2));
+                class Lines {
+                    type = "line";
+                    width = 2;
+                    points[] = {
+                        FARM_LINE(1, 4),
+                        FARM_LINE(8, 12),
+                        FARM_LINE(16, 32),
+                        FARM_LINE(35, 38)
+                    };
+                };
+            };
+            class HeadingsExpen {
+                condition = C_COND(FARM_SHOWS(3));
+                class Lines {
+                    type = "line";
+                    width = 2;
+                    points[] = {
+                        FARM_LINE(1, 4),
+                        FARM_LINE(8, 12),
+                        FARM_LINE(16, 21),
+                        FARM_LINE(22, 27),
+                        FARM_LINE(28, 33)
+                    };
+                };
+            };
+            class HeadingsMsl {
+                condition = C_COND(FARM_SHOWS(4));
+                class Lines {
+                    type = "line";
+                    width = 2;
+                    points[] = {
+                        FARM_LINE(1, 4),
+                        FARM_LINE(8, 12),
+                        FARM_LINE(16, 19),
+                        FARM_LINE(20, 22),
+                        FARM_LINE(23, 27),
+                        FARM_LINE(28, 32),
+                        FARM_LINE(33, 38)
+                    };
+                };
+            };
+            MPD_TEXT_C(FARM_TYPE_LABEL, MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_B_Y - MPD_TEXT_HEIGHT + 0.005, MPD_TEXT_STATIC("TYPE"))
+            MPD_TEXT_C(FARM_TYPE, MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_USER(MFD_TEXT_COORD_FARM_TYPE))
+            class Five {
+                condition = C_COND(C_OR(FARM_SHOWS(1), FARM_SHOWS(3)));
+                MPD_BOX_C(FARM_TYPE, MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_B_Y, 5)
+            };
+            class Two {
+                condition = C_COND(FARM_SHOWS(2));
+                MPD_BOX_C(FARM_TYPE, MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_B_Y, 2)
+            };
+            class Three {
+                condition = C_COND(FARM_SHOWS(4));
+                MPD_BOX_C(FARM_TYPE, MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_B_Y, 3)
+            };
+        };
+        class TypeOpen {
+            condition = C_COND(C_MPD_USER(MFD_IND_COORD_FARM_OPEN));
+            FARM_OPTION(2, MPD_POS_BUTTON_LR_4_Y, "PP", 2)
+            FARM_OPTION(3, MPD_POS_BUTTON_LR_5_Y, "EXPEN", 5)
+            FARM_OPTION(4, MPD_POS_BUTTON_LR_6_Y, "MSL", 3)
+            MPD_TEXT_C(FARM_BASIC, MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("BASIC"))
+            class Basic {
+                condition = C_COND(FARM_SHOWS(1));
+                MPD_BOX_C(FARM_BASIC, MPD_POS_BUTTON_TB_6_X, MPD_POS_BUTTON_B_Y, 5)
+            };
+            class Bracket {
+                type = "line";
+                width = 3;
+                points[] = {
+                    {{0.98, 0.505}, 1},
+                    {{0.835, 0.505}, 1},
+                    {{0.835, 0.610}, 1}, {},
+                    {{0.835, 0.765}, 1},
+                    {{0.835, 0.900}, 1},
+                    {{0.745, 0.900}, 1},
+                    {{0.745, 0.985}, 1}
+                };
+            };
+            MPD_TEXT_C(TYPE_1, 0.835, 0.610, MPD_TEXT_STATIC("T"))
+            MPD_TEXT_C(TYPE_2, 0.835, 0.610 + 0.8 * MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("Y"))
+            MPD_TEXT_C(TYPE_3, 0.835, 0.610 + 1.6 * MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("P"))
+            MPD_TEXT_C(TYPE_4, 0.835, 0.610 + 2.4 * MPD_TEXT_HEIGHT, MPD_TEXT_STATIC("E"))
+        };
+#undef FARM_SHOWS
+#undef FARM_OPTION
+#undef FARM_LINE
     };
 };
 
