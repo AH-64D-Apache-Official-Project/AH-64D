@@ -42,6 +42,7 @@ private _laid = ["acre_sys_data_fnc_dataEvent", [_id, "getState", "optChannelDat
 if (abs (([_now, "frequencyTX", -1] call fza_comms_fnc_acreField) - _frequency) < COMMS_STEP / 10
     && {abs (([_now, "power", -1] call fza_comms_fnc_acreField) - _power) < 1}
     && {([_now, "modulation", ""] call fza_comms_fnc_acreField) == (["FM", "AM"] select _am)}
+    && {([_now, "CTCSSRx", 0] call fza_comms_fnc_acreField) == 0}
     && {([_laid, "squelch", _squelch] call fza_comms_fnc_acreField) == _squelch}) exitWith {true};
 if (["tune" + _id, [_frequency, _power, _squelch]] call fza_comms_fnc_acreTried) exitWith {false};
 
