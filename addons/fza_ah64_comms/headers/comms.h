@@ -118,11 +118,9 @@
 #define UFD_MARK_MONITORED 1
 #define UFD_MARK_RTS 2
 
-// MASTER's normal position, where a radio is as loud as its own knob says
-#define COMMS_MASTER_NORMAL 0.6
 // How far down a volume knob stops a radio being monitored
 #define COMMS_KNOB_OFF 0.02
-#define COMMS_KNOB_START 0.8
+#define COMMS_KNOB_START 0.9
 // How far above the weakest signal a radio picks up one has to be to get past its squelch, dB, and the same with it off
 #define COMMS_SQUELCH_ON 3
 #define COMMS_SQUELCH_OFF -12

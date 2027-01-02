@@ -20,8 +20,8 @@ Examples:
 Author:
     Snow(Dryden)
 ---------------------------------------------------------------------------- */
-#include "\fza_ah64_comms\headers\comms.h"
 params ["_heli", "_radio", "_seat"];
 
 private _knob = _heli animationPhase format ["%1_comm_%2", _seat, ["vhf", "uhf", "fm1", "fm2"] # _radio];
-((_knob * (_heli animationPhase (_seat + "_comm_master")) / COMMS_MASTER_NORMAL) max 0) min 1
+// The cube root as ACRE cubes it: MASTER turns a radio down as much as it does the aircraft's own sounds
+((_knob * ((_heli animationPhase (_seat + "_comm_master")) max 0) ^ (1/3)) max 0) min 1

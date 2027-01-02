@@ -247,12 +247,12 @@ _state set ["cursorFcr", _cursorFcr];
 // The points from here on move with the aircraft or other units
 private _dynStart = count _pointsArray;
 
-//Blue force tracker points, only looked for while shown
+//Blue force tracker points, only looked for while shown. Apaches are on the TSD by their present position reports.
 if (_showFriendly) then {
     private _icon = ["TSD_BLUEFORCE_TRACKER", "FCR_TSD_SC25_50_BLUE"] select (_rangesetting >= 25000);
     {
         private _object = _x # 0;
-        if (_object isEqualTo _heli || {side _object != playerSide}) then {continue;};
+        if (_object isKindOf "fza_ah64base" || {side _object != playerSide}) then {continue;};
         if !(_object isKindOf "car" || {_object isKindOf "tank"} || {_object isKindOf "air"} || {_object isKindOf "ship"}) then {continue;};
         _pointsArray pushBack [MPD_POSMODE_WORLD, getPos _object, "", POINT_TYPE_BFT, _forEachIndex, _icon];
     } forEach (listRemoteTargets playerSide);
