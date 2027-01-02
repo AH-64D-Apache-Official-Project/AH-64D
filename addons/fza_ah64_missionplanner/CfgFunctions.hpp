@@ -20,6 +20,7 @@ class CfgFunctions
             class fuelTanks {};
             class jsText {};
             class loadoutShown {};
+            class longText {};
             class loadoutState {};
             class missionSave {};
             class pageEvent {};
@@ -33,6 +34,7 @@ class CfgFunctions
         class dtc
         {
             file = "fza_ah64_missionplanner\functions\dtc";
+            class commSeed {};
             class dtcDelete {};
             class dtcMap {};
             class dtcMapDraw {};

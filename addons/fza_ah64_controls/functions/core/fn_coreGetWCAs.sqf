@@ -52,7 +52,8 @@ private _configVehicles = configOf _heli;
 
 private _mags = _heli weaponsTurret [-1];
 
-private _wcas       = [];
+// Messages on the data radios come before the other advisories (fza_comms_fnc_advisory)
+private _wcas       = ((_heli getVariable ["fza_comms_advisories", []]) select {(_x # 2) > CBA_missionTime}) apply {[WCA_ADVISORY, _x # 0, _x # 1]};
 private _activeCaut = _heli getVariable "fza_ah64_activeCaut";
 private _activeWarn = _heli getVariable "fza_ah64_activeWarn";
 private _acBusOn    = _heli getVariable "bmkhs_acBusOn";

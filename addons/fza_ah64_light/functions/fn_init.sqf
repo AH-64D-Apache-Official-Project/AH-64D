@@ -23,7 +23,6 @@ if (!(_heli getVariable ["fza_ah64_lightInitialised", false]) && local _heli) th
     _heli setVariable ["fza_ah64_lightInitialised", true, true];
     
     _heli setVariable ["fza_ah64_lightSearchLight", false, true];
-    _heli setVariable ["fza_ah64_lightAntiColl", false, true];
-    _heli setVariable ["fza_ah64_lightPltFlood", false, true];
-    _heli setVariable ["fza_ah64_lightCpgFlood", false, true];
 };
+
+[_heli] call fza_light_fnc_lamps;

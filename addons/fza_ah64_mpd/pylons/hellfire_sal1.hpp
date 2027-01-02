@@ -157,7 +157,6 @@ class fza_ah64_hellfire_selected {
     };
     class Draw
     {
-        color[] = {1,1,1,1};
         class Present {
             condition = "1-pylonMagazineEmpty";
             class BackgroundGroup

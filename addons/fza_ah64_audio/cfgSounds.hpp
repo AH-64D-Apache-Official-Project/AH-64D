@@ -341,4 +341,11 @@ class CfgSounds
         sound[] = {"\fza_ah64_audio\audio\Systems\bt_flt_ctrl.ogg",200,1,10};
         titles[]={};
     };
+    // A message has come in on the data radios
+    class fza_ah64_msg_tone
+    {
+        name = "fza_ah64_msg_tone";
+        sound[] = {"\fza_ah64_audio\audio\Systems\msg_tone.ogg",200,1,10};
+        titles[]={};
+    };
 };

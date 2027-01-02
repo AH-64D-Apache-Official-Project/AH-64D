@@ -45,6 +45,7 @@ class CfgFunctions
             class videoSync {RECOMPILE_FLAG;};
             class revealOffset {RECOMPILE_FLAG;};
             class targetShown {RECOMPILE_FLAG;};
+            class usable {RECOMPILE_FLAG;};
         };
     };
 };

@@ -1,4 +1,3 @@
-
 #ifndef FZA_AH64_MPD_MFD_CONSTANTS_H
 #define FZA_AH64_MPD_MFD_CONSTANTS_H
 
@@ -13,18 +12,29 @@
 #define MFD_IND_EMER_HYD 7
 #define MFD_IND_MSTR_CAUT 8
 #define MFD_IND_MSTR_WARN 9
+//10, 11: ACQ list open, 12, 13: mask pass (mpd_defines.hpp)
 //14 to 17: ENG page timers
 //18, 19: MPD cursor
-//100: past both MPDs' ranges (mfdMaxUserValues is 101)
-#define MFD_IND_TW_UNLK 100
+// BRT and DAY/NIGHT/MONO (fza_mpd_fnc_update): how much the left/right MPD's colours are dimmed, 0 full to 1 black,
+// and MONO on it, 0/1
+#define MFD_IND_DIM_L 20
+#define MFD_IND_DIM_R 21
+#define MFD_IND_MONO_L 22
+#define MFD_IND_MONO_R 23
+#define MFD_IND_TW_UNLK 24
+//25 to 28: UFD radio rows, 29: the radios selected for IDM, 5 x the player's crew station + the other one, each 0 none or
+//the radio's row, 1 to 4 (fza_comms_fnc_ufdUpdate)
+#define MFD_IND_UFD_RADIO 25
+#define MFD_IND_UFD_IDM 29
 
 #define MFD_TEXT_IND_UFDTEXT0 0
 #define MFD_TEXT_IND_KU 9
 #define MFD_TEXT_IND_UFD_FUEL 10
 
 
-#define MFD_OFFSET_L 20
-#define MFD_OFFSET_R 60
+// Globals 0-29, then 40 per MPD: left 30-69, right 70-109 (mfdMaxUserValues 110)
+#define MFD_OFFSET_L 30
+#define MFD_OFFSET_R 70
 
 //Flight page
 #define MFD_TEXT_IND_FLT_TORQUE       0
@@ -278,6 +288,8 @@
 //TSD Root page indices
 #define MFD_IND_TSD_ROOT_SHOW_WPT_DATA_CURRTE 0
 #define MFD_IND_TSD_ROOT_RJAM 1
+// A received message that REC stores
+#define MFD_IND_TSD_ROOT_REC 2
 
 #define MFD_TEXT_IND_TSD_ROOT_ENDR 0
 #define MFD_TEXT_IND_TSD_ROOT_WPDEST 1
@@ -364,6 +376,26 @@
 #define MFD_TEXT_IND_TSD_PAN_POINT    21
 #define MFD_TEXT_IND_TSD_PAN_NEXT_WPT 22
 #define MFD_TEXT_IND_TSD_PAN_LAST_WPT 23
+
+//TSD RPT page indices: the report, the one of ALL and OWN or PRI selected, from 1, whether it is asked for, and REPLY on AUTO
+#define MFD_IND_TSD_RPT_REPORT 1
+#define MFD_IND_TSD_RPT_OPTION 2
+#define MFD_IND_TSD_RPT_QUERY  3
+#define MFD_IND_TSD_RPT_REPLY  4
+#define RPT_BDA  1
+#define RPT_TGT  2
+#define RPT_PP   3
+#define RPT_FARM 4
+#define RPT_ALL  1
+#define RPT_ONE  2
+
+//The members to send to (pages\com\subscribers.hpp), never with the ACQ list, which has the same indices: SEND shown, then for each member
+//0 none, 1 there, 2 chosen, and the call signs
+#define MFD_IND_SUBS_SEND 31
+//32 to 38
+#define MFD_IND_SUBS      32
+//31 to 37
+#define MFD_TEXT_IND_SUBS 31
 
 //TSD WPT page indices
 #define MFD_IND_TSD_WPT_VARIANT 0
@@ -452,6 +484,9 @@
 #define MFD_IND_FCR_CURSOR_AREA      26
 // TGT: the cursor stores the FCR targets it picks, with the store status window (fza_mpd_fnc_fcrTgtDraw)
 #define MFD_IND_FCR_TGT_MODE         27
+// RF HO: 0 closed, 1 choosing who to hand the NTS over to, 2 the same with a notice, -1 the FCR sight on a target handed
+// over to an aircraft without a radar (fza_mpd_fnc_fcrRfhoDraw)
+#define MFD_IND_FCR_RFHO             28
 
 #define MFD_IND_FCR_INSTALLED 19
 
@@ -466,6 +501,7 @@
 #define MFD_TEXT_IND_FCR_TGT_NEXT   12
 #define MFD_TEXT_IND_FCR_TGT_LIST_1 13
 #define MFD_FCR_TGT_LIST_LINES      17
+#define MFD_TEXT_IND_FCR_RFHO       30
 #define MFD_TEXT_IND_FCR_WS    6
 // TPM-specific text slots (slots 7-9, only used when MFD_IND_FCR_MODE == FCR_DISP_MODE_TPM)
 #define MFD_TEXT_IND_FCR_TPM_PROF  7
@@ -619,6 +655,8 @@
 #define MFD_IND_COORD_PAGE_TYPE 0
 #define MFD_IND_COORD_PAGE_POINT 1
 #define MFD_IND_COORD_PAGE_SHOTDEL 2
+#define MFD_IND_COORD_FARM_TYPE 3
+#define MFD_IND_COORD_FARM_OPEN 4
 
 #define MFD_TEXT_COORD_PAGENUM 0
 
@@ -647,6 +685,67 @@
 #define MFD_TEXT_COORD_LINE_15 17
 #define MFD_TEXT_COORD_LINE_16 18
 #define MFD_TEXT_COORD_LINE_17 19
+#define MFD_TEXT_COORD_FARM_TYPE 20
+
+//COM and NET pages, which share their slots: twelve cells of two lines, L1 to L6 then R1 to R6 (fza_comms_fnc_mpdCells),
+//the preset's window and the crew's own call sign
+#define MFD_IND_COM_SUBPAGE   0
+//The boxed cell: 0 none, 1 to 12
+#define MFD_IND_COM_SELECTED  1
+//The preset's window: 0 none, or its primary radio, 1 VHF, 2 UHF, 3 FM1, 4 FM2
+#define MFD_IND_COM_PRIMARY   2
+#define MFD_IND_COM_GUARD_VHF 3
+#define MFD_IND_COM_GUARD_UHF 4
+//The DTC brought a preset directory
+#define MFD_IND_COM_PRESET_DIR 5
+//A multi-state button's list: open, and the option selected, from 1
+#define MFD_IND_COM_OPTIONS   6
+#define MFD_IND_COM_OPTION    7
+#define MFD_IND_COM_TEAM      8
+#define MFD_IND_COM_PRI       9
+#define MFD_IND_COM_ACK       10
+#define MFD_IND_COM_PAGED     11
+#define MFD_IND_COM_STORE     12
+//13 to 24, one per cell: 1 dimmed, 2 white with an arrow, 3 green with the arrow
+#define MFD_IND_COM_DIM       13
+//The preset has a net, and so has the one in the window
+#define MFD_IND_COM_ASSIGNED  25
+#define MFD_IND_COM_WINDOW_NET 26
+//A directory is searched: how many characters are shown of what for
+#define MFD_IND_COM_SEARCH    27
+#define MFD_IND_COM_NO_MATCH  28
+// The characters in the selected cell, for the box round it (pages\com_bones.hpp)
+#define MFD_IND_COM_BOX       29
+//0 to 23
+#define MFD_TEXT_IND_COM_CELL   0
+//24 to 30
+#define MFD_TEXT_IND_COM_WINDOW 24
+#define MFD_TEXT_IND_COM_NOTICE 31
+#define MFD_TEXT_IND_COM_PAGE   32
+#define MFD_TEXT_IND_COM_ID     33
+#define MFD_TEXT_IND_COM_MEMBERS 34
+#define MFD_TEXT_IND_COM_OWN    35
+#define MFD_TEXT_IND_COM_SEARCH 36
+#define COM_SUB_PRESETS 0
+#define COM_SUB_MAN     1
+#define COM_SUB_UTIL    2
+#define COM_SUB_DIR     3
+#define NET_SUB_MEMBERS 0
+#define NET_SUB_EDIT    1
+#define NET_SUB_MODEM   2
+#define NET_SUB_DIR     3
+#define NET_SUB_SUFFIX  4
+
+//MSG page, in the same slots. The chosen message: 0 none, 1 STORE, 2 RVW; and SEND shown
+#define MFD_IND_MSG_CHOSEN 8
+#define MFD_IND_MSG_SEND   9
+//CURRENT MISSION: a file chosen, one each for areas, lines, laser codes and ALL. The cells' marks (fza_comms_fnc_mpdCells)
+#define MFD_IND_MSG_FILE   13
+#define MSG_SUB_REC     0
+#define MSG_SUB_RVW     1
+#define MSG_SUB_SEND    2
+#define MSG_SUB_MISSION 3
+#define MSG_SUB_TEXT    4
 
 // PAGE INDEXES
 #define MPD_PAGE_OFF  0
@@ -672,6 +771,9 @@
 #define MPD_PAGE_FCRRMAP 20
 #define MPD_PAGE_FCRTPM  21
 #define MPD_PAGE_VID     22
+#define MPD_PAGE_COM     23
+#define MPD_PAGE_NET     24
+#define MPD_PAGE_MSG     25
 
 // MINIGAMES - each minigame gets its own FzaMpdPages entry + index; selected from the DMS page's IBIT button.
 //#define MPD_PAGE_DOOM 28 //Reserved for DOOM Compat Addon - see fza_compat_doom
@@ -722,11 +824,22 @@
 #define MPD_VIDEO_VIEW_NORM 1
 #define MPD_VIDEO_VIEW_ZOOM 2
 #define MPD_VIDEO_SHARP_MAX 4
-// VID knob, -1 to 1 with the centre detent at 0
-#define MPD_VIDEO_KNOB_STEP 0.25
 // The video and its symbology are raised by this many format units (480 to the MPD height), so the format's bottom
 // clears the screen edge; video.css raises the format the same
 #define MPD_VIDEO_RAISE 14
+
+// BRT and DAY/NIGHT/MONO knobs, per crew station and MPD (fza_mpd_fnc_viewState): [brt 0-1, mode]
+#define MPD_VIEW_BRT  0
+#define MPD_VIEW_MODE 1
+#define MPD_MODE_DAY   0
+#define MPD_MODE_NIGHT 1
+#define MPD_MODE_MONO  2
+// Display level over the BRT knob's travel; NIGHT and MONO share the lower, finer range
+#define MPD_LEVEL_DAY   [0.3, 1]
+#define MPD_LEVEL_NIGHT [0.02, 0.7]
+// The native colours let level ^ this through: their lines glow far past full white (emissive 20), so a linear cut barely
+// shows. The picture layer (video, HTML pages, icons) lets the level itself through, which matches them
+#define MPD_LEVEL_GAMMA 3
 
 #define BOOLTONUM [0,1] select
 // Acquisition source list (fza_mpd_fnc_acqHandleControl): open on the left/right MPD, not offset, as page text

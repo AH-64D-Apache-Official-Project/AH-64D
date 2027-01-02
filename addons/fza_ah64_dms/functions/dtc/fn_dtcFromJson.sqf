@@ -15,7 +15,8 @@ Description:
      "pfz":[{"pts":[[x,y] x3-12]}, ...8], "nfz":[...8],
      "zones":{"activePf":-1, "nfActive":[false,...8], "nfSingle":false},
      "wp":[{"ident":"WP","free":"ABC","pt":[x,y,zMSL]}, ...50], "cm":[...49], "tt":[...50],
-     "routes":[["W01","C51","T03"], ...10], "routeNames":["ALPHA", ...10]}
+     "routes":[["W01","C51","T03"], ...10], "routeNames":["ALPHA", ...10],
+     "comm":{...}}, see fza_comms_fnc_dtcRead; without it the aircraft's communications stay as they are
 
     Anything that isn't an object is an empty slot.
 
@@ -171,5 +172,5 @@ if (_routeNames isNotEqualTo []) then {
     } forEach ROUTE_NAME_DEFAULTS;
 };
 
-_heli setVariable ["fza_dms_dtcPending", [DTC_VERSION, _name, worldName, _lines, _areas, _pf, _nf, _zoneState, _wp, _cm, _tt, _routes, _routeNames], true];
+_heli setVariable ["fza_dms_dtcPending", [DTC_VERSION, _name, worldName, _lines, _areas, _pf, _nf, _zoneState, _wp, _cm, _tt, _routes, _routeNames, [_data get "comm"] call fza_comms_fnc_dtcRead], true];
 [true, ""]

@@ -12,6 +12,7 @@ class CfgVehicles {
                 #include "\fza_ah64_hatchet\components\pilot\CfgLightPanel.hpp"
                 #include "\fza_ah64_hatchet\components\pilot\CfgMfd.hpp"
                 #include "\fza_ah64_hatchet\components\pilot\CfgMisc.hpp"
+                #include "\fza_ah64_hatchet\components\pilot\CfgVideoComm.hpp"
             };
         };
         class hct_gunner: hct_driver {
@@ -22,6 +23,7 @@ class CfgVehicles {
                 #include "\fza_ah64_hatchet\components\gunner\CfgLightPanel.hpp"
                 #include "\fza_ah64_hatchet\components\gunner\CfgMfd.hpp"
                 #include "\fza_ah64_hatchet\components\gunner\CfgMisc.hpp"
+                #include "\fza_ah64_hatchet\components\gunner\CfgVideoComm.hpp"
             };
         };
     };

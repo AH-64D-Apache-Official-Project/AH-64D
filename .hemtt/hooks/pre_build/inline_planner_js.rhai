@@ -29,6 +29,7 @@ let js_files = [
     "weights_perf.js",
     "dtc_model.js",
     "dtc_ui.js",
+    "comm_ui.js",
     "apply.js"
 ];
 

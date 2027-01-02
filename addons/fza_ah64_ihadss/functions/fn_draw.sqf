@@ -85,7 +85,7 @@ if (_pnvsShown || _tadsShown) then {
     } else {
         [_pnvsSensor, _flirDamage] select _nvsTads >= SYS_SIGHT_DMG_THRESH
     };
-    private _colour  = [[0.1, 1, 0, 0.7], [0, 0, 0, 0]] select _failed;
+    private _colour  = [[_heli] call fza_ihadss_fnc_hduPictureColour, [0, 0, 0, 0]] select _failed;
     {(_x # 0) ctrlShow true} forEach (_pnvsDisplay getVariable ["fza_ihadss_strips", []]);
     [_pnvsDisplay, _rect, _texture, _colour, _pictureRect] call fza_ihadss_fnc_hduPnvsMask;
 } else {

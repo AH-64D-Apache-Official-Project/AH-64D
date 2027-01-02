@@ -1,3 +1,4 @@
+#include "\fza_ah64_mpd\headers\mfdConstants.h"
 params ["_heli", "_mpdIndex", "_control"];
 
 switch(_control) do {
@@ -21,6 +22,15 @@ switch(_control) do {
     };    
     case "l3": {
         [_heli, _mpdIndex, "ase"] call fza_mpd_fnc_setCurrentPage;
+    };
+    case "r6": {
+        [_heli, _mpdIndex, "com"] call fza_mpd_fnc_setCurrentPage;
+    };
+    case "r5": {
+        [_heli, _mpdIndex, "com", createHashMapFromArray [["sub", COM_SUB_UTIL]]] call fza_mpd_fnc_setCurrentPage;
+    };
+    case "t6": {
+        [_heli, _mpdIndex, "msg", createHashMapFromArray [["sub", MSG_SUB_SEND]]] call fza_mpd_fnc_setCurrentPage;
     };
     case "t1": {
         [_heli, _mpdIndex, "vid"] call fza_mpd_fnc_setCurrentPage;

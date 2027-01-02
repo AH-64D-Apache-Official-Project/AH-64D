@@ -5,10 +5,11 @@ Function: fza_mplanner_fnc_dtcSeed
 Description:
     Sends the planner page its DTC data: the saved DTCs on this map, the idents
     each point file takes, and for "open" the DTC in the aircraft (or what it
-    holds), for "readback" what the aircraft holds now.
+    holds), for "readback" what the aircraft holds now. For "comms" it sends the
+    communications of every saved DTC, as those are good on any map.
 
 Parameters:
-    _mode - "open", "readback" or "saves"
+    _mode - "open", "readback", "saves" or "comms"
 
 Returns:
     Nothing
@@ -69,6 +70,29 @@ switch (_mode) do {
     };
     case "readback": {
         if (!isNull _heli) then {_payload set ["dtc", fromJSON ([_heli, true] call fza_dms_fnc_dtcToJson)]};
+    };
+    case "comms": {
+        private _comms = [];
+        {
+            _x params ["_scope", "_saves"];
+            if !(_saves isEqualType []) then {continue};
+            {
+                if !(_x isEqualType [] && {_x isEqualTypeParams ["", ""]} && {"""comm""" in (_x # 1)}) then {continue};
+                private _data = fromJSON (_x # 1);
+                if (isNil "_data" || {!(_data isEqualType createHashMap)}) then {continue};
+                private _comm = _data getOrDefault ["comm", 0];
+                if !(_comm isEqualType createHashMap) then {continue};
+                private _world = _x param [2, worldName];
+                _comms pushBack createHashMapFromArray [
+                    ["scope", _scope], ["name", _x # 0], ["by", _x param [3, ""]], ["comm", _comm],
+                    ["world", getText (configFile >> "CfgWorlds" >> _world >> "description")]
+                ];
+            } forEach _saves;
+        } forEach [
+            ["OWN", profileNamespace getVariable ["fza_mplanner_dtc_own", []]],
+            ["MISSION", missionNamespace getVariable ["fza_mplanner_dtc_mission", []]]
+        ];
+        _payload set ["comms", _comms];
     };
 };
 

@@ -43,13 +43,12 @@ if (_was != _lastWas) then {
     };
 };
 
-// A new NTS with FCR as the sight selects radar range
+// A new NTS with FCR as the sight selects radar range, as does FCR as the sight after a target was handed over
 private _nts = (_heli getVariable ["fza_ah64_fcrNts", [objNull]]) param [0, objNull];
-if (_nts isNotEqualTo (_heli getVariable ["fza_ah64_rangeLastNts", objNull])) then {
+if (_nts isNotEqualTo (_heli getVariable ["fza_ah64_rangeLastNts", objNull])
+    && {isNull _nts || {([_heli, "fza_ah64_sight", _seat] call fza_fnc_getSeatVariable) == SIGHT_FCR}}) then {
     _heli setVariable ["fza_ah64_rangeLastNts", _nts];
-    if (!isNull _nts && {([_heli, "fza_ah64_sight", _seat] call fza_fnc_getSeatVariable) == SIGHT_FCR}) then {
-        [_heli, _seat, RANGE_SRC_RADAR] call fza_fnc_targetingRangeSet;
-    };
+    if (!isNull _nts) then {[_heli, _seat, RANGE_SRC_RADAR] call fza_fnc_targetingRangeSet};
 };
 
 if (isNull laserTarget _heli || {(_heli getVariable ["fza_ah64_laserSeat", "cpg"]) != _seat}) exitWith {};

@@ -149,13 +149,25 @@ if (_subPage == 0 && {_state getOrDefault ["caq", 0] == 1}) exitWith {
         private _entry = (_state getOrDefault ["cursorFcr", []]) select {(_x # 1) isEqualTo _point};
         if (_entry isNotEqualTo []) then {
             (_entry # 0) params ["_pos", "", "_target"];
-            if (FCR_OWNER(_heli) == _seat) then {[_target, _pos] call _setNts};
+            if (FCR_OWNER(_heli) == _seat && {!isNull _target}) then {[_target, _pos] call _setNts};
             private _id = [POINT_TYPE_TG, POINT_INDEX_TG_FCR_CAQ];
             [_heli, _id, "TG", "FCR", [_pos # 0, _pos # 1, 0], getTerrainHeightASL _pos max 0] call fza_dms_fnc_pointCreate;
             [_heli, _id call fza_dms_fnc_pointToString] call fza_fnc_targetingAcqSet;
         };
     };
     [_heli, _point call fza_dms_fnc_pointToString] call fza_fnc_targetingAcqSet;
+};
+
+// RPT: an FCR target picked for the TGT report, or left out of it again
+if (_subPage == 7) exitWith {
+    private _point = [_heli, _side, _posX, _posY] call fza_mpd_fnc_cursorPoint;
+    private _entry = (_state getOrDefault ["cursorFcr", []]) select {(_x # 1) isEqualTo _point};
+    if (_entry isEqualTo []) exitWith {};
+    private _target = _entry # 0 # 2;
+    private _picks = +(_state getOrDefault ["rptPicks", []]);
+    if (_target in _picks) then {_picks = _picks - [_target]} else {_picks pushBack _target};
+    _state set ["rptPicks", _picks];
+    _state set ["nextDraw", 0];
 };
 
 // ZN: a corner of the zone being drawn, or the TRP centre

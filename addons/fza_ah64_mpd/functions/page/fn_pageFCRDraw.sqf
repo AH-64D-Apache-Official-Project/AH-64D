@@ -46,7 +46,7 @@ switch _fcrMode do {
     };
 };
 
-[_heli, _mpdIndex] call fza_mpd_fnc_fcrStatusDraw;
+[_heli, _mpdIndex, false, _state] call fza_mpd_fnc_fcrStatusDraw;
 
 // The FCR page overrides the MPD's video underlay
 private _ctrl = [_heli, _mpdIndex] call fza_mpd_fnc_htmlCtrl;

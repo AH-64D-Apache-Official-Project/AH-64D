@@ -1,4 +1,3 @@
-
 // recompile = 1 UNCONDITIONALLY - required for -filePatching to work.
 // This was gated behind `#ifdef __A3_DEBUG__`, which is DEAD CODE under HEMTT: that macro
 // is hardcoded to 0 in a table the #ifdef existence check never consults, and cannot be
@@ -15,6 +14,7 @@ class CfgFunctions
         tag = "FZA";
         class anim {
             file = "\fza_ah64_controls\functions\anim";
+            class animCycle {R;};
             class animSetValue {R;};
             class animReset {R;};
         };

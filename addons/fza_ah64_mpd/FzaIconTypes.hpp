@@ -929,6 +929,10 @@ class FzaIconTypes {
         type  = POINT_TYPE_SYSTEM;
         color[] = MPD_ICON_COLOR_GREEN;
     };
+    // Received from another aircraft
+    class FCR_TSD_SHOTAT_LOW:FCR_TSD_SHOTAT {
+        color[] = MPD_ICON_COLOR_GREEN_DIM;
+    };
 
 //--------------------TSD Rectangles--------------------
 
@@ -944,6 +948,9 @@ class FzaIconTypes {
         tex   = "\fza_ah64_mpd\tex\fcrIcons\scale25_50_icon_ca.paa";
         type  = POINT_TYPE_FCR;
         color[] = MPD_ICON_COLOR_GREEN;
+    };
+    class FCR_TSD_SC25_50_GREEN_LOW:FCR_TSD_SC25_50_GREEN {
+        color[] = MPD_ICON_COLOR_GREEN_DIM;
     };
     class FCR_TSD_SC25_50_BLUE:IconTypeH {
         tex   = "\fza_ah64_mpd\tex\fcrIcons\scale25_50_icon_ca.paa";

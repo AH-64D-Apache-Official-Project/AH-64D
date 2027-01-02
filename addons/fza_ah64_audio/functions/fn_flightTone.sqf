@@ -21,7 +21,7 @@ private _tonePlaying = _heli getVariable ["fza_ah64_flightTonePlaying", false];
 
 if !_tonePlaying then {
     _heli setVariable ["fza_ah64_flightTonePlaying", true];
-    [["fza_ah64_flight_control", fza_ah64_volumeMaster]] remoteExec ["playSoundUI", [driver _heli, gunner _heli]];
+    [_heli] remoteExec ["fza_audio_fnc_playAdvisory", [driver _heli, gunner _heli]];
     sleep 0.5;
     _heli setVariable ["fza_ah64_flightTonePlaying", false];
 };

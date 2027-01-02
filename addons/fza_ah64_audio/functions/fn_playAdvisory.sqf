@@ -17,7 +17,4 @@ Author:
 ---------------------------------------------------------------------------- */
 params ["_heli"];
 
-private _ComsVolume = vehicle player getVariable "fza_ah64_comsVolume";
-private _volume     = _ComsVolume get "Master";
-
-playSoundUI ["fza_ah64_Flight_control", _volume];
+playSoundUI ["fza_ah64_flight_control", [_heli] call fza_audio_fnc_volume];

@@ -66,4 +66,11 @@ uiNamespace setVariable ["fza_mplanner_ready", false];
     [] call fza_mplanner_fnc_seedHelisimData;
     [] call fza_mplanner_fnc_seedCurrentConfig;
     [] call fza_mplanner_fnc_dtcSeed;
+
+    // Aircraft come and go while the planner is open
+    uiNamespace setVariable ["fza_mplanner_commSent", ""];
+    while {!isNull _display} do {
+        [] call fza_mplanner_fnc_commSeed;
+        uiSleep 2;
+    };
 };
