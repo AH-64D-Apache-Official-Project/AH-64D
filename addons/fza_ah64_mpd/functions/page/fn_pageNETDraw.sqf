@@ -35,11 +35,13 @@ private _net = _values # PRESET_NET;
 private _members = [_heli, _net] call fza_comms_fnc_net;
 private _directory = [_heli] call fza_comms_fnc_directory;
 
-// The selected member is followed as the net changes around it
+// The selected member is followed as the net changes around it. One just put in can take a moment to be there
 private _slot = _state get "slot";
 private _chosen = _state getOrDefault ["chosen", []];
 if (_slot != -1 && {_chosen isNotEqualTo []}) then {
-    _slot = _members findIf {_x isNotEqualTo [] && {[_x # NET_HELI, _x # NET_CALLSIGN] isEqualTo _chosen}};
+    private _at = _members findIf {_x isNotEqualTo [] && {[_x # NET_HELI, _x # NET_CALLSIGN] isEqualTo _chosen}};
+    if (_at != -1) then {_state set ["chosenBy", 0]};
+    if (_at != -1 || {diag_tickTime > (_state getOrDefault ["chosenBy", 0])}) then {_slot = _at};
     _state set ["slot", _slot];
 };
 private _member = _members param [_slot, []];

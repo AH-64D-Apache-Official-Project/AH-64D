@@ -6,7 +6,7 @@ Description:
     something unusable gives the default instead, and is logged once.
 
     A script error would otherwise end everything that led to the call as well. One that keeps failing is left alone for
-    10 seconds, then for twice as long each time.
+    10 seconds, then for twice as long each time, except where nothing else can take its place.
 
 Parameters:
     _function - The name of the ACRE function
@@ -48,8 +48,8 @@ if (isNil "_code" || {!(_code isEqualType {})}) exitWith {"is missing" call _use
 // This one is many functions in one
 private _what = if (_function == "acre_sys_data_fnc_dataEvent") then {_function + (_args param [1, ""])} else {_function};
 (fza_comms_acreFailed getOrDefault [_what, [0, 0]]) params ["_until", "_rest"];
-// A key's release is always passed on
-if (diag_tickTime < _until && {!("KeyPressUp" in _function)}) exitWith {"" call _useless};
+// A key's release is always passed on, and without the signal no radio would be heard
+if (diag_tickTime < _until && {!("KeyPressUp" in _function)} && {!("getSignalCore" in _function)}) exitWith {"" call _useless};
 
 private _answer = nil;
 private _finished = false;

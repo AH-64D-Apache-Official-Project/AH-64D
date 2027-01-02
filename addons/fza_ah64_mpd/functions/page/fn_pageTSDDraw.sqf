@@ -190,7 +190,7 @@ if (_showObstacles && _rangesetting < 25000) then {
 // The FCR targets drawn, for CAQ (fza_mpd_fnc_cursorPoint): where each is, an ID, and the target
 private _cursorFcr = [];
 
-// Targets another aircraft has sent, dim, until this one's radar scans again (fza_fcr_fnc_armScanStart)
+// Targets another aircraft has sent, dim
 {
     _x params ["_pos", "_type", "_moving"];
     private _ident = "FCR_TSD_SC25_50_YELLOW_LOW";
@@ -202,7 +202,7 @@ private _cursorFcr = [];
     private _id = FCR_TARGET_FILE + _forEachIndex;
     _pointsArray pushBack [MPD_POSMODE_WORLD, _pos, "", POINT_TYPE_FCR, _id, _ident];
     _cursorFcr pushBack [_pos, [POINT_TYPE_FCR, _id], objNull];
-} forEach (_heli getVariable ["fza_comms_targets", []]);
+} forEach ([_heli] call fza_comms_fnc_targets);
 
 //FCR Points: the top targets, and in the attack phase with TOTAL TGTS/OBSTACLES the low priority ones as well
 _heli getVariable "fza_ah64_fcrLastScan" params ["_dir", "_scanPos"];

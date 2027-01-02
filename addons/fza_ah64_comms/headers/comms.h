@@ -138,6 +138,8 @@
 // How long a page's notice stays, seconds
 #define COMMS_NOTICE_TIME 8
 #define COMMS_DRAW_INTERVAL 0.25
+// How long a member put in a net has to get there, as another machine may have to do it, seconds
+#define NET_EDIT_WAIT 3
 // Members on a page of the net and of the directory, and how much of a name fits beside a call sign
 #define NET_PAGE_CELLS 10
 #define DIR_PAGE_CELLS 8
@@ -204,6 +206,8 @@
 // Control measures that received present positions are stored in
 #define PP_FIRST 93
 #define PP_COUNT 7
+// How long targets others have sent are shown, seconds
+#define TARGETS_TIME 600
 
 // How far data reaches, metres: by radio, for FM1 by its amplifier's setting, and with terrain in the way
 #define COMMS_DATA_RANGE [40000, 40000, 30000, 30000]

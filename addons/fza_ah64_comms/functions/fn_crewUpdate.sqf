@@ -45,6 +45,12 @@ if (diag_tickTime > fza_comms_bindNext) then {
 };
 [_heli] call fza_comms_fnc_ufdUpdate;
 
+// A target handed over is given up once it is destroyed, as this aircraft may have no radar to find that out
+(_heli getVariable ["fza_ah64_fcrNts", []]) params [["_target", objNull], "", "", ["_scanned", -1]];
+if (_scanned >= 0 && {!alive _target}) then {
+    [_heli, "fza_ah64_fcrNts", [objNull, [0, 0, 0], []]] call fza_fnc_updateNetworkGlobal;
+};
+
 // One tone for what has come in since the last time, and none for what was there on boarding
 private _advisories = _heli getVariable ["fza_comms_advisories", []];
 if (!_new && {_advisories findIf {(_x # 3) && {(_x # 2) > fza_comms_toneUntil}} != -1}) then {

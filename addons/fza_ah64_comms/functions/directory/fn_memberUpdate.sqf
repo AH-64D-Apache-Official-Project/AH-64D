@@ -33,16 +33,18 @@ fza_comms_aircraft = fza_comms_aircraft select {!isNull _x};
     private _crew = crew _heli select {alive _x};
     if (_crew isEqualTo []) then {continue};
 
-    private _flying = [driver _heli, gunner _heli] select {alive _x && {isPlayer _x}};
+    // The gunner's only until there has been a pilot, so the call sign stays when the pilot gets out
+    private _last = _heli getVariable ["fza_comms_pilot", ""];
+    private _flying = ([driver _heli] + ([[], [gunner _heli]] select (_last == ""))) select {alive _x && {isPlayer _x}};
     private _uid = if (_flying isEqualTo []) then {""} else {getPlayerUID (_flying # 0)};
     ([_heli] call fza_comms_fnc_member) params ["_callSign", "", "_source"];
 
-    if (_uid != "" && {_uid != (_heli getVariable ["fza_comms_pilot", ""])}) then {
+    if (_uid != "" && {_uid != _last}) then {
         _heli setVariable ["fza_comms_pilot", _uid];
-        (fza_comms_pilots getOrDefault [_uid, ["", SOURCE_AUTO]]) params ["_last", "_lastSource"];
-        if (_last != "" && {_last != _callSign} && {_source == SOURCE_AUTO}) then {
-            [_heli, _last, _lastSource] call fza_comms_fnc_memberSet;
-            _callSign = _last;
+        (fza_comms_pilots getOrDefault [_uid, ["", SOURCE_AUTO]]) params ["_theirs", "_theirSource"];
+        if (_theirs != "" && {_theirs != _callSign} && {_source == SOURCE_AUTO}) then {
+            [_heli, _theirs, _theirSource] call fza_comms_fnc_memberSet;
+            _callSign = _theirs;
         };
     };
     private _first = _callSign == "";

@@ -106,7 +106,9 @@ switch _subPage do {
             case "l4": {
                 // REC: store the newest received message (fza_comms_fnc_msgApply)
                 private _id = [_heli] call fza_comms_fnc_msgToStore;
-                if (_id != "") then {[_heli, _id] call fza_comms_fnc_msgStore};
+                if (_id != "" && {!([_heli, _id] call fza_comms_fnc_msgStore)}) then {
+                    [_heli, "MSG NOT STORED", "NOT STORED", false] call fza_comms_fnc_advisory;
+                };
             };
             case "l5": {
                 // JAM, while the radar jammer is on: between STBY and OPER

@@ -74,6 +74,7 @@ class CfgFunctions
             class sendNet{R;};
             class shots{R;};
             class subscribers{R;};
+            class targets{R;};
             class team{R;};
             class textDraft{R;};
         };

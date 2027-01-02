@@ -95,6 +95,7 @@ switch (_sub) do {
         private _each = ([_heli, _net] call fza_comms_fnc_net) # _pressed;
         _state set ["slot", [_pressed, -1] select (_pressed == _slot)];
         _state set ["chosen", if (_each isEqualTo []) then {[]} else {[_each # NET_HELI, _each # NET_CALLSIGN]}];
+        _state set ["chosenBy", 0];
     };
 
     case NET_SUB_EDIT: {
@@ -127,6 +128,7 @@ switch (_sub) do {
                     private _aircraft = _found param [DIR_HELI, objNull];
                     [_heli, _net, "member", [_slot, _aircraft, _value, _found param [DIR_ID, ""], _old]] call fza_comms_fnc_netSet;
                     _state set ["chosen", [_aircraft, _value]];
+                    _state set ["chosenBy", diag_tickTime + NET_EDIT_WAIT];
                 }, [_state, _net, _slot, _member param [NET_HELI, objNull]]] call fza_comms_fnc_mpdEntry;
             };
             case "r2": {
@@ -140,6 +142,7 @@ switch (_sub) do {
                     _callSign = _found param [DIR_CALLSIGN, _callSign];
                     [_heli, _net, "member", [_slot, _aircraft, _callSign, _value, _old]] call fza_comms_fnc_netSet;
                     _state set ["chosen", [_aircraft, _callSign]];
+                    _state set ["chosenBy", diag_tickTime + NET_EDIT_WAIT];
                 }, [_state, _net, _slot, _member # NET_HELI, _member # NET_CALLSIGN]] call fza_comms_fnc_mpdEntry;
             };
             case "r3": {
@@ -218,6 +221,7 @@ switch (_sub) do {
             if (_found isNotEqualTo []) then {
                 _state set ["slot", _pressed];
                 _state set ["chosen", _found select [0, 2]];
+                _state set ["chosenBy", diag_tickTime + NET_EDIT_WAIT];
             };
         };
 

@@ -77,7 +77,8 @@ switch (_type) do {
         true
     };
     case MSG_TGT: {
-        [_heli, "fza_comms_targets", _data select {_x isEqualTypeParams [[], 0, false]}] call fza_fnc_updateNetworkGlobal;
+        private _targets = (_data select {_x isEqualTypeParams [[], 0, false]}) apply {(_x select [0, 3]) + [CBA_missionTime]};
+        [_heli, "fza_comms_targets", _targets] call fza_fnc_updateNetworkGlobal;
         true
     };
     case MSG_RFHO: {
@@ -86,8 +87,8 @@ switch (_type) do {
         if (!alive _target || {!(_pos isEqualTypeParams [0, 0, 0])}) exitWith {false};
         // The NTS until this aircraft's own radar scans, and on the TSD with the targets others have sent
         [_heli, "fza_ah64_fcrNts", [_target, _pos, [_pos, _kind, _moving, _target, 0, 0, _heli distance _pos], _scanned]] call fza_fnc_updateNetworkGlobal;
-        private _others = (_heli getVariable ["fza_comms_targets", []]) select {(_x # 0) distance2D _pos > 1};
-        [_heli, "fza_comms_targets", _others + [[_pos, _kind, _moving]]] call fza_fnc_updateNetworkGlobal;
+        private _others = ([_heli] call fza_comms_fnc_targets) select {(_x # 0) distance2D _pos > 1};
+        [_heli, "fza_comms_targets", _others + [[_pos, _kind, _moving, CBA_missionTime]]] call fza_fnc_updateNetworkGlobal;
         true
     };
     case MSG_AREAS: {["fza_dms_areas", AREA_COUNT, 3] call _file};
